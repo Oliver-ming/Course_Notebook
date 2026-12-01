@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="100%">
+  <title>第7课 卷积神经网络优化与经典架构 知识全景脉络图</title>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="620" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#0F172A">第 7 课：深度 CNN 优化四大支柱与经典架构演进（103 页全景脉络）</text>
+  <text x="560" y="58" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">AIAA 3201 Week 7 · BatchNorm + ResNet 残差网络 + 高级优化器 (Momentum/Adam) + 正则化与迁移学习</text>
+  <rect x="30" y="82" width="515" height="195" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="44" y="106" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">支柱 1：批归一化 Batch Normalization (p8-13)</text>
+  <text x="44" y="128" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 动机：防止激活落入 Sigmoid/Tanh 饱和区，平滑优化地形允许更大 LR</text>
+  <text x="44" y="148" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 训练期：按批计算每通道 μ_B, σ_B^2，标准化后再学 γ, β 恢复表达力</text>
+  <text x="44" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 测试期：改用训练累积的 running_mean/var，化为可融合的线性变换</text>
+  <text x="44" y="188" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 易错点：PyTorch momentum=0.1 vs Lab 7 滑动平均 momentum=0.9</text>
+  <text x="44" y="208" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 位置惯例：通常置于 Conv/FC 之后、非线性激活之前</text>
+  <rect x="575" y="82" width="515" height="195" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="589" y="106" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#047857">支柱 2：经典架构演进与 ResNet (p14-34)</text>
+  <text x="589" y="128" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• ILSVRC 深度革命：AlexNet (8层) → VGG (19层, 3×3) → GoogLeNet (22层)</text>
+  <text x="589" y="148" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 退化难题 (Degradation)：56层 Plain Net 训练误差高于20层（非过拟合！）</text>
+  <text x="589" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• ResNet (152层)：拟合残差 F(x) = H(x) - x，即 H(x) = F(x) + x</text>
+  <text x="589" y="188" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 双重收益：易学恒等映射 (F→0) + 加法跳连提供无衰减梯度直通车</text>
+  <text x="589" y="208" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 尾部革新：Global Avg Pooling 取代巨型 FC-4096，大幅降参且支持变尺寸</text>
+  <rect x="30" y="305" width="515" height="200" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="44" y="329" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B45309">支柱 3：优化器演进路线 (p35-62)</text>
+  <text x="44" y="351" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• Vanilla SGD 三大痛点：病态条件数震荡、高维鞍点停滞、Mini-batch 噪声</text>
+  <text x="44" y="371" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• SGD + Momentum：v = ρv + ∇f(x), x ← x - αv（惯性冲过鞍点/抑制锯齿）</text>
+  <text x="44" y="391" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• AdaGrad：累加历史梯度平方和，陡方向降速、平坦加速，但步长终归零</text>
+  <text x="44" y="411" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• RMSProp：指数滑动平均替代全历史求和，解决步长衰减过早停止问题</text>
+  <text x="44" y="431" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• Adam = Momentum + RMSProp + 偏差修正 (1-β^t)，防 t=1 步长爆炸</text>
+  <rect x="575" y="305" width="515" height="200" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="589" y="329" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#6D28D9">支柱 4：正则化与迁移学习 (p63-102)</text>
+  <text x="589" y="351" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 泛化策略：Early Stopping、Model Ensemble、L1/L2 权重衰减</text>
+  <text x="589" y="371" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• Dropout：训练随机失活防共适应 (隐式 2^N 集成)；Inverted Dropout 乘 1/p</text>
+  <text x="589" y="391" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 数据增强：水平翻转、ResNet 随机多尺度裁剪 [256,480]→224、色彩抖动</text>
+  <text x="589" y="411" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 迁移学习 2×2 矩阵：数据小+相似→冻主干练线性头；数据大→微调 (1/10 LR)</text>
+  <text x="589" y="431" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• Lab 7 Part 5：冻结 ResNet18 卷积特征，替换 model.fc 适配新类别数</text>
+  <rect x="30" y="525" width="1060" height="74" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="44" y="549" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B91C1C">统一视角：为什么所有“随机性正则化”都能概括为同一设计模式？(Slide p79-80)</text>
+  <text x="44" y="571" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 训练期注入可控随机噪声（Dropout 随机置零 / BatchNorm 随机批统计 / 数据增强随机裁剪），强迫网络不依赖单一路径或伪相关性</text>
+  <text x="44" y="591" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 测试期平均掉随机性（Inverted Dropout 恒等输出 / BN 固定全局统计 / ResNet 多尺度 10-crop 平均），确保推理结果确定且稳健</text>
+</svg>

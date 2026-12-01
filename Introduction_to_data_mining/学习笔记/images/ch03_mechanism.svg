@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="480" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">L03 核心机制：Apriori 候选剪枝 vs. FP-Tree 投影增长</text>
+  <text x="480" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">左：自连接+子集剪枝避免重复候选 ｜ 右：全局 f-list 对齐前缀 + 条件模式基分治</text>
+
+  <!-- Left: Apriori Join & Prune -->
+  <rect x="28" y="84" width="420" height="428" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="238" y="110" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B45309">机制一：Apriori 字典序自连接与剪枝</text>
+
+  <rect x="48" y="128" width="380" height="56" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="238" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1D4ED8">输入 F₃（项按字典序排列）</text>
+  <text x="238" y="170" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1E3A8A">{abc, abd, acd, ace, bcd}</text>
+
+  <line x1="238" y1="184" x2="238" y2="210" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="48" y="214" width="380" height="96" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="238" y="236" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#B45309">Step 1: 自连接 F₃ ⋈ F₃（仅合并前 k−1=2 项相同者）</text>
+  <text x="64" y="260" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#78350F">• abc ⋈ abd → abcd   (前缀 ab 相同, c &lt; d)</text>
+  <text x="64" y="280" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#78350F">• acd ⋈ ace → acde   (前缀 ac 相同, d &lt; e)</text>
+  <text x="64" y="300" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#B45309">不合并前缀不同项（如 abc 与 bcd），确保每个候选只生成一次</text>
+
+  <line x1="238" y1="310" x2="238" y2="336" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="48" y="340" width="380" height="106" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="238" y="362" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#B91C1C">Step 2: 向下封闭性子集剪枝（检查所有 k=3 子集）</text>
+  <text x="64" y="386" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#047857">✓ abcd：子集 {abc, abd, acd, bcd} 全部 ∈ F₃ → 保留</text>
+  <text x="64" y="408" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#B91C1C">✗ acde：子集 {ade} ∉ F₃ → 立即剪枝（不扫库）</text>
+  <text x="64" y="432" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">理论保证：任一子集非频繁，超集绝对不可能频繁</text>
+
+  <rect x="48" y="458" width="380" height="38" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="238" y="482" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#047857">输出 C₄ = {abcd} → 再扫库计数验证</text>
+
+  <!-- Right: FP-Growth Tree & Conditional Pattern Base -->
+  <rect x="468" y="84" width="464" height="428" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="700" y="110" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#047857">机制二：FP-Tree 前缀压缩与条件模式基（minsup=3）</text>
+
+  <!-- Header Table -->
+  <rect x="486" y="130" width="128" height="202" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="550" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0F172A">Header (f-list)</text>
+  <line x1="486" y1="158" x2="614" y2="158" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="510" y="178" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">f : 4</text>
+  <text x="510" y="204" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">c : 4</text>
+  <text x="510" y="230" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">a : 3</text>
+  <text x="510" y="256" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">b : 3</text>
+  <text x="510" y="282" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">m : 3</text>
+  <text x="510" y="308" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">p : 3</text>
+  <text x="550" y="326" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">自底向上挖掘</text>
+
+  <!-- Tree Nodes -->
+  <circle cx="755" cy="146" r="16" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+  <text x="755" y="150" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">root</text>
+
+  <!-- Left branch f:4 -->
+  <line x1="742" y1="156" x2="695" y2="182" stroke="#475569" stroke-width="1.5"/>
+  <rect x="668" y="182" width="52" height="24" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="694" y="198" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">f:4</text>
+
+  <!-- Right branch c:1 -->
+  <line x1="768" y1="156" x2="845" y2="182" stroke="#475569" stroke-width="1.5"/>
+  <rect x="822" y="182" width="52" height="24" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="848" y="198" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">c:1</text>
+
+  <!-- Under f:4 -> c:3 and b:1 -->
+  <line x1="685" y1="206" x2="665" y2="226" stroke="#475569" stroke-width="1.5"/>
+  <rect x="638" y="226" width="52" height="24" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="664" y="242" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">c:3</text>
+
+  <line x1="705" y1="206" x2="755" y2="226" stroke="#475569" stroke-width="1.5"/>
+  <rect x="732" y="226" width="52" height="24" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="758" y="242" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">b:1</text>
+
+  <!-- Under c:1 -> b:1 -> p:1 -->
+  <line x1="848" y1="206" x2="848" y2="226" stroke="#475569" stroke-width="1.5"/>
+  <rect x="822" y="226" width="52" height="24" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="848" y="242" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">b:1</text>
+
+  <line x1="848" y1="250" x2="848" y2="270" stroke="#475569" stroke-width="1.5"/>
+  <rect x="822" y="270" width="52" height="24" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="848" y="286" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#B45309">p:1</text>
+
+  <!-- Under c:3 -> a:3 -->
+  <line x1="664" y1="250" x2="664" y2="270" stroke="#475569" stroke-width="1.5"/>
+  <rect x="638" y="270" width="52" height="24" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="664" y="286" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">a:3</text>
+
+  <!-- Under a:3 -> m:2 and b:1 -->
+  <line x1="654" y1="294" x2="644" y2="314" stroke="#475569" stroke-width="1.5"/>
+  <rect x="618" y="314" width="50" height="22" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="643" y="329" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1D4ED8">m:2</text>
+
+  <line x1="674" y1="294" x2="725" y2="314" stroke="#475569" stroke-width="1.5"/>
+  <rect x="702" y="314" width="50" height="22" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="727" y="329" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1D4ED8">b:1</text>
+
+  <!-- Leaves p:2 and m:1 -->
+  <line x1="643" y1="336" x2="643" y2="352" stroke="#475569" stroke-width="1.5"/>
+  <rect x="618" y="352" width="50" height="22" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="643" y="367" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">p:2</text>
+
+  <line x1="727" y1="336" x2="727" y2="352" stroke="#475569" stroke-width="1.5"/>
+  <rect x="702" y="352" width="50" height="22" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="727" y="367" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1D4ED8">m:1</text>
+
+  <!-- Dashed Header Link for p -->
+  <path d="M 555 305 Q 585 368 618 363" fill="none" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <path d="M 668 363 Q 775 340 822 286" fill="none" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+  <!-- Conditional Pattern Base Box -->
+  <rect x="486" y="388" width="428" height="108" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="502" y="410" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#047857">以 p 为后缀的条件模式基与递归挖掘：</text>
+  <text x="502" y="432" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#065F46">• 追踪 p 链表得前缀路径：{fcam : 2, cb : 1}</text>
+  <text x="502" y="452" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#065F46">• 统计条件频次：c:3(≥3), f:2, a:2, m:2, b:1 → 仅 c 频繁</text>
+  <text x="502" y="472" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">• 条件 FP-tree 仅含 ⟨c:3⟩ → 产出频繁模式 {cp : 3}</text>
+  <text x="502" y="490" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#065F46">注意：不同前缀后的同名项（如 b）绝不合并，通过 Header 链表串联</text>
+</svg>

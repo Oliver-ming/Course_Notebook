@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 745" width="100%" role="img" aria-label="第10课 生成模型与三维重建前沿知识脉络图">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1240" height="745" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="620" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="21" font-weight="800" fill="#0F172A">第 10 课知识脉络：生成模型 (VAE / GAN / Diffusion) 与三维重建 (NeRF / 3DGS)（Slide p.1–140）</text>
+  <text x="620" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">两大前沿板块：视觉内容生成 (概率隐空间 → 对抗博弈 → 迭代去噪) 与 神经/显式三维场景重建 (隐式 NeRF → 实时 3DGS)</text>
+  <rect x="28" y="82" width="352" height="200" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="42" y="108" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#1D4ED8">1. AE 与变分自编码器 VAE (p.10–37)</text>
+  <text x="42" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#1E3A8A">• 传统 AE 痛点: 隐空间存在空洞/离散断点,</text>
+  <text x="42" y="150" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#1E3A8A">  随机采样无法插值生成真实新图像</text>
+  <text x="42" y="170" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#1E3A8A">• VAE 核心: 编码器输出高斯 q_φ(z|x)=N(μ,σ²)</text>
+  <text x="42" y="190" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#1E3A8A">• 重参数化技巧: z = μ + σ ⊙ ε, ε~N(0,I)</text>
+  <text x="42" y="210" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#1E3A8A">  将随机性剥离到输入节点, 打通反向传播梯度</text>
+  <text x="42" y="230" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#1E3A8A">• ELBO = 重构似然 - D_KL(q(z|x) || N(0,I))</text>
+  <text x="42" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#1E3A8A">• 模糊原因: 多模态强压单峰高斯 + L2 平均</text>
+  <rect x="444" y="82" width="352" height="200" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="458" y="108" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#B91C1C">2. 对抗生成网络 GAN (p.38–58)</text>
+  <text x="458" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#7F1D1D">• 无需重构匹配, 改用判别器 D 评估真实性</text>
+  <text x="458" y="150" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#7F1D1D">• Minimax 博弈: min_G max_D E[log D(x)] +</text>
+  <text x="458" y="170" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#7F1D1D">  E[log(1 - D(G(z)))] (理论等价优化 JS 散度)</text>
+  <text x="458" y="190" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#7F1D1D">• 常见难题: 训练震荡不收敛 / 模式坍塌 / 梯度消失</text>
+  <text x="458" y="210" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#7F1D1D">• CycleGAN: 引入循环一致性损失</text>
+  <text x="458" y="230" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#7F1D1D">  ||F(G(x))-x||_1 实现无配对风格迁移</text>
+  <text x="458" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#7F1D1D">• StyleGAN: 映射网络解耦多尺度风格控制</text>
+  <rect x="860" y="82" width="352" height="200" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="874" y="108" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#6D28D9">3. 扩散模型与可控生成 (p.59–83)</text>
+  <text x="874" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#4C1D95">• DDPM 思想: 把复杂映射拆解为 T 步小步去噪</text>
+  <text x="874" y="150" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#4C1D95">• 前向加噪: x_t = √(1-β_t)x_{t-1} + √β_t ε</text>
+  <text x="874" y="170" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#4C1D95">  闭式跳跃: x_t = √(ᾱ_t)x_0 + √(1-ᾱ_t) ε</text>
+  <text x="874" y="190" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#4C1D95">• 逆向去噪: U-Net 预测噪声 ε_θ(x_t, t) 还原</text>
+  <text x="874" y="210" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#4C1D95">• LDM (Stable Diffusion): 潜空间降算力</text>
+  <text x="874" y="230" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#4C1D95">  + Cross-Attention 注入文本条件</text>
+  <text x="874" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#4C1D95">• ControlNet: 锁定主干 + Zero Conv (w=0,∇≠0)</text>
+  <line x1="380" y1="182" x2="442" y2="182" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="411" y="172" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#3B82F6">提升清晰</text>
+  <line x1="796" y1="182" x2="858" y2="182" stroke="#EF4444" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <text x="827" y="172" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#EF4444">稳定训练</text>
+  <rect x="28" y="316" width="352" height="200" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="42" y="342" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#B45309">4. 隐式神经辐射场 NeRF (p.84–97)</text>
+  <text x="42" y="364" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#78350F">• 用 MLP 连续隐式表示 3D 场景:</text>
+  <text x="42" y="384" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#78350F">  F_Θ: (x, y, z, θ, φ) → (r, g, b, σ)</text>
+  <text x="42" y="404" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#78350F">• 视角无关体密度 σ 与视角相关辐射颜色 c</text>
+  <text x="42" y="424" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#78350F">• 体渲染积分: C(r) = ∫ T(t) σ(r(t)) c(r(t),d) dt</text>
+  <text x="42" y="444" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#78350F">  透射率 T(t) = exp(-∫_{t_n}^t σ(r(s)) ds)</text>
+  <text x="42" y="464" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#78350F">• 优势: 照片级新视角合成</text>
+  <text x="42" y="484" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#78350F">• 痛点: 每条射线密集采样上百次 MLP, 极慢</text>
+  <rect x="444" y="316" width="352" height="200" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="458" y="342" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#047857">5. 3D 高斯泼溅 3DGS (p.98–133)</text>
+  <text x="458" y="364" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#065F46">• SfM (COLMAP): 匹配→RANSAC→PnP→三角→BA</text>
+  <text x="458" y="384" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#065F46">  提供相机位姿与稀疏初始点云骨架</text>
+  <text x="458" y="404" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#065F46">• 显式基元: μ, 缩放 s, 四元数 q, α, SH (48维)</text>
+  <text x="458" y="424" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#065F46">• 协方差分解: Σ = R S S^T R^T (必对称正半定!)</text>
+  <text x="458" y="444" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#065F46">• 自适应密度控制: 高梯度 Clone/Split + 低α移除</text>
+  <text x="458" y="464" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#065F46">• Tile 光栅化 + 从前向后 Alpha 混合 + T&lt;0.01 早停</text>
+  <text x="458" y="484" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#065F46">• 配套 Lab 10: 纯 NumPy 实现协方差与早停混合</text>
+  <rect x="860" y="316" width="352" height="200" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="874" y="342" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#334155">6. 3D 生成与世界模型 (p.134–139)</text>
+  <text x="874" y="364" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#475569">• 当生成遇见 3D: DreamFusion (Text-to-3D)</text>
+  <text x="874" y="384" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#475569">  Score Distillation Sampling (SDS): 用 2D 扩散</text>
+  <text x="874" y="404" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#475569">  模型给 NeRF 渲染图提供去噪梯度引导优化</text>
+  <text x="874" y="424" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#475569">• 视频生成大模型: Wan 等时空扩散模型</text>
+  <text x="874" y="444" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#475569">• Next Step — World Models (世界模型):</text>
+  <text x="874" y="464" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#475569">  如 Sora / GameNGen / NVIDIA Cosmos / DreamZero</text>
+  <text x="874" y="484" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#475569">  从生成静态像素演进为可交互物理规律模拟器</text>
+  <line x1="380" y1="416" x2="442" y2="416" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <text x="411" y="406" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F59E0B">100+ FPS</text>
+  <line x1="796" y1="416" x2="858" y2="416" stroke="#10B981" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="28" y="548" width="1184" height="168" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="42" y="574" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B91C1C">课件勘误提示与 Lab 10 核心衔接</text>
+  <text x="42" y="596" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.4" fill="#7F1D1D">• [勘误 1] Slide 33 VAE KL 公式错误: 课件写为 -1/2 ∑(σ_j + μ_j² - 1 - log σ_j), 正确应为 +1/2 ∑(σ_j² + μ_j² - 1 - log σ_j²) ≥ 0!</text>
+  <text x="42" y="616" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.4" fill="#7F1D1D">• [勘误 2] Slide 68 DDPM Step 0 笔误: 噪声预测器参数写为 ε_θ(x_1, T), 正确应为 ε_θ(x_1, 1) (且最后一步通常不加随机噪声项)</text>
+  <text x="42" y="636" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.4" fill="#7F1D1D">• [Lab 10 Task 1] build_3d_covariance 必须先将输入四元数 q=(w,x,y,z) 归一化, 再算 R 与 Σ=RSS^TR^T, 投影 Σ'_2 = (JWΣW^TJ^T)[:2,:2]</text>
+  <text x="42" y="656" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.4" fill="#7F1D1D">• [Lab 10 Task 2] Alpha Blending 必须严格按照从前到后 (front-to-back) 排序, 才能在透射率 T &lt; 0.01 时安全早停 (实测仅需 6/50 步!)</text>
+</svg>

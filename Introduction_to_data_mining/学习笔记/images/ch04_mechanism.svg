@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8B5CF6"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="520" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="480" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">L04 核心机制：序列子序列匹配、PrefixSpan 投影与 gSpan 扩展</text>
+  <text x="480" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">有序包含判定规则、前缀投影压缩搜索空间、右最路径前向/后向扩展</text>
+
+  <!-- Left: Sequence Matching & PrefixSpan -->
+  <rect x="28" y="84" width="440" height="408" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="248" y="110" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#047857">机制一：子序列有序包含与 PrefixSpan 投影</text>
+
+  <rect x="46" y="128" width="404" height="118" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="62" y="150" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#047857">有序包含匹配（允许跳步与事件内子集）</text>
+  <text x="62" y="174" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#065F46">模式 s = ⟨ a   (bc)    d    c ⟩</text>
+  <text x="62" y="196" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#065F46">序列 S = ⟨ a  (abc) (ac) d (cf) ⟩</text>
+  <text x="62" y="218" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">a⊆{a}, {b,c}⊆{a,b,c}, 跳过(ac), d⊆{d}, c⊆{c,f} → 匹配成功！</text>
+  <text x="62" y="236" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#B45309">注：GSP 中 ⟨B A C⟩ 即使 2-子序列均频繁，合起来也可能非频繁</text>
+
+  <rect x="46" y="262" width="404" height="122" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="62" y="284" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1D4ED8">PrefixSpan：构建 ⟨a⟩-投影数据库</text>
+  <text x="62" y="308" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#1E3A8A">S1: ⟨a b c⟩  → 截取 ⟨a⟩ 之后后缀 → ⟨b c⟩</text>
+  <text x="62" y="328" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#1E3A8A">S2: ⟨a c b⟩  → 截取 ⟨a⟩ 之后后缀 → ⟨c b⟩</text>
+  <text x="62" y="348" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#1E3A8A">S3: ⟨b a c⟩  → 截取 ⟨a⟩ 之后后缀 → ⟨c⟩</text>
+  <text x="62" y="372" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1D4ED8">局部计数：b:2, c:3 → 直接扩展为 ⟨a b⟩ 与 ⟨a c⟩</text>
+
+  <rect x="46" y="398" width="404" height="78" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="62" y="420" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#B91C1C">GSP 长度-2 候选总数公式（m 个频繁项）</text>
+  <text x="62" y="444" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">• 跨事件有序对 ⟨x y⟩（含重复 ⟨x x⟩）：m × m = m²</text>
+  <text x="62" y="464" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">• 同事件无序对 ⟨(x y)⟩（不含重复）：m(m−1)/2</text>
+
+  <!-- Right: gSpan Right-Most Path Extension -->
+  <rect x="492" y="84" width="440" height="408" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="712" y="110" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#6D28D9">机制二：gSpan 右最路径扩展（DFS 树）</text>
+
+  <!-- DFS Tree Diagram -->
+  <rect x="510" y="128" width="404" height="222" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="712" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#6D28D9">右最路径 (Right-Most Path): 根 v₀ 到最新顶点 v₃</text>
+
+  <!-- Nodes in DFS Tree -->
+  <!-- v0 -->
+  <circle cx="660" cy="180" r="15" fill="#DDD6FE" stroke="#6D28D9" stroke-width="2"/>
+  <text x="660" y="184" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#4C1D95">v₀</text>
+
+  <!-- v1 (left branch, not on rightmost path) -->
+  <line x1="648" y1="190" x2="585" y2="232" stroke="#94A3B8" stroke-width="1.5"/>
+  <circle cx="575" cy="242" r="14" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="575" y="246" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#475569">v₁</text>
+  <text x="575" y="272" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#64748B">(非右最路径)</text>
+
+  <!-- v2 (on rightmost path) -->
+  <line x1="672" y1="190" x2="718" y2="230" stroke="#6D28D9" stroke-width="2.5"/>
+  <circle cx="728" cy="242" r="15" fill="#DDD6FE" stroke="#6D28D9" stroke-width="2"/>
+  <text x="728" y="246" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#4C1D95">v₂</text>
+
+  <!-- v3 (rightmost vertex) -->
+  <line x1="738" y1="254" x2="778" y2="294" stroke="#6D28D9" stroke-width="2.5"/>
+  <circle cx="788" cy="306" r="16" fill="#C4B5FD" stroke="#5B21B6" stroke-width="2.5"/>
+  <text x="788" y="310" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#4C1D95">v₃</text>
+  <text x="844" y="310" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#6D28D9">右最顶点</text>
+
+  <!-- Backward extension dashed curve v3 -> v0 -->
+  <path d="M 795 291 Q 815 200 676 178" fill="none" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <text x="822" y="218" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#B91C1C">后向成环</text>
+
+  <!-- Forward extension arrow v2 -> v4 -->
+  <line x1="720" y1="255" x2="682" y2="298" stroke="#10B981" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+  <circle cx="672" cy="310" r="14" fill="#D1FAE5" stroke="#047857" stroke-width="1.5"/>
+  <text x="672" y="314" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">v₄</text>
+  <text x="608" y="314" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#047857">前向加点</text>
+
+  <!-- Rules below tree -->
+  <rect x="510" y="364" width="404" height="112" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="526" y="386" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#B45309">完备性与防重核心规则：</text>
+  <text x="526" y="408" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">1. 前向扩展 (Forward)：可从右最路径上任意顶点连向新顶点 v₄</text>
+  <text x="526" y="428" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">2. 后向扩展 (Backward)：只能从右最顶点 v₃ 连回右最路径祖先</text>
+  <text x="526" y="448" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">3. 最小 DFS 编码剪枝：若当前编码非字典序最小，直接剪去整枝</text>
+  <text x="526" y="468" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#B45309">注：非右最路径顶点（如 v₁）禁止再扩展，彻底消除跨枝重复</text>
+</svg>

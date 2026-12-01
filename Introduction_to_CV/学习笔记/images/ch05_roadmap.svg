@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="100%">
+  <title>第5课 机器学习基础与线性分类器 知识全景脉络图</title>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="620" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#0F172A">第 5 课：从传统特征匹配到参数化线性分类器（142 页全景脉络）</text>
+  <text x="560" y="58" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">AIAA 3201 Week 5 · 视觉特征过渡 + 数据驱动范式 + 损失函数 + 正则化 + 计算图反向传播</text>
+  <rect x="30" y="82" width="330" height="145" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="44" y="106" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#6D28D9">1. 阶段衔接：经典滤波与几何特征 (p2-35)</text>
+  <text x="44" y="128" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 滤波/边缘：Sobel、Canny 5步 (NMS双阈值滞后)</text>
+  <text x="44" y="148" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 局部不变特征：Harris 结构张量 M、SIFT 128维</text>
+  <text x="44" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 匹配与几何：Lowe Ratio (&lt;0.75) + RANSAC 单应</text>
+  <text x="44" y="188" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 局限：语义鸿沟与视角/遮挡/类内差异难硬编码</text>
+  <rect x="395" y="82" width="330" height="145" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="409" y="106" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B45309">2. 非参数分类：KNN 与数据集划分 (p45-79)</text>
+  <text x="409" y="128" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 记忆全部训练样本，测试时计算 L1 / L2 距离</text>
+  <text x="409" y="148" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 超参数 K 与距离度量：严禁在 Test 集调参！</text>
+  <text x="409" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 划分原则：Train / Val / Test 或 K 折交叉验证</text>
+  <text x="409" y="188" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 致命缺陷：测试复杂度 O(N·D)，像素距离无效</text>
+  <rect x="760" y="82" width="330" height="145" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="774" y="106" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">3. 参数化线性分类器与 Bias Trick (p80-87)</text>
+  <text x="774" y="128" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 评分函数：f(x, W, b) = Wx + b（总结知识至 W）</text>
+  <text x="774" y="148" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• Bias Trick：样本末尾追加常数 1 (D -&gt; D+1)</text>
+  <text x="774" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 矩阵统一：x∈R^(3073×1)，W∈R^(10×3073) 或转置</text>
+  <text x="774" y="188" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 推理 O(C·D) 丢弃训练集，与样本数 N 无关</text>
+  <line x1="360" y1="154" x2="391" y2="154" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <line x1="725" y1="154" x2="756" y2="154" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <rect x="30" y="265" width="340" height="155" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="44" y="289" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B91C1C">4A. 多分类 SVM 合页损失 (p88-105)</text>
+  <text x="44" y="311" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• L_i = Σ_{j≠y_i} max(0, s_j - s_{y_i} + Δ), Δ=1</text>
+  <text x="44" y="331" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 关注“安全间隔”：超过 Δ=1 即停止惩罚</text>
+  <text x="44" y="351" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 陷阱：若 L=0，nW (n&gt;1) 仍使 L=0，解不唯一</text>
+  <text x="44" y="371" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• Lab 5 核心：向量化得分矩阵 + 正间隔计数掩码</text>
+  <rect x="400" y="265" width="340" height="155" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="414" y="289" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#047857">4B. Softmax 交叉熵损失 (p112-117)</text>
+  <text x="414" y="311" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 概率归一化：P(Y=k|x) = exp(s_k) / Σ_j exp(s_j)</text>
+  <text x="414" y="331" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 交叉熵：L_i = -ln P(Y=y_i | x)（用自然对数！）</text>
+  <text x="414" y="351" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 考场对比：准确率分段常数梯度为0；CE处处可微</text>
+  <text x="414" y="371" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 调试基准：随机初始化均等得分时 L ≈ ln(C)</text>
+  <rect x="770" y="265" width="320" height="155" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="784" y="289" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B45309">5. 正则化与泛化原则 (p106-111)</text>
+  <text x="784" y="311" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 总损失：L = (1/N)Σ L_i + λ R(W)</text>
+  <text x="784" y="331" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• L2 正则：R(W) = Σ W_k^2（偏爱分散小权重）</text>
+  <text x="784" y="351" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• L1 正则：R(W) = Σ |W_k|（诱导稀疏权重）</text>
+  <text x="784" y="371" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 奥卡姆剃刀：选更平滑、更大间隔的模型</text>
+  <path d="M 925 227 L 925 245 L 200 245 L 200 261" fill="none" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 925 227 L 925 245 L 570 245 L 570 261" fill="none" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="925" y1="227" x2="925" y2="261" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="30" y="455" width="515" height="138" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="44" y="479" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">6. 优化与数值/解析梯度 (p118-132, 141)</text>
+  <text x="44" y="501" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 随机搜索 (~15.5%) vs 梯度下降 W ← W - α ∇_W L</text>
+  <text x="44" y="521" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 数值梯度：有限差分 O(D) 次前向，慢但适合做梯度检验 (Grad Check)</text>
+  <text x="44" y="541" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 解析梯度：SVM 正确类梯度需累加全部违背间隔 j 的 -x_i（非单个！）</text>
+  <text x="44" y="561" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• Mini-batch SGD：用 B 个样本近似全量梯度，兼顾硬件吞吐与噪声逃逸</text>
+  <rect x="575" y="455" width="515" height="138" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="589" y="479" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#047857">7. 计算图与反向传播 / Autograd (p133-140)</text>
+  <text x="589" y="501" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 前向传播：将复杂表达式拆解为有向无环图 (DAG) 原语并缓存中间值</text>
+  <text x="589" y="521" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 反向累积 (Reverse Accumulation)：从标量 Loss 起逆拓扑序应用链式法则</text>
+  <text x="589" y="541" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 局部梯度 × 上游梯度：单次反向即可算出 Loss 对全部参数的梯度</text>
+  <text x="589" y="561" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 直通 Week 6：多层感知机 (MLP) 与卷积神经网络的训练引擎</text>
+  <line x1="200" y1="420" x2="200" y2="451" stroke="#EF4444" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <line x1="570" y1="420" x2="570" y2="438" stroke="#10B981" stroke-width="2"/>
+  <path d="M 570 438 L 350 438 L 350 451" fill="none" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 930 420 L 930 438 L 830 438 L 830 451" fill="none" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <line x1="545" y1="524" x2="571" y2="524" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+</svg>

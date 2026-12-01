@@ -1,0 +1,32 @@
+--- a/evalboard/training.py
++++ b/evalboard/training.py
+@@ -19,10 +19,7 @@
+     if y_train.nunique() != 2:
+         raise ValueError("training data must contain both classes")
+     pipeline = build_pipeline(config, seed)
+-    preprocessing = pipeline.named_steps["preprocess"]
+-    preprocessing.fit(pd.concat([train, validation])[FEATURES])
+-    pipeline.named_steps["model"].fit(
+-        preprocessing.transform(train[FEATURES]), y_train)
++    pipeline.fit(train[FEATURES], y_train)
+     prediction = pipeline.predict(validation[FEATURES])
+     bundle = {
+         "schema_version": 1,
+--- a/evalboard/prediction.py
++++ b/evalboard/prediction.py
+@@ -13,13 +13,12 @@
+         not 0 <= threshold <= 1):
+         raise ValueError("threshold must be a finite number between 0 and 1")
+     pipeline = bundle["pipeline"]
+-    model_rows = checked.sort_values(ID)
+-    probability = pipeline.predict_proba(model_rows[FEATURES])
++    probability = pipeline.predict_proba(checked[FEATURES])
+     classes = list(pipeline.classes_)
+     if set(classes) != {0, 1}:
+         raise ValueError("this application expects binary classes 0 and 1")
+     positive = probability[:, classes.index(1)]
+-    prediction = (pipeline.predict(model_rows[FEATURES]) if threshold is None
++    prediction = (pipeline.predict(checked[FEATURES]) if threshold is None
+                   else (positive >= threshold).astype(int))
+     return pd.DataFrame({ID: checked[ID].to_numpy(),
+                          "prediction": np.asarray(prediction), "probability": positive})

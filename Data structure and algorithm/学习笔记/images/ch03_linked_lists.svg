@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 770" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1120" height="770" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="560.0" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#0F172A">单向链表 vs. 哨兵双向链表指针结构与操作原理</text>
+  <text x="560.0" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#64748B">对比 remove_last() 的 O(n) 瓶颈与 _header/_trailer 哨兵四指针 O(1) 统一操作</text>
+  <rect x="32" y="84" width="1056" height="252" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 32 120 L 32 96 Q 32 84 44 84 L 1076 84 Q 1088 84 1088 96 L 1088 120 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="560.0" y="107.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">1. 单向链表 (Singly Linked List) —— 为什么有 tail 指针时 remove_last() 仍是 O(n)？</text>
+  <rect x="72" y="134" width="86" height="28" rx="14.0" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+  <text x="115.0" y="152.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1D4ED8">head</text>
+  <line x1="115" y1="162" x2="115" y2="192" stroke="#2563EB" stroke-width="2.0" marker-end="url(#arrow-blue)"/>
+  <rect x="68" y="196" width="136" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <line x1="148" y1="196" x2="148" y2="244" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="108" y="226" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#334155">A</text>
+  <text x="176" y="225" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748B">next</text>
+  <line x1="204" y1="220" x2="266" y2="220" stroke="#64748B" stroke-width="2.0" marker-end="url(#arrow-slate)"/>
+  <rect x="270" y="196" width="136" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <line x1="350" y1="196" x2="350" y2="244" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="310" y="226" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#334155">B</text>
+  <text x="378" y="225" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748B">next</text>
+  <line x1="406" y1="220" x2="468" y2="220" stroke="#64748B" stroke-width="2.0" marker-end="url(#arrow-slate)"/>
+  <rect x="472" y="196" width="136" height="48" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <line x1="552" y1="196" x2="552" y2="244" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="512" y="226" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#78350F">C</text>
+  <text x="580" y="225" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748B">next</text>
+  <line x1="608" y1="220" x2="670" y2="220" stroke="#64748B" stroke-width="2.0" marker-end="url(#arrow-slate)"/>
+  <rect x="674" y="196" width="136" height="48" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <line x1="754" y1="196" x2="754" y2="244" stroke="#EF4444" stroke-width="1.4"/>
+  <text x="714" y="226" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#7F1D1D">D</text>
+  <text x="782" y="225" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748B">None</text>
+  <rect x="706" y="134" width="86" height="28" rx="14.0" fill="#FEE2E2" stroke="#EF4444" stroke-width="1"/>
+  <text x="749.0" y="152.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#B91C1C">tail</text>
+  <line x1="749" y1="162" x2="749" y2="192" stroke="#DC2626" stroke-width="2.0" marker-end="url(#arrow-rose)"/>
+  <path d="M 698 244 C 675 274, 610 274, 590 248" fill="none" stroke="#DC2626" stroke-width="2.0" stroke-dasharray="5,4" marker-end="url(#arrow-rose)"/>
+  <text x="688" y="294" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">❌ 无 _prev 指针，无法从 tail 倒退回 C</text>
+  <path d="M 136 254 C 235 284, 390 284, 502 252" fill="none" stroke="#2563EB" stroke-width="2.0" marker-end="url(#arrow-blue)"/>
+  <text x="296" y="294" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1D4ED8">✅ 必须从 head 遍历至 cur.next is tail (前驱 C) ⇒ O(n)</text>
+  <rect x="856" y="140" width="208" height="174" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="960" y="166" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">单链表边界痛点总结</text>
+  <text x="872" y="194" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#047857">• 头插 / 尾插 / 头删：O(1)</text>
+  <text x="872" y="218" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#B91C1C">• 尾删 remove_last：O(n)</text>
+  <text x="872" y="242" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">• 空表/单节点需同步</text>
+  <text x="882" y="260" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">head 与 tail 指针</text>
+  <text x="872" y="286" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#1D4ED8">• 后插需先连 new.next</text>
+  <text x="882" y="304" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#1D4ED8">防止自环丢链！</text>
+  <rect x="32" y="358" width="1056" height="382" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 32 394 L 32 370 Q 32 358 44 358 L 1076 358 Q 1088 358 1088 370 L 1088 394 Z" fill="#D1FAE5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="560.0" y="381.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">2. 带哨兵双向链表 (Sentinel Doubly Linked List) —— 统一边界与 4 指针 O(1) 操作</text>
+  <text x="208" y="418" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#6D28D9">_header</text>
+  <rect x="128" y="426" width="160" height="44" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <line x1="170" y1="426" x2="170" y2="470" stroke="#8B5CF6" stroke-width="1.2"/>
+  <line x1="246" y1="426" x2="246" y2="470" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="149" y="452" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#64748B">prev</text>
+  <text x="208" y="453" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#4C1D95">None</text>
+  <text x="267" y="452" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#64748B">next</text>
+  <line x1="288" y1="439" x2="352" y2="439" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+  <line x1="354" y1="457" x2="290" y2="457" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="434" y="418" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#475569">Node A</text>
+  <rect x="354" y="426" width="160" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <line x1="396" y1="426" x2="396" y2="470" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="472" y1="426" x2="472" y2="470" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="375" y="452" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#64748B">prev</text>
+  <text x="434" y="453" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#334155">'X'</text>
+  <text x="493" y="452" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#64748B">next</text>
+  <line x1="514" y1="439" x2="578" y2="439" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+  <line x1="580" y1="457" x2="516" y2="457" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="660" y="418" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#475569">Node B</text>
+  <rect x="580" y="426" width="160" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <line x1="622" y1="426" x2="622" y2="470" stroke="#CBD5E1" stroke-width="1.2"/>
+  <line x1="698" y1="426" x2="698" y2="470" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="601" y="452" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#64748B">prev</text>
+  <text x="660" y="453" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#334155">'Y'</text>
+  <text x="719" y="452" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#64748B">next</text>
+  <line x1="740" y1="439" x2="804" y2="439" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+  <line x1="806" y1="457" x2="742" y2="457" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="886" y="418" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#6D28D9">_trailer</text>
+  <rect x="806" y="426" width="160" height="44" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <line x1="848" y1="426" x2="848" y2="470" stroke="#8B5CF6" stroke-width="1.2"/>
+  <line x1="924" y1="426" x2="924" y2="470" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="827" y="452" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#64748B">prev</text>
+  <text x="886" y="453" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#4C1D95">None</text>
+  <text x="945" y="452" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#64748B">next</text>
+  <rect x="54" y="494" width="496" height="226" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <path d="M 54 526 L 54 506 Q 54 494 66 494 L 538 494 Q 550 494 550 506 L 550 526 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="302.0" y="515.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">统一插入：_insert_between(e, pred, succ) · O(1)</text>
+  <rect x="78" y="548" width="108" height="42" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="132" y="574" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1E3A8A">pred</text>
+  <rect x="416" y="548" width="108" height="42" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="470" y="574" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1E3A8A">succ</text>
+  <rect x="246" y="616" width="110" height="44" rx="7" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="301" y="643" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#065F46">newest(e)</text>
+  <line x1="186" y1="566" x2="412" y2="566" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-slate)"/>
+  <text x="301" y="557" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#94A3B8">旧连接被替换</text>
+  <path d="M 246 632 L 154 632 L 154 594" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+  <text x="144" y="624" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#047857">① _prev</text>
+  <path d="M 356 632 L 448 632 L 448 594" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+  <text x="456" y="624" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#047857">② _next</text>
+  <path d="M 186 582 L 274 582 L 274 614" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="228" y="602" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">③ pred._next</text>
+  <path d="M 416 582 L 328 582 L 328 614" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="376" y="602" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">④ succ._prev</text>
+  <text x="301" y="696" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#065F46">空表/首插/尾插全复用同一方法，彻底告别 if head is None 特判！</text>
+  <rect x="570" y="494" width="496" height="226" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <path d="M 570 526 L 570 506 Q 570 494 582 494 L 1054 494 Q 1066 494 1066 506 L 1066 526 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="818.0" y="515.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">统一删除：_delete_node(node) · O(1)</text>
+  <rect x="594" y="578" width="108" height="42" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="648" y="604" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1E3A8A">pred</text>
+  <rect x="764" y="578" width="108" height="42" rx="7" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="818" y="604" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#991B1B">node (删)</text>
+  <rect x="934" y="578" width="108" height="42" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="988" y="604" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1E3A8A">succ</text>
+  <path d="M 648 578 C 690 532, 946 532, 988 574" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)"/>
+  <text x="818" y="540" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">① pred._next = succ</text>
+  <path d="M 988 620 C 946 662, 690 662, 650 624" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <text x="818" y="668" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">② succ._prev = pred</text>
+  <text x="818" y="698" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#B91C1C">③ 废弃节点辅助 GC：node._prev = node._next = node._element = None</text>
+</svg>

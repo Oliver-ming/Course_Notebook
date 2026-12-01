@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="100%">
+  <title>第6课 多层感知机与卷积神经网络 知识全景脉络图</title>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="620" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#0F172A">第 6 课：非线性突破 — 多层感知机 (MLP) 与卷积神经网络 (CNN)（117 页）</text>
+  <text x="560" y="58" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">AIAA 3201 Week 6 · XOR 问题 + 激活函数门控 + 反向传播 + CNN 局部连接与感受野</text>
+  <rect x="30" y="82" width="330" height="150" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="44" y="106" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#6D28D9">1. 为什么线性分类器不够用？(p9-19)</text>
+  <text x="44" y="128" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• XOR 异或问题在 2D 原空间线性不可分</text>
+  <text x="44" y="148" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 解法 A：升维特征 x1·x2 使其线性可分</text>
+  <text x="44" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 解法 B：加 1 个含 >=2 个非线性单元的隐藏层</text>
+  <text x="44" y="188" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 本质：无非线性激活时 W2(W1x) 仍等价于单层线性</text>
+  <rect x="395" y="82" width="330" height="150" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="409" y="106" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">2. MLP 结构与反向传播 (p20-44)</text>
+  <text x="409" y="128" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 前向：h = σ(W1x + b1),  o = W2^T h + b2</text>
+  <text x="409" y="148" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 逐层链式法则：先算输出误差，再回传各权重梯度</text>
+  <text x="409" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• TensorFlow Playground：5层 Sigmoid 极难收敛</text>
+  <text x="409" y="188" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• Lab 6 Part 1：NumPy 手写两层网络拟合 XOR</text>
+  <rect x="760" y="82" width="330" height="150" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="774" y="106" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B91C1C">3. Sigmoid 的两大历史缺陷 (p52-69)</text>
+  <text x="774" y="128" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• ① 饱和杀死梯度：σ'(x) = σ(1-σ) 最大仅 0.25</text>
+  <text x="774" y="148" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">  深层连乘 (&lt;=0.25)^L 导致浅层梯度指数级消失</text>
+  <text x="774" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• ② 非零中心输出：h_i &gt; 0 导致同一层权重梯度</text>
+  <text x="774" y="188" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">  全正或全负，参数只能锯齿状 (zig-zag) 更新</text>
+  <line x1="360" y1="157" x2="391" y2="157" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <line x1="725" y1="157" x2="756" y2="157" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="30" y="265" width="515" height="155" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="44" y="289" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#047857">4. 现代激活函数演进 (p70-80, Lab 6 Part 2)</text>
+  <text x="44" y="311" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• Tanh(x) ∈ (-1, 1)：零中心，收敛快于 Sigmoid，但两端依然饱和</text>
+  <text x="44" y="331" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• ReLU = max(0, x)：正区间梯度恒为 1（无饱和，收敛快 ~6x）；缺点是 Dead ReLU</text>
+  <text x="44" y="351" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• Leaky ReLU / PReLU：max(αx, x)，负半轴保留小斜率防止神经元彻底死亡</text>
+  <text x="44" y="371" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• Maxout：max(w1^T x+b1, w2^T x+b2)，不饱和不死但参数量翻倍</text>
+  <rect x="575" y="265" width="515" height="155" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="589" y="289" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B45309">5. 从 MLP 到 CNN：为什么不用全连接处理图像？(p81-95)</text>
+  <text x="589" y="311" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 参数灾难：32×32×3=3072 输入若接 1000 隐藏元，仅第一层就需 307 万参数</text>
+  <text x="589" y="331" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 空间破坏：展平会丢失 2D 邻域结构；平移后特征位置改变</text>
+  <text x="589" y="351" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• CNN 两大归纳偏置：局部连接 (Local Connectivity) + 权值共享 (Weight Sharing)</text>
+  <text x="589" y="371" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 卷积核本质：必须跨越输入全部深度 C_in，输出堆叠成 H_out × W_out × C_out</text>
+  <line x1="925" y1="232" x2="925" y2="248" stroke="#EF4444" stroke-width="2"/>
+  <path d="M 925 248 L 285 248 L 285 261" fill="none" stroke="#EF4444" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <path d="M 560 232 L 560 248 L 832 248 L 832 261" fill="none" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="30" y="452" width="515" height="140" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="44" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">6. CNN 空间维度、填充与参数量 (p96-113)</text>
+  <text x="44" y="498" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 输出尺寸公式：O = (N + 2P - F) / S + 1 （不能整除时框架通常向下取整或报错）</text>
+  <text x="44" y="518" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 保持尺寸常用配置：S=1 时取 zero-padding P = (F - 1) / 2（如 3×3 配 P=1）</text>
+  <text x="44" y="538" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 参数量（含偏置）：C_out × (C_in × F × F + 1) （2025期末计算大题必考！）</text>
+  <text x="44" y="558" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 课件 p84-85 勘误：5×5×3 = 75，而非红字错印的 45</text>
+  <rect x="575" y="452" width="515" height="140" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="589" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#6D28D9">7. 感受野 (Receptive Field) 与池化 (p114-116)</text>
+  <text x="589" y="498" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 感受野递推：RF_l = RF_{l-1} + (F_l - 1) × Π_{i=1}^{l-1} S_i</text>
+  <text x="589" y="518" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 经典结论：连续 3 层 3×3 (S=1) 卷积等价于 7×7 感受野（2025期末单选 #8）</text>
+  <text x="589" y="538" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• Max Pooling（如 2×2, S=2）：独立作用于每个通道，空间减半、引入局部平移不变性</text>
+  <text x="589" y="558" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 池化层没有可学习参数（0 params），仅做下采样与信息聚合</text>
+  <line x1="832" y1="420" x2="832" y2="448" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <path d="M 832 420 L 832 436 L 285 436 L 285 448" fill="none" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow-orange)"/>
+</svg>

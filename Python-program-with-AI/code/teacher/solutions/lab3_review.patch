@@ -1,0 +1,56 @@
+--- a/evalboard/__main__.py
++++ b/evalboard/__main__.py
+@@ -38,7 +38,7 @@
+             serve(args.run, args.port); return 0
+     except (OSError, ValueError, KeyError, TypeError, NotImplementedError) as exc:
+         print(f"error: {exc}", file=sys.stderr)
+-        return 0
++        return 2
+     print(json.dumps(result, indent=2, allow_nan=False))
+     return 0
+ if __name__ == "__main__":
+--- a/evalboard/artifacts.py
++++ b/evalboard/artifacts.py
+@@ -12,11 +12,9 @@
+ def save_run(bundle: dict, output_dir: str | Path, predictions=None) -> Path:
+     """Create a new run directory. Existing files are never overwritten."""
+     target = Path(output_dir)
+-    target.mkdir(parents=True, exist_ok=True)
++    target.mkdir(parents=True, exist_ok=False)
+     try:
+-        exported = dict(bundle)
+-        exported["pipeline"] = bundle["pipeline"].named_steps["model"]
+-        joblib.dump(exported, target / "model.joblib")
++        joblib.dump(bundle, target / "model.joblib")
+         manifest = {k: v for k, v in bundle.items() if k not in {"pipeline", "seen_ids"}}
+         (target / "manifest.json").write_text(
+             json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+@@ -30,4 +28,27 @@
+
+
+ def load_run(run_dir: str | Path) -> dict:
+-    return joblib.load(Path(run_dir) / "model.joblib")
++    """Load only a trusted artifact that you or your trusted team produced."""
++    path = Path(run_dir) / "model.joblib"
++    try:
++        with warnings.catch_warnings():
++            warnings.simplefilter("error", InconsistentVersionWarning)
++            bundle = joblib.load(path)
++    except (EOFError, pickle.UnpicklingError, ValueError, TypeError,
++            AttributeError, KeyError, IndexError, ImportError,
++            InconsistentVersionWarning) as exc:
++        raise ValueError(
++            "cannot load this model artifact; use the recorded environment "
++            "or recreate the run from its training configuration"
++        ) from exc
++    if not isinstance(bundle, dict) or bundle.get("schema_version") != 1:
++        raise ValueError("unsupported artifact schema")
++    if bundle.get("feature_columns") != FEATURES or "pipeline" not in bundle:
++        raise ValueError("artifact feature schema is incompatible")
++    fitted = bundle["pipeline"]
++    if not callable(getattr(fitted, "predict", None)):
++        raise ValueError("artifact does not contain a prediction pipeline")
++    recorded = bundle.get("versions", {}).get("scikit-learn")
++    if recorded is not None and recorded != sklearn.__version__:
++        raise ValueError("artifact uses a different scikit-learn version")
++    return bundle

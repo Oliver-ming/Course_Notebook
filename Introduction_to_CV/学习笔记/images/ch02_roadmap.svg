@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="560" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="560" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">Week 2 知识脉络：图像滤波、模板匹配与多尺度金字塔 (P1–P91)</text>
+  <rect x="30" y="62" width="340" height="215" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="46" y="88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">1. 线性滤波与数学性质 (P15–P47)</text>
+  <line x1="44" y1="97" x2="356" y2="97" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="46" y="118" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 邻域加权求和：Box(均值)、Sharpening(锐化)</text>
+  <text x="46" y="138" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 线性平移不变系统(LTI) ⇔ 卷积运算</text>
+  <text x="46" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 核心代数律：交换律 / 结合律 / 分配律 / 冲激单位元</text>
+  <text x="46" y="178" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 边界填充(4种)：Fill(0)/Wrap/Copy/Reflect</text>
+  <text x="46" y="198" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 输出尺寸(3种)：full / same / valid</text>
+  <text x="46" y="218" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 微分算子衔接：Sobel 垂直/水平边缘模板</text>
+  <text x="46" y="238" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 混合图像：低频高斯 + 高频拉普拉斯</text>
+  <line x1="370" y1="170" x2="398" y2="170" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="400" y="62" width="340" height="215" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="416" y="88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">2. 高斯滤波与可分离性 (P37–P42)</text>
+  <line x1="414" y1="97" x2="726" y2="97" stroke="#10B981" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="416" y="118" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 空间加权：中心权重最高，随距离高斯衰减</text>
+  <text x="416" y="138" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 尺寸经验法则：半宽 ≥ 3σ → 核大小 ≥ (6σ+1)</text>
+  <text x="416" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 高斯卷积封闭性：两次 σ 卷积 ≡ 单次 √2 σ 卷积</text>
+  <text x="416" y="178" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 可分离性(Rank-1分解)：G(x,y) = g(x) g(y)</text>
+  <text x="416" y="198" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">  计算量从 O(MN·mn) 降至 O(MN·(m+n))</text>
+  <text x="416" y="218" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 期末必考原题(III.1)：3×3 高斯可分离乘法数对比</text>
+  <text x="416" y="238" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">  直接 9 次/px → 分离后 6 次/px（1.5倍加速）</text>
+  <line x1="740" y1="170" x2="768" y2="170" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="770" y="62" width="320" height="215" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="786" y="88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B45309">3. 去噪与非线性滤波 (P53–P61)</text>
+  <line x1="784" y1="97" x2="1076" y2="97" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="786" y="118" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 高斯噪声 → 线性高斯低通有效</text>
+  <text x="786" y="138" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 椒盐(脉冲)噪声 → 线性均值/高斯失效（污染扩散）</text>
+  <text x="786" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 中值滤波(Median)：取窗口中位数</text>
+  <text x="786" y="178" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">  ✗ 非线性（不满足叠加性）✓ 对离群点极鲁棒</text>
+  <text x="786" y="198" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 双边滤波(Bilateral)：空间距离 × 灰度差双权重</text>
+  <text x="786" y="218" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">  在平滑平坦区的同时锐利保边(Edge-preserving)</text>
+  <text x="786" y="238" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 拓展：加权中值 / 截断均值 (Clipped Mean)</text>
+  <line x1="560" y1="277" x2="560" y2="308" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="30" y="310" width="510" height="220" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="46" y="336" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#6D28D9">4. 模板匹配四阶演进 (P63–P71)</text>
+  <line x1="44" y1="345" x2="526" y2="345" stroke="#8B5CF6" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="46" y="366" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• Method 0 直接相关：Σ f·im → 亮斑偏置(Brightness Bias)，额头全亮</text>
+  <text x="46" y="386" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• Method 1 零均值相关：Σ (f - f̄)·im → 抑制平坦亮区，仅响应模式差异</text>
+  <text x="46" y="406" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• Method 2 SSD：Σ (f - im)² = Σf² - 2·filter(im,f) + filter(im², ones)</text>
+  <text x="46" y="426" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">  可用线性卷积加速！但对整体亮度偏移(Intensity Shift)敏感</text>
+  <text x="46" y="446" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• Method 3 归一化互相关 NCC (cv2.TM_CCOEFF_NORMED)：</text>
+  <text x="46" y="466" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">  减去各自均值并除以标准差乘积 = 零均值向量的余弦相似度 ∈ [-1, 1]</text>
+  <text x="46" y="486" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">  对线性亮度缩放 I' = αI + β 完全不变！</text>
+  <line x1="540" y1="420" x2="572" y2="420" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="575" y="310" width="515" height="220" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="591" y="336" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B91C1C">5. 高斯/拉普拉斯金字塔与由粗到精配准 (P72–P91)</text>
+  <line x1="589" y1="345" x2="1076" y2="345" stroke="#EF4444" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="591" y="366" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 采样混叠(Aliasing)：直接隔行隔列降采样会导致高频混叠失真</text>
+  <text x="591" y="386" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 高斯金字塔：先高斯低通滤波 → 再 2× 下采样（期末多选 II.1！）</text>
+  <text x="591" y="406" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 由粗到精配准(Coarse-to-Fine)：先在顶层(H/4×W/4)粗搜，再逐层细搜 ±s</text>
+  <text x="591" y="426" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">  警告：若模板依赖极细高频纹理，粗层可能失配！</text>
+  <text x="591" y="446" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 拉普拉斯金字塔：保存高频残差 L_i = G_i - Expand(G_{i+1})</text>
+  <text x="591" y="466" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 无损重构回路：由最粗层 G_k 逐级上采样平滑 + L_i 精确还原原图</text>
+  <text x="591" y="486" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 深度演进：SPPNet / FPN / PSPNet 多尺度特征金字塔一脉相承</text>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="680" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="560" y="42" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0F172A">第9课：离群点检测（Outlier Detection）知识脉络</text>
+  <text x="560" y="68" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">统一主线：定义正常参考（Reference） → 度量偏离程度（Deviation Score） → 阈值决策与人工核查（Decision）</text>
+
+  <!-- Core Question Banner -->
+  <rect x="40" y="86" width="1040" height="58" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="560" y="110" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">三大核心问题与分类体系（Slides 4–16）</text>
+  <text x="560" y="132" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">异常类型：全局（Global）/ 上下文（Contextual）/ 集体（Collective）  |  监督设定：有监督 / 半监督（仅正常）/ 无监督  |  警惕参考集污染与概念漂移</text>
+
+  <!-- Arrows from Banner to 4 Method Families -->
+  <line x1="170" y1="144" x2="170" y2="176" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="430" y1="144" x2="430" y2="176" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="690" y1="144" x2="690" y2="176" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="950" y1="144" x2="950" y2="176" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Family 1: Statistical -->
+  <rect x="40" y="182" width="248" height="206" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="164" y="208" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#6D28D9">1. 统计学模型（S17–29）</text>
+  <text x="56" y="232" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">参考：概率分布 / 密度估计</text>
+  <text x="56" y="256" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 参数：单变量 z-score、Grubbs 检验</text>
+  <text x="56" y="278" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 多变量：马哈拉诺比斯距离 (χ²)</text>
+  <text x="56" y="300" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 多模态：GMM 混合密度（非后验）</text>
+  <text x="56" y="322" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 非参数：1.5×IQR、直方图、KDE</text>
+  <text x="56" y="348" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">陷阱：均值/方差受污染拉偏</text>
+  <text x="56" y="368" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">陷阱：GMM 责任度高 ≠ 密度高</text>
+
+  <!-- Family 2: Proximity -->
+  <rect x="304" y="182" width="248" height="206" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="428" y="208" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#047857">2. 近邻与密度（S30–41）</text>
+  <text x="320" y="232" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">参考：邻域距离 / 局部可达密度</text>
+  <text x="320" y="256" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 固定半径 r：邻域内点占比</text>
+  <text x="320" y="278" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• k-近邻距离：第 k 近邻距离 / 和</text>
+  <text x="320" y="300" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• LOF：局部可达密度相对比值</text>
+  <text x="320" y="322" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">  LOF ≈ 1 局部正常；LOF ≫ 1 异常</text>
+  <text x="320" y="348" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#047857">优势：解决多密度簇全局尺度失效</text>
+  <text x="320" y="368" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">注意：k 是邻域规模，非簇个数</text>
+
+  <!-- Family 3: Reconstruction & Region -->
+  <rect x="568" y="182" width="248" height="206" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="692" y="208" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B45309">3. 重构与学习区域（S51–62）</text>
+  <text x="584" y="232" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">参考：低维结构 / 模式字典 / 边界</text>
+  <text x="584" y="256" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 数值低秩：截断 SVD 投影残差</text>
+  <text x="584" y="278" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 类别压缩：频繁模式码长（Bits）</text>
+  <text x="584" y="300" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 聚类辅助：噪声标签 / 归一化距离</text>
+  <text x="584" y="322" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 单类学习：One-Class SVM 边界</text>
+  <text x="584" y="348" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">陷阱：小簇可能是合法少数群体</text>
+  <text x="584" y="368" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">陷阱：模型容量过大将记住异常</text>
+
+  <!-- Family 4: Context, Collective & High-Dim -->
+  <rect x="832" y="182" width="248" height="206" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="956" y="208" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">4. 上下文/集体/高维（S63–81）</text>
+  <text x="848" y="232" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">参考：条件期望 / 群组基线 / 子空间</text>
+  <text x="848" y="256" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 上下文：同辈分组或条件预测残差</text>
+  <text x="848" y="278" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 集体：时间窗突发 / 空间 / 子图同构</text>
+  <text x="848" y="300" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 子空间：等深网格稀疏系数</text>
+  <text x="848" y="322" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 集成/高维：特征装袋、ABOD、iForest</text>
+  <text x="848" y="348" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1D4ED8">注意：ABOD 越小越异常（反向）</text>
+  <text x="848" y="368" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1D4ED8">iForest：平均孤立路径越短越异常</text>
+
+  <!-- Convergence Arrows to Evaluation & Practice -->
+  <line x1="164" y1="388" x2="400" y2="432" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="428" y1="388" x2="480" y2="432" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="692" y1="388" x2="640" y2="432" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="956" y1="388" x2="720" y2="432" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Evaluation & Practice Box -->
+  <rect x="40" y="438" width="1040" height="122" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="560" y="464" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#B91C1C">工程落地、阈值决策与防泄漏评估（Slides 82–89）</text>
+  <text x="64" y="490" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">1. 严防数据泄漏：标准化器（Scaler）、SVD 基向量、k 值与阈值必须在训练集/验证集拟合，严禁使用未来数据或测试集统计量。</text>
+  <text x="64" y="514" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">2. 不平衡评估铁律：99% 准确率可对应 0% 召回率！必须使用 Precision@K（审查预算）、Recall@K 与 PR 曲线（Precision-Recall）。</text>
+  <text x="64" y="538" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">3. 分数 ≠ 判决：预设告警比例（Contamination）只是运营预算假设，并非真实异常率；高分仅触发核查，不可自动删库。</text>
+
+  <!-- Footer Summary -->
+  <rect x="40" y="578" width="1040" height="78" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="560" y="604" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0F172A">考场答题黄金模板（Slide 88 &amp; 100）</text>
+  <text x="560" y="628" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#334155">① 明确分析单元（单条记录 / 上下文对 / 窗口或子图）与参考基线 → ② 选定度量得分并对齐方向 → ③ 给出可解释理由与合理核查动作（排查误报/定位异常）</text>
+</svg>

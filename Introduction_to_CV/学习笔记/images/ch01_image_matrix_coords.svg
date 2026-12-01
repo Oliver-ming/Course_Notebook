@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="560" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="560" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">核心机制图：图像张量内存布局、BGR/RGB/HSV 映射与坐标系对齐</text>
+  <rect x="30" y="62" width="480" height="465" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="46" y="88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">左上角原点坐标系：img[row, col] == img[y, x]</text>
+  <line x1="44" y1="97" x2="496" y2="97" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="46" y="118" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">行索引 y (垂直向下 ↑↓) × 列索引 x (水平向右 →)</text>
+  <text x="259" y="156" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">col / x (Width W) →</text>
+  <text x="73" y="252" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1D4ED8" transform="rotate(-90 73 252)">row / y (Height H) ↓</text>
+  <rect x="95" y="168" width="82" height="42" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="136" y="194" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">(0,0) 原点</text>
+  <rect x="177" y="168" width="82" height="42" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="218" y="194" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">(0,1)</text>
+  <rect x="259" y="168" width="82" height="42" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="300" y="194" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">(0,2)</text>
+  <rect x="341" y="168" width="82" height="42" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="382" y="194" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">(0,3)</text>
+  <rect x="95" y="210" width="82" height="42" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="136" y="236" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">(1,0)</text>
+  <rect x="177" y="210" width="82" height="42" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="218" y="236" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">(1,1)</text>
+  <rect x="259" y="210" width="82" height="42" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="300" y="236" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">(1,2)</text>
+  <rect x="341" y="210" width="82" height="42" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="382" y="236" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">(1,3)</text>
+  <rect x="95" y="252" width="82" height="42" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="136" y="278" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">(2,0)</text>
+  <rect x="177" y="252" width="82" height="42" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+  <text x="218" y="278" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">img[2,1]</text>
+  <rect x="259" y="252" width="82" height="42" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="300" y="278" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">(2,2)</text>
+  <rect x="341" y="252" width="82" height="42" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="382" y="278" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">(2,3)</text>
+  <rect x="95" y="294" width="82" height="42" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="136" y="320" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">(3,0)</text>
+  <rect x="177" y="294" width="82" height="42" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="218" y="320" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">(3,1)</text>
+  <rect x="259" y="294" width="82" height="42" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="300" y="320" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">(3,2)</text>
+  <rect x="341" y="294" width="82" height="42" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="382" y="320" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#0F172A">(3,3)</text>
+  <rect x="52" y="356" width="436" height="150" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="68" y="382" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">✓ 正确访问：img[y, x] 或 img[row, col]</text>
+  <text x="68" y="405" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1E3A8A">img.shape == (H, W, 3)  # 第0轴=高度y, 第1轴=宽度x</text>
+  <text x="68" y="434" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B91C1C">✗ 常见错误：img[x, y]（把 OpenCV 画图坐标 (x,y) 当矩阵下标）</text>
+  <text x="68" y="458" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">注意：cv2.circle(img, (x, y), ...) 参数是 (x,y)，而 NumPy 切片是 [y,x]！</text>
+  <text x="68" y="484" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#475569">记忆口诀：Matrix 先行后列 [r, c]；Screen 先横后纵 (x, y)</text>
+  <rect x="535" y="62" width="555" height="225" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="551" y="88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B45309">通道顺序与灰度投影：BGR vs RGB vs Grayscale</text>
+  <line x1="549" y1="97" x2="1076" y2="97" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="551" y="118" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">1. OpenCV imread() 默认顺序：[B, G, R]（历史兼容原因）</text>
+  <text x="551" y="138" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">   • 纯红色像素在 OpenCV BGR 中为 [0, 0, 255]；在 RGB 中为 [255, 0, 0]</text>
+  <text x="551" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">2. 亮度加权灰度转换（人眼视锥细胞敏感度 G &gt; R &gt; B）：</text>
+  <text x="551" y="178" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">   Gray = 0.299 × R + 0.587 × G + 0.114 × B   → 输出形状 (H, W)</text>
+  <text x="551" y="198" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">3. 拆通道：b, g, r = cv2.split(img) → 每张单通道都是 2D 灰度强度图</text>
+  <text x="551" y="218" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">4. 内存公式：H × W × C × sizeof(dtype)，如 1080×1920×3 uint8 ≈ 6.22 MB</text>
+  <rect x="535" y="305" width="555" height="222" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="551" y="331" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#6D28D9">HSV 圆柱颜色空间 &amp; OpenCV uint8 量化规则</text>
+  <line x1="549" y1="340" x2="1076" y2="340" stroke="#8B5CF6" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="551" y="361" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 定义域（数学理论）：H ∈ [0°, 360°), S ∈ [0, 1], V ∈ [0, 1]</text>
+  <text x="551" y="381" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 核心计算：M = max(R,G,B), m = min(R,G,B), Δ = M - m</text>
+  <text x="551" y="401" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">  V = M;   S = Δ / M (若 M &gt; 0 否则 0)  ← 必须判零！</text>
+  <text x="551" y="421" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• OpenCV uint8 存储陷阱：</text>
+  <text x="551" y="441" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">  uint8 最大只能存 255，存不下 360 → H 被减半压缩到 [0, 179]！</text>
+  <text x="551" y="461" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">  S 与 V 被线性缩放到 [0, 255]；若用 float32 图像则 H ∈ [0, 360)</text>
+  <text x="551" y="481" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 课件 P84 勘误：S 和 V 卡片底部的两行说明文字完全重复粘贴了</text>
+</svg>

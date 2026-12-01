@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="1120" height="680" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560.0" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#0F172A">第 5.1 课：递归（Recursion）核心知识图谱</text>
+  <text x="560.0" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#64748B">核心思维：信仰之跃（Leap of Faith）与调用栈模型 → 递推复杂度求解 → 重叠子问题剪枝与经典回溯</text>
+  <rect x="330" y="78" width="460" height="52" rx="26" fill="#1E3A8A" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="560" y="102" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">递归本质：大问题归约到同类更小子问题</text>
+  <text x="560" y="121" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#BFDBFE">Base Case (终止基准) + Recursive Formula (严格收敛)</text>
+  <path d="M 420 130 C 420 150, 198 145, 198 168" fill="none" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 560 130 L 560 168" fill="none" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <path d="M 700 130 C 700 150, 922 145, 922 168" fill="none" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <g>
+    <rect x="28" y="170" width="340" height="212" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+    <rect x="28" y="170" width="340" height="34" rx="12" fill="#1D4ED8"/>
+    <rect x="28" y="190" width="340" height="14" fill="#1D4ED8"/>
+    <text x="42" y="192" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">1. 递归基础与执行模型</text>
+    <rect x="259.5" y="177" width="98.5" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.2"/>
+    <text x="308.75" y="191" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#FFFFFF">Slides 1-19</text>
+    <circle cx="44" cy="222" r="3.2" fill="#1D4ED8"/>
+    <text x="54" y="226" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">直觉与信仰：<tspan font-weight="400" fill="#1E293B"> 俄罗斯套娃；假定子问题已解</tspan></text>
+    <circle cx="44" cy="246" r="3.2" fill="#1D4ED8"/>
+    <text x="54" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">两大核心要素：<tspan font-weight="400" fill="#1E293B"> Base Case + 收敛的 Recursive Case</tspan></text>
+    <circle cx="44" cy="270" r="3.2" fill="#1D4ED8"/>
+    <text x="54" y="274" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">底层内存模型：<tspan font-weight="400" fill="#1E293B"> 调用栈压入独立栈帧 ("Clones")</tspan></text>
+    <circle cx="44" cy="294" r="3.2" fill="#1D4ED8"/>
+    <text x="54" y="298" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">空间本质：<tspan font-weight="400" fill="#1E293B"> Auxiliary Space = 最大栈深 × O(1)</tspan></text>
+    <circle cx="44" cy="318" r="3.2" fill="#DC2626"/>
+    <text x="54" y="322" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">致命陷阱：<tspan font-weight="400" fill="#991B1B"> 缺失 Base Case → Stack Overflow</tspan></text>
+    <circle cx="44" cy="342" r="3.2" fill="#1D4ED8"/>
+    <text x="54" y="346" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">基础题型：<tspan font-weight="400" fill="#1E293B"> sumEven / countChar / isPalindrome</tspan></text>
+  </g>
+  <g>
+    <rect x="390" y="170" width="340" height="212" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.8"/>
+    <rect x="390" y="170" width="340" height="34" rx="12" fill="#6D28D9"/>
+    <rect x="390" y="190" width="340" height="14" fill="#6D28D9"/>
+    <text x="404" y="192" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">2. 递归分类与 Python 特性</text>
+    <rect x="644.0" y="177" width="76.0" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.2"/>
+    <text x="682.0" y="191" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#FFFFFF">Taxonomy</text>
+    <circle cx="406" cy="222" r="3.2" fill="#6D28D9"/>
+    <text x="416" y="226" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">线性递归：<tspan font-weight="400" fill="#1E293B"> 每层至多 1 次调用 (Factorial/Sum)</tspan></text>
+    <circle cx="406" cy="246" r="3.2" fill="#6D28D9"/>
+    <text x="416" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">二路/树形递归：<tspan font-weight="400" fill="#1E293B"> 每层 ≥2 次调用 (空间 = 树深!)</tspan></text>
+    <circle cx="406" cy="270" r="3.2" fill="#6D28D9"/>
+    <text x="416" y="274" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">尾递归识别：<tspan font-weight="400" fill="#1E293B"> 返回前最后一步，无外层二次运算</tspan></text>
+    <circle cx="406" cy="294" r="3.2" fill="#DC2626"/>
+    <text x="416" y="298" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">Python 真相：<tspan font-weight="400" fill="#991B1B"> 无 TCO 优化！保留完整 Traceback</tspan></text>
+    <circle cx="406" cy="318" r="3.2" fill="#6D28D9"/>
+    <text x="416" y="322" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">深度限制：<tspan font-weight="400" fill="#1E293B"> sys.getrecursionlimit() 默认 1000</tspan></text>
+    <circle cx="406" cy="342" r="3.2" fill="#6D28D9"/>
+    <text x="416" y="346" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">工程对策：<tspan font-weight="400" fill="#1E293B"> 深度 &gt;10³ 时改写为迭代或显式栈</tspan></text>
+  </g>
+  <g>
+    <rect x="752" y="170" width="340" height="212" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+    <rect x="752" y="170" width="340" height="34" rx="12" fill="#047857"/>
+    <rect x="752" y="190" width="340" height="14" fill="#047857"/>
+    <text x="766" y="192" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">3. 迭代对比与二分查找</text>
+    <rect x="976.0" y="177" width="106.0" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.2"/>
+    <text x="1029.0" y="191" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#FFFFFF">Slides 20-32</text>
+    <circle cx="768" cy="222" r="3.2" fill="#047857"/>
+    <text x="778" y="226" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">本质对比：<tspan font-weight="400" fill="#1E293B"> 隐式调用栈 vs. 循环变量 O(1) 空间</tspan></text>
+    <circle cx="768" cy="246" r="3.2" fill="#047857"/>
+    <text x="778" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">互转定理：<tspan font-weight="400" fill="#1E293B"> 尾递归→while；一般递归→显式栈</tspan></text>
+    <circle cx="768" cy="270" r="3.2" fill="#DC2626"/>
+    <text x="778" y="274" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">边界陷阱：<tspan font-weight="400" fill="#991B1B"> 必须判 left &gt; right 防无限递归</tspan></text>
+    <circle cx="768" cy="294" r="3.2" fill="#047857"/>
+    <text x="778" y="298" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">2 的幂证明：<tspan font-weight="400" fill="#1E293B"> g(n) ≤ a·log₂n + b → Θ(log n)</tspan></text>
+    <circle cx="768" cy="318" r="3.2" fill="#047857"/>
+    <text x="778" y="322" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">一般 n 推广：<tspan font-weight="400" fill="#1E293B"> 向上取整到 n' = 2^⌈log₂n⌉ &lt; 2n</tspan></text>
+    <circle cx="768" cy="342" r="3.2" fill="#047857"/>
+    <text x="778" y="346" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">Binary Sum：<tspan font-weight="400" fill="#1E293B"> 空间由 O(n) 降至 O(log n)</tspan></text>
+  </g>
+  <path d="M 470 382 L 470 400 L 285 400 L 285 418" fill="none" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <path d="M 650 382 L 650 400 L 835 400 L 835 418" fill="none" stroke="#EF4444" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <g>
+    <rect x="28" y="420" width="514" height="232" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+    <rect x="28" y="420" width="514" height="34" rx="12" fill="#B45309"/>
+    <rect x="28" y="440" width="514" height="14" fill="#B45309"/>
+    <text x="42" y="442" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">4. 递推关系（Recurrence）与复杂度实战</text>
+    <rect x="426.0" y="427" width="106.0" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.2"/>
+    <text x="479.0" y="441" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#FFFFFF">Slides 33-36</text>
+    <circle cx="44" cy="472" r="3.2" fill="#B45309"/>
+    <text x="54" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">线性步长缩减：<tspan font-weight="400" fill="#1E293B"> T(n) = T(n - 2) + c  ⇒  Θ(n)  (树深 n/2，每层 O(1))</tspan></text>
+    <circle cx="44" cy="496" r="3.2" fill="#B45309"/>
+    <text x="54" y="500" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">折半 + 常数代价：<tspan font-weight="400" fill="#1E293B"> T(n) = T(n/2) + c  ⇒  Θ(log n)  (二分查找)</tspan></text>
+    <circle cx="44" cy="520" r="3.2" fill="#DC2626"/>
+    <text x="54" y="524" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">Slide 34 陷阱：<tspan font-weight="400" fill="#991B1B"> 若误将每层写成 +n 则 T(n)=T(n/2)+n ⇒ Θ(n)！</tspan></text>
+    <circle cx="44" cy="544" r="3.2" fill="#B45309"/>
+    <text x="54" y="548" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">两路折半 + 线性：<tspan font-weight="400" fill="#1E293B"> T(n) = 2T(n/2) + Θ(n)  ⇒  Θ(n log n)  (Merge Sort)</tspan></text>
+    <circle cx="44" cy="568" r="3.2" fill="#B45309"/>
+    <text x="54" y="572" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">三路折半递归：<tspan font-weight="400" fill="#1E293B"> T(n) = 3T(n/2) + c  ⇒  Θ(n^(log₂3)) ≈ Θ(n^1.585)</tspan></text>
+    <circle cx="44" cy="592" r="3.2" fill="#B45309"/>
+    <text x="54" y="596" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">通用分析法：<tspan font-weight="400" fill="#1E293B"> 递归树求和 / 展开法 (Expansion) / Master Theorem</tspan></text>
+  </g>
+  <g>
+    <rect x="578" y="420" width="514" height="232" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.8"/>
+    <rect x="578" y="420" width="514" height="34" rx="12" fill="#B91C1C"/>
+    <rect x="578" y="440" width="514" height="14" fill="#B91C1C"/>
+    <text x="592" y="442" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">5. 指数爆炸、记忆化与经典递归模型</text>
+    <rect x="931.0" y="427" width="151.0" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.2"/>
+    <text x="1006.5" y="441" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#FFFFFF">Slides 37-41 &amp; Lab</text>
+    <circle cx="594" cy="472" r="3.2" fill="#DC2626"/>
+    <text x="604" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#7F1D1D">朴素 Fibonacci：<tspan font-weight="400" fill="#991B1B"> 精确调用 2F_{n+1}-1 次 ⇒ Θ(φ^n) 指数爆炸，空间 O(n)</tspan></text>
+    <circle cx="594" cy="496" r="3.2" fill="#B91C1C"/>
+    <text x="604" y="500" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#7F1D1D">记忆化 (Memo)：<tspan font-weight="400" fill="#1E293B"> 缓存子问题剪枝至 2n-1 节点 ⇒ O(n)；避开 memo=[] 坑</tspan></text>
+    <circle cx="594" cy="520" r="3.2" fill="#B91C1C"/>
+    <text x="604" y="524" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#7F1D1D">线性双返回值：<tspan font-weight="400" fill="#1E293B"> fib_pair(n) 返回 (F_n, F_{n-1})，无哈希表 O(n)</tspan></text>
+    <circle cx="594" cy="544" r="3.2" fill="#B91C1C"/>
+    <text x="604" y="548" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#7F1D1D">汉诺塔 (Lab Q1)：<tspan font-weight="400" fill="#1E293B"> M(n) = 2M(n-1) + 1 = 2^n - 1  (上界 = 最优下界)</tspan></text>
+    <circle cx="594" cy="568" r="3.2" fill="#B91C1C"/>
+    <text x="604" y="572" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#7F1D1D">全排列回溯：<tspan font-weight="400" fill="#1E293B"> used[] 标记 + path.pop() 撤销 + path.copy() 防空列表</tspan></text>
+    <circle cx="594" cy="592" r="3.2" fill="#B91C1C"/>
+    <text x="604" y="596" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#7F1D1D">英国尺 &amp; 判序：<tspan font-weight="400" fill="#1E293B"> Binary Recursion 分形绘制；is_sorted(arr, n)</tspan></text>
+  </g>
+</svg>

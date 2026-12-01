@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 672" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/></marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/></marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="672" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="560.0" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">第 8.2 课：树的遍历与重构知识架构</text>
+  <text x="560.0" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#64748B">Tree Traversal &amp; Reconstruction — DFS 欧拉游览、BFS 队列与序列化唯一性定理</text>
+  <rect x="28" y="82" width="392" height="468" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <path d="M 40 82 H 408 Q 420 82 420 94 V 116 H 28 V 94 Q 28 82 40 82 Z" fill="#DBEAFE"/>
+  <line x1="28" y1="116" x2="420" y2="116" stroke="#3B82F6" stroke-width="1"/>
+  <text x="44" y="105" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">1. 深度优先遍历 (DFS) ★ 空间 O(h)</text>
+  <rect x="44" y="128" width="360" height="158" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <path d="M 54 128 H 394 Q 404 128 404 138 V 158 H 44 V 138 Q 44 128 54 128 Z" fill="#F1F5F9"/>
+  <line x1="44" y1="158" x2="404" y2="158" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="58" y="149" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#334155">三大序列与欧拉游览 (Euler Tour) 统一视角</text>
+  <text x="58" y="178" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#1D4ED8">• Pre-order  (根→左→右) [左侧]:</text>
+  <text x="58" y="197" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">  自顶向下创建/复制树 (Tree Copy)</text>
+  <text x="58" y="216" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#B45309">• In-order   (左→根→右) [下方]:</text>
+  <text x="58" y="235" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">  BST 升序输出 / 算术表达式中缀式 (需加括号)</text>
+  <text x="58" y="254" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#047857">• Post-order (左→右→根) [右侧]:</text>
+  <text x="58" y="273" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#334155">  自底向上销毁树 / 叶子计数 / 树高 / RPN 求值</text>
+  <rect x="44" y="298" width="360" height="172" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <path d="M 54 298 H 394 Q 404 298 404 308 V 328 H 44 V 308 Q 44 298 54 298 Z" fill="#EDE9FE"/>
+  <line x1="44" y1="328" x2="404" y2="328" stroke="#8B5CF6" stroke-width="1"/>
+  <text x="58" y="319" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#6D28D9">三种工程实现对比 (时间均 O(n))</text>
+  <text x="58" y="348" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#4C1D95">• 递归 DFS:</text>
+  <text x="58" y="367" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#4C1D95">  系统调用栈 O(h)（链状树 Θ(n) 恐触发栈溢出）</text>
+  <text x="58" y="386" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#4C1D95">• 显式栈迭代 DFS:</text>
+  <text x="58" y="405" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#4C1D95">  前序先压 right 再压 left；</text>
+  <text x="58" y="424" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#4C1D95">  后序难点: 单栈 + prev 指针实现真 O(h) 空间</text>
+  <text x="58" y="443" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#4C1D95">• Morris 遍历:</text>
+  <text x="58" y="462" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#4C1D95">  借用叶子右空指针建临时线索 → O(1) 额外空间</text>
+  <rect x="44" y="482" width="360" height="54" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="58" y="504" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#B45309">⚠ 树高口径陷阱 (Exercise 4 P1):</text>
+  <text x="58" y="524" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#78350F">节点数口径(空=0, 单=1) vs 边数口径(空=-1, 单=0)</text>
+  <rect x="438" y="82" width="304" height="468" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <path d="M 450 82 H 730 Q 742 82 742 94 V 116 H 438 V 94 Q 438 82 450 82 Z" fill="#D1FAE5"/>
+  <line x1="438" y1="116" x2="742" y2="116" stroke="#10B981" stroke-width="1"/>
+  <text x="454" y="105" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">2. 广度优先遍历 (BFS) ★ 空间 O(w)</text>
+  <rect x="454" y="128" width="272" height="174" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <path d="M 464 128 H 716 Q 726 128 726 138 V 158 H 454 V 138 Q 454 128 464 128 Z" fill="#D1FAE5"/>
+  <line x1="454" y1="158" x2="726" y2="158" stroke="#10B981" stroke-width="1"/>
+  <text x="468" y="149" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">层序遍历机制 (FIFO Queue)</text>
+  <text x="468" y="178" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#065F46">• 按层 0, 1, 2... 从左到右逐个访问</text>
+  <text x="468" y="198" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#047857">• 分层统计核心技巧 (Slide 18):</text>
+  <text x="468" y="218" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#065F46">  len_q = len(q)</text>
+  <text x="468" y="238" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#065F46">  锁定当前层节点数后再循环弹出，</text>
+  <text x="468" y="258" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#065F46">  精确统计每层节点与维护 curr_level</text>
+  <text x="468" y="278" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#065F46">• 空间复杂度 O(w)（w 为最大层宽）</text>
+  <rect x="454" y="316" width="272" height="220" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <path d="M 464 316 H 716 Q 726 316 726 326 V 346 H 454 V 326 Q 454 316 464 316 Z" fill="#FEE2E2"/>
+  <line x1="454" y1="346" x2="726" y2="346" stroke="#EF4444" stroke-width="1"/>
+  <text x="468" y="337" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B91C1C">工程陷阱 &amp; DFS vs. BFS 对决</text>
+  <text x="468" y="366" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#B91C1C">⚠ Python 队列性能陷阱:</text>
+  <text x="468" y="385.5" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#7F1D1D">  list.pop(0) 搬移 O(n) 元素</text>
+  <text x="468" y="405.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#7F1D1D">  导致完全二叉树总时间退化 Θ(n²)!</text>
+  <text x="468" y="424.5" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#047857">✓ 必须使用 collections.deque</text>
+  <text x="468" y="444.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#7F1D1D">  popleft() 严格 O(1)，总时间 O(n)</text>
+  <text x="468" y="463.5" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#7F1D1D">• 谁更省空间？看树形！</text>
+  <text x="468" y="483.5" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#7F1D1D">  矮胖满树: DFS O(log n) 胜 BFS O(n)</text>
+  <text x="468" y="503.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#7F1D1D">  高瘦链树: BFS O(1) 胜 DFS O(n)</text>
+  <rect x="760" y="82" width="332" height="468" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <path d="M 772 82 H 1080 Q 1092 82 1092 94 V 116 H 760 V 94 Q 760 82 772 82 Z" fill="#EDE9FE"/>
+  <line x1="760" y1="116" x2="1092" y2="116" stroke="#8B5CF6" stroke-width="1"/>
+  <text x="776" y="105" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#6D28D9">3. 序列化与唯一重构 ★ 期末大题</text>
+  <rect x="776" y="128" width="300" height="162" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <path d="M 786 128 H 1066 Q 1076 128 1076 138 V 158 H 776 V 138 Q 776 128 786 128 Z" fill="#DBEAFE"/>
+  <line x1="776" y1="158" x2="1076" y2="158" stroke="#3B82F6" stroke-width="1"/>
+  <text x="790" y="149" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">单序列 + '#' 空节点标记</text>
+  <text x="790" y="178" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#047857">• Pre-order + '#'  → ✓ 唯一确定</text>
+  <text x="790" y="197.5" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#1E3A8A">  迭代器 O(n) 递归还原 (Ex 4 P2)</text>
+  <text x="790" y="217.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#047857">• Post-order + '#' → ✓ 唯一确定</text>
+  <text x="790" y="236.5" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#1E3A8A">  从右往左按 根→右→左 还原</text>
+  <text x="790" y="256.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#B91C1C">• In-order + '#'   → ✗ 仍不唯一！</text>
+  <text x="790" y="275.5" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#1D4ED8">★ 定理: n 节点树必含 n + 1 个 '#'</text>
+  <rect x="776" y="304" width="300" height="232" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <path d="M 786 304 H 1066 Q 1076 304 1076 314 V 334 H 776 V 314 Q 776 304 786 304 Z" fill="#EDE9FE"/>
+  <line x1="776" y1="334" x2="1076" y2="334" stroke="#8B5CF6" stroke-width="1"/>
+  <text x="790" y="325" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#6D28D9">双序列重构（节点值需互异）</text>
+  <text x="790" y="354" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#047857">• Pre + In  → ✓ 唯一确定</text>
+  <text x="790" y="373.5" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#047857">• Post + In → ✓ 唯一确定</text>
+  <text x="790" y="393.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#4C1D95">  HashMap 索引 + 闭区间 ⇒ O(n) 时间</text>
+  <text x="790" y="412.5" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#B91C1C">• Pre + Post → ⚠ 一般不唯一！</text>
+  <text x="790" y="432.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#4C1D95">  反例: Pre=[1,2], Post=[2,1] 对应 2 棵树</text>
+  <text x="790" y="451.5" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#6D28D9">• 唯一充要条件:</text>
+  <text x="790" y="471.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#4C1D95">  原树为真二叉树 (Proper/Full, 度∈{0,2})</text>
+  <text x="790" y="490.5" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#1D4ED8">• 计数定理: k 个单孩子节点 ⇒ 2^k 棵树</text>
+  <rect x="28" y="566" width="1064" height="82" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="48" y="594" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0F172A">考场实战记忆口诀（四大高频坑点）</text>
+  <text x="48" y="620" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#334155">① 前序/后序定【根】位，中序定【左右】分界；   ② RPN 栈求值先弹 rhs 再弹 lhs；   ③ 迭代后序单栈必配 prev；   ④ 无中序时唯靠 '#' 或真二叉树才能定唯一。</text>
+</svg>

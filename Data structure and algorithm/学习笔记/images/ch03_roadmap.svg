@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1120" height="760" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="560.0" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#0F172A">第 3 课：基本排序与链表知识脉络</text>
+  <text x="560.0" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#64748B">UFUG 2602 · 增量式排序与稳定性 vs. 链式线性表与指针结构全景对比</text>
+  <rect x="360" y="82" width="400" height="44" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="560" y="109" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#4C1D95">第 3 课：基本排序与链表（Sorting &amp; Linked Lists）</text>
+  <path d="M 460 126 L 460 146 L 285 146 L 285 166" fill="none" stroke="#2563EB" stroke-width="2.0" marker-end="url(#arrow-blue)"/>
+  <path d="M 660 126 L 660 146 L 835 146 L 835 166" fill="none" stroke="#059669" stroke-width="2.0" marker-end="url(#arrow-emerald)"/>
+  <rect x="32" y="170" width="506" height="560" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 32 208 L 32 182 Q 32 170 44 170 L 526 170 Q 538 170 538 182 L 538 208 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="285.0" y="194.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">一、基本排序（Basic Sorting）</text>
+  <rect x="50" y="220" width="470" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="285" y="243" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">统一框架：Sorted Portion + Unsorted Portion（每轮扩大已排区 1 位）</text>
+  <text x="285" y="266" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#475569">核心评价：稳定性 (Stability) · 原地性 (O(1) 空间) · 逆序对消除数</text>
+  <rect x="50" y="296" width="470" height="96" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <path d="M 50 326 L 50 308 Q 50 296 62 296 L 508 296 Q 520 296 520 308 L 520 326 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="285.0" y="316.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">冒泡排序 (Bubble Sort)</text>
+  <text x="68" y="348" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#334155">相邻比较，逆序即交换；第 i 轮比较 n-1-i 次 + swapped 早停优化</text>
+  <text x="68" y="374" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">最坏/平均 Θ(n²) · 最优 Θ(n) · 空间 O(1) · 稳定 ✅</text>
+  <rect x="50" y="404" width="470" height="96" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <path d="M 50 434 L 50 416 Q 50 404 62 404 L 508 404 Q 520 404 520 416 L 520 434 Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="285.0" y="424.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B45309">选择排序 (Selection Sort)</text>
+  <text x="68" y="456" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#334155">扫描未排序区找最小值，直接与首元交换（总交换次数 ≤ n-1 = O(n)）</text>
+  <text x="68" y="482" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#B45309">恒定 Θ(n²)（无法早停）· 空间 O(1) · 不稳定 ❌ ([5a,5b,2])</text>
+  <rect x="50" y="512" width="470" height="96" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <path d="M 50 542 L 50 524 Q 50 512 62 512 L 508 512 Q 520 512 520 524 L 520 542 Z" fill="#D1FAE5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="285.0" y="532.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">插入排序 (Insertion Sort)</text>
+  <text x="68" y="564" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#334155">取未排序区首元素 key，在已排序区从右向左挪位并插入合适位置</text>
+  <text x="68" y="590" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#047857">最坏 Θ(n²) · 最优 Θ(n) · 空间 O(1) · 稳定 ✅</text>
+  <rect x="50" y="620" width="470" height="96" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <path d="M 50 650 L 50 632 Q 50 620 62 620 L 508 620 Q 520 620 520 632 L 520 650 Z" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="285.0" y="640.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#6D28D9">计数排序 (Counting Sort)</text>
+  <text x="68" y="672" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#334155">非比较排序：对小值域 [1, U] 整数建桶统计频次后重构输出</text>
+  <text x="68" y="698" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#6D28D9">时间 O(n+U) · 空间 O(U) 非原地 · 前缀和版稳定 ✅</text>
+  <rect x="582" y="170" width="506" height="560" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 582 208 L 582 182 Q 582 170 594 170 L 1076 170 Q 1088 170 1088 182 L 1088 208 Z" fill="#D1FAE5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="835.0" y="194.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">二、链表（Linked Lists）与序列对比</text>
+  <rect x="600" y="220" width="470" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="835" y="243" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">动机：消除动态数组预留冗余空间与中间插删 O(n) 搬移代价</text>
+  <text x="835" y="266" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#475569">代价：非连续内存 ⇒ 失去下标 O(1) 随机访问，每节点多存指针</text>
+  <rect x="600" y="296" width="470" height="96" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <path d="M 600 326 L 600 308 Q 600 296 612 296 L 1058 296 Q 1070 296 1070 308 L 1070 326 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="835.0" y="316.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">单向链表 (Singly Linked List)</text>
+  <text x="618" y="348" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#334155">ListNode(data, next) + head/tail/size；头插/尾插/头删均为 O(1)</text>
+  <text x="618" y="374" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#1D4ED8">痛点：remove_last() 需找前驱仍为 O(n)；插节点先连后继再断旧链</text>
+  <rect x="600" y="404" width="470" height="96" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <path d="M 600 434 L 600 416 Q 600 404 612 404 L 1058 404 Q 1070 404 1070 416 L 1070 434 Z" fill="#D1FAE5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="835.0" y="424.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">哨兵双向链表 (Sentinel DLL)</text>
+  <text x="618" y="456" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#334155">节点存 _prev/_next；永久哑元 _header 与 _trailer 消除所有边界特判</text>
+  <text x="618" y="482" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#047857">优势：任意已知节点 _insert_between / _delete_node 严格 O(1)！</text>
+  <rect x="600" y="512" width="470" height="96" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <path d="M 600 542 L 600 524 Q 600 512 612 512 L 1058 512 Q 1070 512 1070 524 L 1070 542 Z" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="835.0" y="532.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#6D28D9">循环链表 (Circularly Linked List)</text>
+  <text x="618" y="564" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="500" fill="#334155">尾节点 next 指回 head；只需单个 tail 指针即可同时 O(1) 控头尾</text>
+  <text x="618" y="590" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#6D28D9">应用：rotate() = (tail = tail.next) 实现 O(1) 轮转调度 Round-Robin</text>
+  <rect x="600" y="620" width="470" height="96" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <path d="M 600 648 L 600 632 Q 600 620 612 620 L 1058 620 Q 1070 620 1070 632 L 1070 648 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="835.0" y="639.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">数组序列 vs. 链表序列（Slide 78 终极对比）</text>
+  <text x="616" y="666" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">• 随机访问：数组 O(1) vs 链表 O(n)  |  已知位置插删：数组 O(n) vs 链表 O(1)</text>
+  <text x="616" y="690" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#475569">• 性能一致性：数组扩容有尖峰 vs 链表严格 O(1)  |  内存：无指针 vs 额外指针</text>
+</svg>

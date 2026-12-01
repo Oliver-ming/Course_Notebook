@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1120" height="720" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="560.0" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#0F172A">二分查找（Binary Search）区间折半轨迹与复杂度对比</text>
+  <text x="560.0" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#64748B">有序数组 S = [3, 7, 9, 12, 13, 18, 20, 23, 27] 查找 target = 18 · 活跃区间逐轮减半推导</text>
+  <rect x="32" y="84" width="1056" height="368" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="56" y="114" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F172A">1. 二分查找执行轨迹（每轮淘汰一半：left = mid + 1 或 right = mid - 1）</text>
+  <text x="192.0" y="144" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748B">[0]</text>
+  <text x="256.0" y="144" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748B">[1]</text>
+  <text x="320.0" y="144" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748B">[2]</text>
+  <text x="384.0" y="144" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748B">[3]</text>
+  <text x="448.0" y="144" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748B">[4]</text>
+  <text x="512.0" y="144" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748B">[5]</text>
+  <text x="576.0" y="144" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748B">[6]</text>
+  <text x="640.0" y="144" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748B">[7]</text>
+  <text x="704.0" y="144" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#64748B">[8]</text>
+  <rect x="48" y="172" width="86" height="30" rx="15.0" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="91.0" y="191.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#B45309">第 1 轮</text>
+  <rect x="162" y="162" width="60" height="46" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="192.0" y="191" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1E3A8A">3</text>
+  <text x="192.0" y="226" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">▲ L</text>
+  <rect x="226" y="162" width="60" height="46" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="256.0" y="191" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1E3A8A">7</text>
+  <rect x="290" y="162" width="60" height="46" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="320.0" y="191" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1E3A8A">9</text>
+  <rect x="354" y="162" width="60" height="46" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="384.0" y="191" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1E3A8A">12</text>
+  <rect x="418" y="162" width="60" height="46" rx="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="448.0" y="191" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#B45309">13</text>
+  <text x="448.0" y="226" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#B45309">▲ M</text>
+  <rect x="482" y="162" width="60" height="46" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="512.0" y="191" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1E3A8A">18</text>
+  <rect x="546" y="162" width="60" height="46" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="576.0" y="191" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1E3A8A">20</text>
+  <rect x="610" y="162" width="60" height="46" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="640.0" y="191" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1E3A8A">23</text>
+  <rect x="674" y="162" width="60" height="46" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="704.0" y="191" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1E3A8A">27</text>
+  <text x="704.0" y="226" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">▲ R</text>
+  <rect x="754" y="164" width="316" height="44" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="912" y="191" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#78350F">S[4] = 13 &lt; 18 ⇒ left = 4 + 1 = 5（淘汰左半 [0..4]）</text>
+  <rect x="48" y="268" width="86" height="30" rx="15.0" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+  <text x="91.0" y="287.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#1D4ED8">第 2 轮</text>
+  <rect x="162" y="258" width="60" height="46" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="192.0" y="287" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#94A3B8">3</text>
+  <rect x="226" y="258" width="60" height="46" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="256.0" y="287" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#94A3B8">7</text>
+  <rect x="290" y="258" width="60" height="46" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="320.0" y="287" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#94A3B8">9</text>
+  <rect x="354" y="258" width="60" height="46" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="384.0" y="287" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#94A3B8">12</text>
+  <rect x="418" y="258" width="60" height="46" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="448.0" y="287" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#94A3B8">13</text>
+  <rect x="482" y="258" width="60" height="46" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="512.0" y="287" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1E3A8A">18</text>
+  <text x="512.0" y="322" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">▲ L</text>
+  <rect x="546" y="258" width="60" height="46" rx="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="576.0" y="287" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#B45309">20</text>
+  <text x="576.0" y="322" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#B45309">▲ M</text>
+  <rect x="610" y="258" width="60" height="46" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="640.0" y="287" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1E3A8A">23</text>
+  <rect x="674" y="258" width="60" height="46" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="704.0" y="287" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1E3A8A">27</text>
+  <text x="704.0" y="322" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">▲ R</text>
+  <rect x="754" y="260" width="316" height="44" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="912" y="287" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1E3A8A">S[6] = 20 &gt; 18 ⇒ right = 6 - 1 = 5（淘汰右半 [6..8]）</text>
+  <rect x="48" y="364" width="86" height="30" rx="15.0" fill="#D1FAE5" stroke="#10B981" stroke-width="1"/>
+  <text x="91.0" y="383.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#047857">第 3 轮</text>
+  <rect x="162" y="354" width="60" height="46" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="192.0" y="383" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#94A3B8">3</text>
+  <rect x="226" y="354" width="60" height="46" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="256.0" y="383" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#94A3B8">7</text>
+  <rect x="290" y="354" width="60" height="46" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="320.0" y="383" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#94A3B8">9</text>
+  <rect x="354" y="354" width="60" height="46" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="384.0" y="383" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#94A3B8">12</text>
+  <rect x="418" y="354" width="60" height="46" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="448.0" y="383" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#94A3B8">13</text>
+  <rect x="482" y="354" width="60" height="46" rx="7" fill="#D1FAE5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="512.0" y="383" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#047857">18</text>
+  <text x="512.0" y="418" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">▲ L/M/R</text>
+  <rect x="546" y="354" width="60" height="46" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="576.0" y="383" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#94A3B8">20</text>
+  <rect x="610" y="354" width="60" height="46" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="640.0" y="383" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#94A3B8">23</text>
+  <rect x="674" y="354" width="60" height="46" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="704.0" y="383" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#94A3B8">27</text>
+  <rect x="754" y="356" width="316" height="44" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="912" y="383" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#065F46">S[5] = 18 == 18 ⇒ 命中返回下标 5！（仅需 3 轮）</text>
+  <rect x="32" y="474" width="516" height="218" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 32 510 L 32 486 Q 32 474 44 474 L 536 474 Q 548 474 548 486 L 548 510 Z" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="290.0" y="497.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#6D28D9">2. 最坏迭代次数上界推导：h ≤ 1 + ⌊log₂ n⌋</text>
+  <text x="52" y="542" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#4C1D95">初始 (0 轮)</text>
+  <rect x="148" y="528" width="299.2" height="18" rx="4" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="455.20000000000005" y="542" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#6D28D9">活跃元素 = n</text>
+  <text x="52" y="572" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#4C1D95">第 1 轮后</text>
+  <rect x="148" y="558" width="149.6" height="18" rx="4" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="305.6" y="572" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#6D28D9">≤ n / 2</text>
+  <text x="52" y="602" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#4C1D95">第 2 轮后</text>
+  <rect x="148" y="588" width="74.8" height="18" rx="4" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="230.8" y="602" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#6D28D9">≤ n / 4</text>
+  <text x="52" y="632" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#4C1D95">第 h-1 轮后</text>
+  <rect x="148" y="618" width="31.3" height="18" rx="4" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="187.28" y="632" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#6D28D9">≤ n / 2^(h-1) ≥ 1</text>
+  <rect x="52" y="646" width="476" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="290" y="667" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#4C1D95">n / 2^(h-1) ≥ 1 ⇒ 2^(h-1) ≤ n ⇒ h ≤ 1 + ⌊log₂ n⌋ = O(log n)</text>
+  <rect x="572" y="474" width="516" height="218" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 572 510 L 572 486 Q 572 474 584 474 L 1076 474 Q 1088 474 1088 486 L 1088 510 Z" fill="#D1FAE5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="830.0" y="497.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">3. 线性查找 vs. 二分查找（n = 1,000 未命中对比）</text>
+  <text x="594" y="536" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">Linear Search · Θ(n)：逐一扫描全部元素</text>
+  <rect x="594" y="546" width="440" height="24" rx="6" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.4"/>
+  <text x="814" y="563" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#991B1B">1,000 次比较（无需有序 · 支持链表）</text>
+  <text x="594" y="598" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">Binary Search · Θ(log n)：每次折半淘汰</text>
+  <rect x="594" y="608" width="22" height="24" rx="5" fill="#A7F3D0" stroke="#10B981" stroke-width="1.4"/>
+  <text x="626" y="625" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#047857">至多 1 + ⌊log₂ 1000⌋ = 10 轮（快 100 倍！需有序 + 随机访问）</text>
+  <rect x="594" y="648" width="224" height="28" rx="14.0" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="706.0" y="666.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B45309">避坑：闭区间用 while left &lt;= right</text>
+  <rect x="830" y="648" width="236" height="28" rx="14.0" fill="#D1FAE5" stroke="#10B981" stroke-width="1"/>
+  <text x="948.0" y="666.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#047857">n = 10⁹ 时二分至多仅需 30 轮！</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="980" height="540" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="490" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="19" font-weight="700" fill="#0F172A">Lec-8 核心机制图解：EM 交替优化与协方差退化 vs. CHAMELEON 与谱嵌入</text>
+  <text x="490" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">左：GMM-EM 两步闭环与 BIC 选型 | 右：CHAMELEON RI/RC 公式区分与谱聚类矩阵流水线</text>
+  <rect x="24" y="76" width="456" height="436" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="40" y="102" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#6D28D9">GMM + EM：潜变量期望最大化与实战陷阱</text>
+  <rect x="40" y="116" width="424" height="110" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="54" y="140" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#6D28D9">为什么不能直接求导？log 内含求和！</text>
+  <text x="54" y="162" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">目标：max ∑ ln( ∑ πk N(xi | μk, Σk) )，直接求导高度耦合</text>
+  <text x="54" y="182" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">E-step：固定参数，算后验责任 γik = πk N(xi|k) / ∑j πj N(xi|j)</text>
+  <text x="54" y="202" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">M-step：把 γik 当作软计数，加权更新 πk、μk 与协方差 Σk</text>
+  <text x="54" y="222" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">性质：构造并最大化下界，对数似然单调不降（局部最优）</text>
+  <rect x="40" y="242" width="424" height="118" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="54" y="266" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B91C1C">EM 失效模式与协方差选择</text>
+  <text x="54" y="288" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">协方差奇异（坍缩）：单点独享一个高斯导致方差→0、似然→∞</text>
+  <text x="54" y="308" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">  对策：对角阵/球形约束、协方差正则化 (Σ + εI)、多轮重启</text>
+  <text x="54" y="328" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">K 选择：BIC = −2 ln(L̂) + p ln(n)（越小越好，惩罚自由参数 p）</text>
+  <text x="54" y="348" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">对比 FCM：FCM 隶属度是几何优化结果，非生成式后验概率</text>
+  <rect x="40" y="376" width="424" height="120" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="54" y="400" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B45309">DENCLUE 与 CLIQUE 关键机制差异</text>
+  <text x="54" y="422" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">DENCLUE：核宽 σ 决定平滑尺度，阈值 ξ 过滤弱峰并决定</text>
+  <text x="54" y="442" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">  两峰之间山谷是否高于 ξ（决定是否合并为同一簇）</text>
+  <text x="54" y="462" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">CLIQUE：利用 Apriori 单调性（k维稠密单元的 k-1 维投影必稠密）</text>
+  <text x="54" y="482" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">  同一对象可在不同子空间属于不同簇（允许重叠，轴平行限制）</text>
+  <rect x="500" y="76" width="456" height="436" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="516" y="102" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">CHAMELEON 动态度量与谱聚类矩阵流水线</text>
+  <rect x="516" y="116" width="424" height="126" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="530" y="140" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">CHAMELEON：RI（总边权）vs. RC（平均边权）</text>
+  <text x="530" y="162" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">EC(Ci, Cj)：跨簇边权之和；EC(Ci)：Ci 近似等分最小割边权和</text>
+  <text x="530" y="182" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">RI(Ci,Cj) = EC(Ci,Cj) / [ (EC(Ci) + EC(Cj)) / 2 ]（相对互连度）</text>
+  <text x="530" y="202" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">RC(Ci,Cj) = S̄EC(Ci,Cj) / [ ai S̄EC(Ci) + aj S̄EC(Cj) ]（相对紧密度）</text>
+  <text x="530" y="222" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">其中权重 ai = |Ci|/(|Ci|+|Cj|)；合成得分 = RI · RC^α</text>
+  <rect x="516" y="258" width="424" height="124" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="530" y="282" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">谱聚类五步流水线（连续松弛图割）</text>
+  <text x="530" y="304" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">① 构建对称亲和矩阵 W  →  ② 计算度矩阵 D 与拉普拉斯 L = D − W</text>
+  <text x="530" y="324" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">③ 特征值分解 L（非连通图有 k 个 0 特征值，向量分段常数）</text>
+  <text x="530" y="344" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">④ 取最小 k 个特征值对应特征向量拼成 n×k 矩阵 U</text>
+  <text x="530" y="364" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">⑤ 对 U 的每一行运行 K-means（嵌入空间而非原空间！）</text>
+  <rect x="516" y="398" width="424" height="98" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="530" y="422" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B45309">SNN 共享近邻：用局部上下文替代绝对距离</text>
+  <text x="530" y="444" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">只保留互为 kNN 的边，边权 = |kNN(p) ∩ kNN(q)| ∈ [0, k]</text>
+  <text x="530" y="464" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">稀疏簇内成员共享相似邻居列表，从而在统一阈值下保持连通</text>
+  <text x="530" y="484" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">代价：高维精确 kNN 搜索耗时，且有 (k, Eps, MinPts) 三参耦合</text>
+</svg>

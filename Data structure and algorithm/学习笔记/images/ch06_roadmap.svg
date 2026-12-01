@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="1120" height="700" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560.0" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#0F172A">第 6 课：高级排序与递归复杂度分析（Advanced Sorting）知识图谱</text>
+  <text x="560.0" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#64748B">主定理通用分析框架 → 快速排序原地划分与枢轴策略 → 比较排序 Ω(n log n) 信息论下界 → 随机化期望分析</text>
+  <rect x="240" y="76" width="640" height="44" rx="22" fill="#1E3A8A" stroke="#1D4ED8" stroke-width="1.8"/>
+  <text x="560" y="103" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">分治算法分析通用工具 + 排序极速实践与理论极限</text>
+  <path d="M 380 120 C 380 138, 288 135, 288 152" fill="none" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <path d="M 740 120 C 740 138, 832 135, 832 152" fill="none" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <g>
+    <rect x="28" y="154" width="520" height="248" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.8"/>
+    <rect x="28" y="154" width="520" height="34" rx="12" fill="#6D28D9"/>
+    <rect x="28" y="174" width="520" height="14" fill="#6D28D9"/>
+    <text x="42" y="176" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">1. 主定理（The Master Theorem）</text>
+    <rect x="439.5" y="161" width="98.5" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.2"/>
+    <text x="488.75" y="175" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#FFFFFF">Slides 3-25</text>
+    <circle cx="44" cy="206" r="3.2" fill="#6D28D9"/>
+    <text x="54" y="210" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">标准形式：<tspan font-weight="400" fill="#1E293B"> f(n) ≤ α·f(⌈n/β⌉) + O(n^γ · log^λ n)  (α≥1, β&gt;1)</tspan></text>
+    <circle cx="44" cy="230" r="3.2" fill="#6D28D9"/>
+    <text x="54" y="234" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">切蛋糕模型：<tspan font-weight="400" fill="#1E293B"> 叶节点数 n^(log_β α) 与每层代价 n^γ 之间的赛跑</tspan></text>
+    <circle cx="44" cy="254" r="3.2" fill="#6D28D9"/>
+    <text x="54" y="258" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">Case 1 (根主导)：<tspan font-weight="400" fill="#1E293B"> log_β α &lt; γ  ⇒  O(n^γ · log^λ n)  (各层几何衰减)</tspan></text>
+    <circle cx="44" cy="278" r="3.2" fill="#6D28D9"/>
+    <text x="54" y="282" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">Case 2 (均衡)：<tspan font-weight="400" fill="#1E293B"> log_β α = γ  ⇒  O(n^γ · log^(λ+1) n)  (合并/二分)</tspan></text>
+    <circle cx="44" cy="302" r="3.2" fill="#DC2626"/>
+    <text x="54" y="306" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">Case 3 (叶主导)：<tspan font-weight="400" fill="#991B1B"> log_β α &gt; γ  ⇒  O(n^(log_β α))  (小心与 CLRS 编号相反!)</tspan></text>
+    <circle cx="44" cy="326" r="3.2" fill="#6D28D9"/>
+    <text x="54" y="330" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">Karatsuba 乘法：<tspan font-weight="400" fill="#1E293B"> 4 次分治 O(n²) → 减为 3 次 T(n)=3T(n/2)+O(n) → O(n^1.585)</tspan></text>
+    <circle cx="44" cy="350" r="3.2" fill="#DC2626"/>
+    <text x="54" y="354" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">适用边界：<tspan font-weight="400" fill="#991B1B"> 仅限等比缩小 n/β；T(n-1)+n 必须用展开法!</tspan></text>
+  </g>
+  <g>
+    <rect x="572" y="154" width="520" height="248" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+    <rect x="572" y="154" width="520" height="34" rx="12" fill="#1D4ED8"/>
+    <rect x="572" y="174" width="520" height="14" fill="#1D4ED8"/>
+    <text x="586" y="176" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">2. 快速排序（Quick Sort）</text>
+    <rect x="976.0" y="161" width="106.0" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.2"/>
+    <text x="1029.0" y="175" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#FFFFFF">Slides 26-56</text>
+    <circle cx="588" cy="206" r="3.2" fill="#1D4ED8"/>
+    <text x="598" y="210" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">分治对比：<tspan font-weight="400" fill="#1E293B"> Divide 原地划分 Θ(n) → Conquer 递归 → Combine O(1)</tspan></text>
+    <circle cx="588" cy="230" r="3.2" fill="#1D4ED8"/>
+    <text x="598" y="234" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">划分演进：<tspan font-weight="400" fill="#1E293B"> 朴素 b[] 需 O(n) 空间 → Lomuto 原地划分仅需 O(1)</tspan></text>
+    <circle cx="588" cy="254" r="3.2" fill="#1D4ED8"/>
+    <text x="598" y="258" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">循环不变式：<tspan font-weight="400" fill="#1E293B"> [x | &lt; x | &gt;= x | ?]，最后 exchange A[p] &lt;-&gt; A[i]</tspan></text>
+    <circle cx="588" cy="278" r="3.2" fill="#1D4ED8"/>
+    <text x="598" y="282" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">枢轴策略：<tspan font-weight="400" fill="#1E293B"> 首尾(退化O(n²)) vs 三数取中 vs 随机枢轴(无固定克星)</tspan></text>
+    <circle cx="588" cy="302" r="3.2" fill="#1D4ED8"/>
+    <text x="598" y="306" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">不平衡划分：<tspan font-weight="400" fill="#1E293B"> 9:1 或 1:3 常数比例仍为 Θ(n log n)；O(1) 侧才退化 O(n²)</tspan></text>
+    <circle cx="588" cy="326" r="3.2" fill="#DC2626"/>
+    <text x="598" y="330" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">栈空间陷阱：<tspan font-weight="400" fill="#991B1B"> 最好/平均 O(log n) 栈，最坏 O(n) 栈 (先递归小半可防爆)</tspan></text>
+    <circle cx="588" cy="350" r="3.2" fill="#1D4ED8"/>
+    <text x="598" y="354" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">工程真相：<tspan font-weight="400" fill="#1E293B"> 不稳定 (Not Stable)，但缓存局部性极佳，实践比归并快 2×</tspan></text>
+  </g>
+  <line x1="288" y1="402" x2="288" y2="424" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <line x1="832" y1="402" x2="832" y2="424" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <g>
+    <rect x="28" y="426" width="520" height="246" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+    <rect x="28" y="426" width="520" height="34" rx="12" fill="#B45309"/>
+    <rect x="28" y="446" width="520" height="14" fill="#B45309"/>
+    <text x="42" y="448" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">3. 比较排序下界（Sorting Lower Bound）</text>
+    <rect x="432.0" y="433" width="106.0" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.2"/>
+    <text x="485.0" y="447" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#FFFFFF">Slides 57-64</text>
+    <circle cx="44" cy="478" r="3.2" fill="#B45309"/>
+    <text x="54" y="482" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">核心结论：<tspan font-weight="400" fill="#1E293B"> 任何基于两两比较的排序，最坏必至少 Ω(n log n) 次比较</tspan></text>
+    <circle cx="44" cy="502" r="3.2" fill="#B45309"/>
+    <text x="54" y="506" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">排列池模型：<tspan font-weight="400" fill="#1E293B"> n 个互异元素共有 n! 种可能排列 (n=3 有 6 种)</tspan></text>
+    <circle cx="44" cy="526" r="3.2" fill="#B45309"/>
+    <text x="54" y="530" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">决策树等价性：<tspan font-weight="400" fill="#1E293B"> 每次比较 a_i &lt; a_j 将候选排列池一分为二</tspan></text>
+    <circle cx="44" cy="550" r="3.2" fill="#B45309"/>
+    <text x="54" y="554" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">对手论证：<tspan font-weight="400" fill="#1E293B"> Adversary 总是保留较大的一半，每步最多减半</tspan></text>
+    <circle cx="44" cy="574" r="3.2" fill="#B45309"/>
+    <text x="54" y="578" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">树高下界：<tspan font-weight="400" fill="#1E293B"> 决策树至少需 h ≥ ⌈log₂(n!)⌉ 层才能区分全部 n! 叶子</tspan></text>
+    <circle cx="44" cy="598" r="3.2" fill="#B45309"/>
+    <text x="54" y="602" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">Stirling / 放缩：<tspan font-weight="400" fill="#1E293B"> log₂(n!) ≥ (n/2)·log₂(n/2) = Ω(n log n)</tspan></text>
+    <circle cx="44" cy="622" r="3.2" fill="#B45309"/>
+    <text x="54" y="626" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">突破条件：<tspan font-weight="400" fill="#1E293B"> 仅非比较排序 (如 Counting Sort O(n+U)) 可破此下界</tspan></text>
+  </g>
+  <g>
+    <rect x="572" y="426" width="520" height="246" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+    <rect x="572" y="426" width="520" height="34" rx="12" fill="#047857"/>
+    <rect x="572" y="446" width="520" height="14" fill="#047857"/>
+    <text x="586" y="448" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">4. 随机化 RAM 与随机快排期望分析</text>
+    <rect x="976.0" y="433" width="106.0" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.2"/>
+    <text x="1029.0" y="447" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#FFFFFF">Slides 67-73</text>
+    <circle cx="588" cy="478" r="3.2" fill="#047857"/>
+    <text x="598" y="482" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">随机化 RAM：<tspan font-weight="400" fill="#1E293B"> 新增 RANDOM(x, y) 原子操作 (O(1) 均匀随机整数)</tspan></text>
+    <circle cx="588" cy="502" r="3.2" fill="#047857"/>
+    <text x="598" y="506" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">最坏期望代价：<tspan font-weight="400" fill="#1E293B"> 对任意输入取随机选择下的期望 E[T(I)]，非假设均匀输入</tspan></text>
+    <circle cx="588" cy="526" r="3.2" fill="#047857"/>
+    <text x="598" y="530" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">热身 Find-a-Zero：<tspan font-weight="400" fill="#1E293B"> 至少 n/2 个 0，几何分布期望试探次数 ≤ 2 ⇒ O(1)</tspan></text>
+    <circle cx="588" cy="550" r="3.2" fill="#047857"/>
+    <text x="598" y="554" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">随机快排指示器：<tspan font-weight="400" fill="#1E293B"> X_{ij} = I{第 i 小与第 j 小元素发生过比较}</tspan></text>
+    <circle cx="588" cy="574" r="3.2" fill="#047857"/>
+    <text x="598" y="578" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">关键概率推导：<tspan font-weight="400" fill="#1E293B"> 仅当子区间 [z_i..z_j] 首个枢轴选到 z_i 或 z_j 时才比较</tspan></text>
+    <circle cx="588" cy="598" r="3.2" fill="#047857"/>
+    <text x="598" y="602" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">精确比较概率：<tspan font-weight="400" fill="#1E293B"> Pr[X_{ij}=1] = 2 / (j - i + 1)  (与输入顺序无关!)</tspan></text>
+    <circle cx="588" cy="622" r="3.2" fill="#047857"/>
+    <text x="598" y="626" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">调和级数收尾：<tspan font-weight="400" fill="#1E293B"> E[X] = Σ 2/(k+1) ≤ 2n·H_n = O(n log n)</tspan></text>
+  </g>
+</svg>

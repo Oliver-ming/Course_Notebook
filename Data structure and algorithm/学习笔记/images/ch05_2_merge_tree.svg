@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 730" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="1140" height="730" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="570.0" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="19" font-weight="800" fill="#0F172A">归并排序递归树与 DFS 后序合并轨迹：[7, 2, 9, 4, 3, 8, 6, 1]</text>
+  <text x="570.0" y="58" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748B">蓝色箭头：自顶向下二分切分（Divide） | 绿色编号 #1–#7：实际代码的后序合并顺序（Post-order Merge） | 右侧：每层代价分析</text>
+  <line x1="449" y1="168.0" x2="239" y2="237.0" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <line x1="251" y1="237.0" x2="461" y2="168.0" stroke="#10B981" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+  <line x1="449" y1="168.0" x2="659" y2="237.0" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <line x1="671" y1="237.0" x2="461" y2="168.0" stroke="#10B981" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+  <line x1="239" y1="293.0" x2="134" y2="368.0" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <line x1="146" y1="368.0" x2="251" y2="293.0" stroke="#10B981" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+  <line x1="239" y1="293.0" x2="344" y2="368.0" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <line x1="356" y1="368.0" x2="251" y2="293.0" stroke="#10B981" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+  <line x1="659" y1="293.0" x2="554" y2="368.0" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <line x1="566" y1="368.0" x2="671" y2="293.0" stroke="#10B981" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+  <line x1="659" y1="293.0" x2="764" y2="368.0" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <line x1="776" y1="368.0" x2="671" y2="293.0" stroke="#10B981" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+  <line x1="134" y1="422.0" x2="82" y2="500.0" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <line x1="94" y1="500.0" x2="146" y2="422.0" stroke="#10B981" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+  <line x1="134" y1="422.0" x2="186" y2="500.0" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <line x1="198" y1="500.0" x2="146" y2="422.0" stroke="#10B981" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+  <line x1="344" y1="422.0" x2="292" y2="500.0" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <line x1="304" y1="500.0" x2="356" y2="422.0" stroke="#10B981" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+  <line x1="344" y1="422.0" x2="396" y2="500.0" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <line x1="408" y1="500.0" x2="356" y2="422.0" stroke="#10B981" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+  <line x1="554" y1="422.0" x2="502" y2="500.0" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <line x1="514" y1="500.0" x2="566" y2="422.0" stroke="#10B981" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+  <line x1="554" y1="422.0" x2="606" y2="500.0" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <line x1="618" y1="500.0" x2="566" y2="422.0" stroke="#10B981" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+  <line x1="764" y1="422.0" x2="712" y2="500.0" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <line x1="724" y1="500.0" x2="776" y2="422.0" stroke="#10B981" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+  <line x1="764" y1="422.0" x2="816" y2="500.0" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+  <line x1="828" y1="500.0" x2="776" y2="422.0" stroke="#10B981" stroke-width="1.7" marker-end="url(#arrow-green)"/>
+  <rect x="340.0" y="112.0" width="230" height="56" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+  <rect x="340.0" y="112.0" width="230" height="28.0" rx="10" fill="#EFF6FF"/>
+  <rect x="340.0" y="126.0" width="230" height="14.0" fill="#EFF6FF"/>
+  <line x1="340.0" y1="140" x2="570.0" y2="140" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="455" y="133" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1E3A8A">[7, 2, 9, 4 | 3, 8, 6, 1]</text>
+  <text x="455" y="158" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">[1, 2, 3, 4, 6, 7, 8, 9]</text>
+  <rect x="544.0" y="156.0" width="32" height="20" rx="10" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="560.0" y="170.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#FFFFFF">#7</text>
+  <rect x="157.5" y="237.0" width="175" height="56" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+  <rect x="157.5" y="237.0" width="175" height="28.0" rx="10" fill="#EFF6FF"/>
+  <rect x="157.5" y="251.0" width="175" height="14.0" fill="#EFF6FF"/>
+  <line x1="157.5" y1="265" x2="332.5" y2="265" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="245" y="258" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1E3A8A">[7, 2 | 9, 4]</text>
+  <text x="245" y="283" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">[2, 4, 7, 9]</text>
+  <rect x="306.5" y="281.0" width="32" height="20" rx="10" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="322.5" y="295.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#FFFFFF">#3</text>
+  <rect x="577.5" y="237.0" width="175" height="56" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+  <rect x="577.5" y="237.0" width="175" height="28.0" rx="10" fill="#EFF6FF"/>
+  <rect x="577.5" y="251.0" width="175" height="14.0" fill="#EFF6FF"/>
+  <line x1="577.5" y1="265" x2="752.5" y2="265" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="665" y="258" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1E3A8A">[3, 8 | 6, 1]</text>
+  <text x="665" y="283" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">[1, 3, 6, 8]</text>
+  <rect x="726.5" y="281.0" width="32" height="20" rx="10" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="742.5" y="295.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#FFFFFF">#6</text>
+  <rect x="80.0" y="368.0" width="120" height="54" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+  <rect x="80.0" y="368.0" width="120" height="27.0" rx="10" fill="#EFF6FF"/>
+  <rect x="80.0" y="382.0" width="120" height="13.0" fill="#EFF6FF"/>
+  <line x1="80.0" y1="395" x2="200.0" y2="395" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="140" y="388" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1E3A8A">[7 | 2]</text>
+  <text x="140" y="413" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">[2, 7]</text>
+  <rect x="174.0" y="410.0" width="32" height="20" rx="10" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="190.0" y="424.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#FFFFFF">#1</text>
+  <rect x="290.0" y="368.0" width="120" height="54" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+  <rect x="290.0" y="368.0" width="120" height="27.0" rx="10" fill="#EFF6FF"/>
+  <rect x="290.0" y="382.0" width="120" height="13.0" fill="#EFF6FF"/>
+  <line x1="290.0" y1="395" x2="410.0" y2="395" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="350" y="388" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1E3A8A">[9 | 4]</text>
+  <text x="350" y="413" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">[4, 9]</text>
+  <rect x="384.0" y="410.0" width="32" height="20" rx="10" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="400.0" y="424.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#FFFFFF">#2</text>
+  <rect x="500.0" y="368.0" width="120" height="54" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+  <rect x="500.0" y="368.0" width="120" height="27.0" rx="10" fill="#EFF6FF"/>
+  <rect x="500.0" y="382.0" width="120" height="13.0" fill="#EFF6FF"/>
+  <line x1="500.0" y1="395" x2="620.0" y2="395" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="560" y="388" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1E3A8A">[3 | 8]</text>
+  <text x="560" y="413" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">[3, 8]</text>
+  <rect x="594.0" y="410.0" width="32" height="20" rx="10" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="610.0" y="424.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#FFFFFF">#4</text>
+  <rect x="710.0" y="368.0" width="120" height="54" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+  <rect x="710.0" y="368.0" width="120" height="27.0" rx="10" fill="#EFF6FF"/>
+  <rect x="710.0" y="382.0" width="120" height="13.0" fill="#EFF6FF"/>
+  <line x1="710.0" y1="395" x2="830.0" y2="395" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="770" y="388" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1E3A8A">[6 | 1]</text>
+  <text x="770" y="413" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">[1, 6]</text>
+  <rect x="804.0" y="410.0" width="32" height="20" rx="10" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="820.0" y="424.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#FFFFFF">#5</text>
+  <rect x="61.0" y="500.0" width="54" height="40" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="88" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#78350F">[7]</text>
+  <rect x="165.0" y="500.0" width="54" height="40" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="192" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#78350F">[2]</text>
+  <rect x="271.0" y="500.0" width="54" height="40" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="298" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#78350F">[9]</text>
+  <rect x="375.0" y="500.0" width="54" height="40" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="402" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#78350F">[4]</text>
+  <rect x="481.0" y="500.0" width="54" height="40" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="508" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#78350F">[3]</text>
+  <rect x="585.0" y="500.0" width="54" height="40" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="612" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#78350F">[8]</text>
+  <rect x="691.0" y="500.0" width="54" height="40" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="718" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#78350F">[6]</text>
+  <rect x="795.0" y="500.0" width="54" height="40" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="822" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#78350F">[1]</text>
+  <rect x="44" y="220" width="400" height="358" rx="14" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text x="244" y="565" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">① 先完成左子树 DFS (#1 → #2 → #3)</text>
+  <rect x="466" y="220" width="400" height="358" rx="14" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text x="666" y="565" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">② 再进入右子树 DFS (#4 → #5 → #6)，最后根合并 #7</text>
+  <rect x="895" y="80" width="220" height="498" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="895" y="80" width="220" height="34" rx="12" fill="#475569"/>
+  <rect x="895" y="100" width="220" height="14" fill="#475569"/>
+  <text x="1005" y="102" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">递归树各层归并代价</text>
+  <line x1="875" y1="145" x2="895" y2="145" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <text x="911" y="140" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0F172A">Level 0</text>
+  <text x="911" y="160" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">1 × c·n = c·n</text>
+  <line x1="875" y1="265" x2="895" y2="265" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <text x="911" y="260" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0F172A">Level 1</text>
+  <text x="911" y="280" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">2 × c(n/2) = c·n</text>
+  <line x1="875" y1="395" x2="895" y2="395" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <text x="911" y="390" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0F172A">Level 2</text>
+  <text x="911" y="410" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">4 × c(n/4) = c·n</text>
+  <line x1="875" y1="520" x2="895" y2="520" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <text x="911" y="515" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0F172A">Leaves (h=3)</text>
+  <text x="911" y="535" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">n × c₁ = Θ(n)</text>
+  <rect x="909" y="438" width="192" height="50" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="1005" y="459" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#5B21B6">树高 h = log₂ n (= 3)</text>
+  <text x="1005" y="478" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#6D28D9">共 log₂n 层均衡工作量</text>
+  <rect x="28" y="598" width="1087" height="110" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="48" y="624" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="800" fill="#065F46">关键结论与考场追踪法则</text>
+  <text x="48" y="649" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E293B">1. 复杂度求和：共 log₂n 层归并操作，每层工作量严格均衡为 Θ(n)，加叶子层 Θ(n)  ⇒  总时间复杂度 T(n) = Θ(n log n)。</text>
+  <text x="48" y="672" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E293B">2. 后序追踪口诀：若考题问“第 3 次 Merge 发生时数组状态”，此时左半 [2, 4, 7, 9] 已有序，右半 [3, 8, 6, 1] 尚未开始切分！</text>
+  <text x="48" y="695" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#047857">3. 峰值辅助空间：虽然整棵树有 7 次 Merge，但任一时刻栈上只有 1 条从根到叶的路径，辅助数组峰值空间为 O(n)，栈深为 O(log n)。</text>
+</svg>

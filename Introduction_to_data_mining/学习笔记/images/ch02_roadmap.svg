@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="480" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">L02 数据理解与预处理：三阶段全景知识脉络</text>
+  <text x="480" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">理解数据 (Part A) → 比较关系与距离 (Part B) → 诊断清洗变换降维与验证 (Part C)</text>
+
+  <!-- Part A -->
+  <rect x="28" y="84" width="286" height="235" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="171" y="110" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">Part A: 理解与描述数据</text>
+  <text x="44" y="136" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#1E3A8A">1. 属性四大类型 (决定合法运算)：</text>
+  <text x="52" y="156" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 标称 (Nominal)：仅 =/≠（邮编、颜色）</text>
+  <text x="52" y="176" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 二元 (Binary)：对称 vs 非对称(1稀有)</text>
+  <text x="52" y="196" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 序数 (Ordinal)：有秩次 &lt;/&gt;，差值无意义</text>
+  <text x="52" y="216" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 数值：区间(°C无真零) vs 比率(K有真零)</text>
+  <text x="44" y="244" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#1E3A8A">2. 单变量统计描述与可视化：</text>
+  <text x="52" y="264" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 集中趋势：Mean / Median(插值) / Mode</text>
+  <text x="52" y="284" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 离散度：五数概括、IQR=Q3-Q1、σ²</text>
+  <text x="52" y="304" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 图形：箱线图、分位数图、Q-Q图</text>
+
+  <line x1="314" y1="200" x2="334" y2="200" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Part B -->
+  <rect x="337" y="84" width="286" height="235" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="480" y="110" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B45309">Part B: 关系、相似度与距离</text>
+  <text x="353" y="136" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#78350F">1. 按列比较 (属性间关系)：</text>
+  <text x="361" y="156" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 数值×数值：Cov (受量纲影响) → Pearson r</text>
+  <text x="361" y="176" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 类别×类别：列联表 + χ² 独立性检验</text>
+  <text x="353" y="204" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#78350F">2. 按行比较 (对象邻近度)：</text>
+  <text x="361" y="224" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 数值：Minkowski (L1曼哈顿, L2欧氏, L∞)</text>
+  <text x="361" y="244" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 非对称二元：Jaccard（忽略共同0）</text>
+  <text x="361" y="264" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 序数/混合：秩映射[0,1] + 加权相异度</text>
+  <text x="361" y="284" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 向量形状：Cosine（尺度不变）</text>
+  <text x="361" y="304" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 概率分布：KL 散度（非对称，需平滑）</text>
+
+  <line x1="623" y1="200" x2="643" y2="200" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Part C -->
+  <rect x="646" y="84" width="286" height="235" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="789" y="110" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#047857">Part C: 数据质量与预处理</text>
+  <text x="662" y="136" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">1. Diagnose：区分 Error / Noise / Outlier</text>
+  <text x="662" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">2. Clean：缺失值插补、分箱平滑、去重审计</text>
+  <text x="662" y="180" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">3. Integrate：实体解析、单位冲突与冗余检验</text>
+  <text x="662" y="202" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">4. Transform：Min-Max / Z-score / 小数定标</text>
+  <text x="674" y="220" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">离散化(等宽/等深/ChiMerge) 与概念层次</text>
+  <text x="662" y="242" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">5. Reduce：回归/对数线性、分层抽样、</text>
+  <text x="674" y="260" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">PCA / Kernel PCA / t-SNE 降维</text>
+  <text x="662" y="284" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#047857">6. Validate：先切分，仅在训练集拟合！</text>
+  <text x="674" y="304" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">防泄漏、保信号、稳定性、可复现</text>
+
+  <!-- Bottom: Dataset Properties & High-Dim Trap -->
+  <rect x="28" y="340" width="440" height="172" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="248" y="366" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#6D28D9">影响挖掘的四大数据集特征</text>
+  <text x="46" y="394" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 维度 (Dimensionality)：高维导致空间稀疏、距离失效（维度灾难）</text>
+  <text x="46" y="420" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 稀疏性 (Sparsity)：大量零值，需区分“零值 / 缺失 / 未发生”</text>
+  <text x="46" y="446" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 分辨率 (Resolution)：过粗掩盖局部异常，过细引入随机噪声</text>
+  <text x="46" y="472" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 分布形态 (Distribution)：右偏数据使 Mean &gt; Median，影响缩放与分箱</text>
+  <text x="46" y="496" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#6D28D9">核心原则：存储形态 (CSV/JSON) ≠ 分析表示 (矩阵/图/时序)</text>
+
+  <rect x="492" y="340" width="440" height="172" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="712" y="366" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B91C1C">高频考场陷阱与防踩坑指南</text>
+  <text x="510" y="394" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">1. Pearson r ≈ 0 只表示无线性相关，不代表独立（如 U 型关系）</text>
+  <text x="510" y="420" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">2. 大量纲特征主导欧氏距离（300² vs 7² → 占 99.95%），需先标准化</text>
+  <text x="510" y="446" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">3. 测试集标准化必须复用训练集参数，超出 [0,1] 属正常现象切勿截断</text>
+  <text x="510" y="472" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">4. 等宽分箱极易受离群点拉伸；t-SNE 仅作探索可视化，不可证明聚类</text>
+  <text x="510" y="496" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">5. 树模型（如决策树）基于阈值分裂，通常不需要数值标准化</text>
+</svg>

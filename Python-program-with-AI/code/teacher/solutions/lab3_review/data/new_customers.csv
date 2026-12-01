@@ -1,0 +1,13 @@
+sample_id,monthly_usage,tenure_months,support_tickets,monthly_fee,plan,region
+new-03,32.93,29,1,69.82,basic,west
+new-01,63.54,1,2,68.4,plus,north
+new-02,27.61,69,3,83.26,premium,north
+NA,96.73,5,1,46.77,plus,south
+001,,7,2,89.75,basic,north
+new-5,60.7,17,1,91.36,basic,east
+new-6,49.96,70,3,52.89,plus,east
+new-7,60.06,43,3,52.71,basic,east
+new-8,47.66,57,0,85.55,basic,north
+new-9,70.8,22,3,32.46,basic,south
+new-10,30.08,19,4,35.0,basic,east
+new-11,33.96,69,2,41.23,basic,south

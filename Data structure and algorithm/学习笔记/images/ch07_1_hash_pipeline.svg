@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/></marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/></marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="560" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="560.0" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">两阶段哈希流水线与分离链表法（Two-Stage Hashing &amp; Chaining）</text>
+  <text x="560.0" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#64748B">示例：键 "CAT" 经 Horner 多项式 (z=31) 转为整数，再经 MAD 压缩映射至桶数组 H[0..6]</text>
+  <rect x="26" y="98" width="162" height="152" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <path d="M 36 98 H 178 Q 188 98 188 108 V 128 H 26 V 108 Q 26 98 36 98 Z" fill="#F1F5F9"/>
+  <line x1="26" y1="128" x2="188" y2="128" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="40" y="119" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#334155">输入键 Key</text>
+  <text x="40" y="148" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#334155">Key = "CAT"</text>
+  <text x="40" y="167" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#334155">ASCII 编码序列:</text>
+  <text x="40" y="186" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#334155">'C' = 67</text>
+  <text x="40" y="205" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#334155">'A' = 65</text>
+  <text x="40" y="224" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#334155">'T' = 84</text>
+  <text x="40" y="243" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#334155">(位置敏感 ≠ "ACT")</text>
+  <line x1="188" y1="174" x2="218" y2="174" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <rect x="220" y="86" width="280" height="176" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <path d="M 230 86 H 490 Q 500 86 500 96 V 116 H 220 V 96 Q 220 86 230 86 Z" fill="#DBEAFE"/>
+  <line x1="220" y1="116" x2="500" y2="116" stroke="#3B82F6" stroke-width="1"/>
+  <text x="234" y="107" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">阶段一：Hash Code (Horner, z=31)</text>
+  <text x="234" y="136" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1E3A8A">h₁(a) = ((a[0]·z + a[1])·z + a[2])</text>
+  <text x="234" y="156" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#1E3A8A">Step 1: 67 × 31 + 65 = 2142</text>
+  <text x="234" y="176" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#1E3A8A">Step 2: 2142 × 31 + 84 = 66484</text>
+  <text x="234" y="196" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1D4ED8">输出整数: k = 66484</text>
+  <text x="234" y="216" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#1E3A8A">• 复杂度 O(L) 时间, O(1) 空间</text>
+  <text x="234" y="236" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#1E3A8A">• 工程实现每步取模防溢出</text>
+  <line x1="500" y1="174" x2="530" y2="174" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+  <rect x="532" y="86" width="266" height="176" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <path d="M 542 86 H 788 Q 798 86 798 96 V 116 H 532 V 96 Q 532 86 542 86 Z" fill="#EDE9FE"/>
+  <line x1="532" y1="116" x2="798" y2="116" stroke="#8B5CF6" stroke-width="1"/>
+  <text x="546" y="107" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#6D28D9">阶段二：Compression (MAD 法)</text>
+  <text x="546" y="136" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4C1D95">h₂(k) = ((a·k + b) mod p) mod m</text>
+  <text x="546" y="156" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#4C1D95">取质数 p=70001, a=3, b=5, m=7:</text>
+  <text x="546" y="176" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#4C1D95">(3×66484 + 5) mod 70001 = 59455</text>
+  <text x="546" y="196" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#4C1D95">59455 mod 7 = 6</text>
+  <text x="546" y="216" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#6D28D9">输出桶索引: idx = 6 ∈ [0..6]</text>
+  <text x="546" y="236" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#4C1D95">• 将任意整数均匀折入 [0, m-1]</text>
+  <rect x="832" y="86" width="262" height="444" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <path d="M 844 86 H 1082 Q 1094 86 1094 98 V 120 H 832 V 98 Q 832 86 844 86 Z" fill="#D1FAE5"/>
+  <line x1="832" y1="120" x2="1094" y2="120" stroke="#10B981" stroke-width="1"/>
+  <text x="848" y="109" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">桶数组 H[0..6] &amp; 拉链 L_i</text>
+  <rect x="850" y="140" width="34" height="34" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+  <text x="867" y="162" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#334155">0</text>
+  <line x1="884" y1="157" x2="914" y2="157" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-emerald)"/>
+  <rect x="916" y="142" width="56" height="30" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+  <text x="944" y="162" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#065F46">"DOG"</text>
+  <text x="980" y="161" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#64748B">→∅</text>
+  <rect x="850" y="194" width="34" height="34" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+  <text x="867" y="216" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#334155">1</text>
+  <line x1="884" y1="211" x2="914" y2="211" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+  <text x="922" y="216" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#94A3B8">NULL</text>
+  <rect x="850" y="248" width="34" height="34" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+  <text x="867" y="270" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#334155">2</text>
+  <line x1="884" y1="265" x2="914" y2="265" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-emerald)"/>
+  <rect x="916" y="250" width="56" height="30" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+  <text x="944" y="270" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#065F46">"BEE"</text>
+  <line x1="972" y1="265" x2="990" y2="265" stroke="#059669" stroke-width="1.4" marker-end="url(#arrow-emerald)"/>
+  <rect x="992" y="250" width="56" height="30" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+  <text x="1020" y="270" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#065F46">"ANT"</text>
+  <text x="1056" y="269" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#64748B">→∅</text>
+  <rect x="850" y="302" width="34" height="34" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+  <text x="867" y="324" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#334155">3</text>
+  <line x1="884" y1="319" x2="914" y2="319" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+  <text x="922" y="324" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#94A3B8">NULL</text>
+  <rect x="850" y="356" width="34" height="34" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+  <text x="867" y="378" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#334155">4</text>
+  <line x1="884" y1="373" x2="914" y2="373" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-emerald)"/>
+  <rect x="916" y="358" width="56" height="30" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+  <text x="944" y="378" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#065F46">"FOX"</text>
+  <text x="980" y="377" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#64748B">→∅</text>
+  <rect x="850" y="410" width="34" height="34" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6"/>
+  <text x="867" y="432" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#334155">5</text>
+  <line x1="884" y1="427" x2="914" y2="427" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+  <text x="922" y="432" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#94A3B8">NULL</text>
+  <rect x="850" y="464" width="34" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="867" y="486" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1E3A8A">6</text>
+  <line x1="884" y1="481" x2="914" y2="481" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-emerald)"/>
+  <rect x="916" y="466" width="56" height="30" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+  <text x="944" y="486" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#065F46">"OWL"</text>
+  <line x1="972" y1="481" x2="990" y2="481" stroke="#059669" stroke-width="1.4" marker-end="url(#arrow-emerald)"/>
+  <rect x="992" y="466" width="56" height="30" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="1020" y="486" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1E3A8A">"CAT"</text>
+  <text x="1056" y="485" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#64748B">→∅</text>
+  <path d="M 798 205 C 818 205, 812 481, 848 481" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+  <rect x="26" y="292" width="376" height="238" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <path d="M 36 292 H 392 Q 402 292 402 302 V 322 H 26 V 302 Q 26 292 36 292 Z" fill="#FEF3C7"/>
+  <line x1="26" y1="322" x2="402" y2="322" stroke="#F59E0B" stroke-width="1"/>
+  <text x="40" y="313" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B45309">为什么冲突不可避免？生日悖论直觉</text>
+  <text x="40" y="342" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#78350F">• 鸽巢原理：|U| &gt; m 时必然存在 k₁ ≠ k₂ 撞桶</text>
+  <text x="40" y="364" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#78350F">• 生日悖论（Birthday Paradox）：</text>
+  <text x="40" y="386" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#78350F">  即便完美随机均匀映射，只要放入约</text>
+  <text x="40" y="408" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#B45309">  n ≈ √(2m ln 2) ≈ 1.177 √m 个键</text>
+  <text x="40" y="430" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#78350F">  发生至少一次碰撞的概率就已超过 50%！</text>
+  <text x="40" y="452" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#78350F">• 直观例子：m = 365 个桶，仅需 n = 23 人</text>
+  <text x="40" y="474" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#78350F">• 结论：哈希表设计的核心不是“零冲突”，</text>
+  <text x="40" y="496" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#78350F">  而是“高效解决冲突 + 保持链表足够短”</text>
+  <rect x="422" y="292" width="376" height="238" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <path d="M 432 292 H 788 Q 798 292 798 302 V 322 H 422 V 302 Q 422 292 432 292 Z" fill="#F1F5F9"/>
+  <line x1="422" y1="322" x2="798" y2="322" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="436" y="313" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#334155">负载因子 α = n / m 与查询复杂度</text>
+  <text x="436" y="342" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#334155">• 定义负载因子：α = n / m （每桶平均键数）</text>
+  <text x="436" y="364" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#334155">  右图示例：n = 6 个键，m = 7 个桶 ⇒ α = 0.86</text>
+  <text x="436" y="386" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1D4ED8">• 单次查询复杂度：O(1 + |L_{h(q)}|)</text>
+  <text x="436" y="408" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#334155">  其中 O(1) 为计算 h(q)，|L_{h(q)}| 为链长</text>
+  <text x="436" y="430" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#334155">• 通用哈希保证：E[|L_{h(q)}|] ≤ n/m = α</text>
+  <text x="436" y="452" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#334155">• 两大设计准则（Slide 11）：</text>
+  <text x="436" y="474" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#334155">  1. m = Θ(n)（典型 α ≤ 0.75~1.0），不浪费空间</text>
+  <text x="436" y="496" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="400" fill="#334155">  2. 元素尽量均匀分散，超阈值即扩容 Rehash</text>
+</svg>

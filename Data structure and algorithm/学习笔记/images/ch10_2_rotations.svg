@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="100%">
+  <defs>
+    <marker id="arrow-slate" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#059669"/>
+    </marker>
+    <marker id="arrow-rose" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#7C3AED"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="820" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="600.0" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">AVL 树四种失衡形态与旋转操作全图解（LL / RR / LR / RL）</text>
+  <text x="600.0" y="58" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748B">2-Level Imbalance at Lowest Imbalanced Node a (|BF|=2)  ·  Heights in Parentheses  ·  In-Order Sequence Strictly Preserved</text>
+  <rect x="30" y="82" width="560" height="345" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <rect x="30" y="82" width="560" height="32" rx="12" fill="#DBEAFE"/>
+  <rect x="30" y="102" width="560" height="12" fill="#DBEAFE"/>
+  <line x1="30" y1="114" x2="590" y2="114" stroke="#3B82F6" stroke-width="1" opacity="0.5"/>
+  <text x="44" y="103" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">Case 1: Left-Left (LL) — 单右旋 (Single Right Rotation)</text>
+  <line x1="170" y1="158" x2="118" y2="214" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="170" y1="158" x2="220" y2="206" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="118" y1="214" x2="82" y2="270" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="118" y1="214" x2="152" y2="270" stroke="#94A3B8" stroke-width="1.6"/>
+  <circle cx="170" cy="158" r="16" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+  <text x="170" y="163" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#B91C1C">a</text>
+  <text x="170" y="136" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#7F1D1D">(h+2, h)</text>
+  <circle cx="118" cy="214" r="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="118" y="219" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#1D4ED8">b</text>
+  <text x="97" y="218" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">(h+1, x)</text>
+  <polygon points="220,206 201.0,240 239.0,240" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="220" y="228.44" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">C</text>
+  <text x="220" y="253" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h</text>
+  <polygon points="82,270 62.0,308 102.0,308" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="82" y="295.08" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">A</text>
+  <text x="82" y="321" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h+1</text>
+  <polygon points="152,270 133.0,304 171.0,304" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="152" y="292.44" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">B</text>
+  <text x="152" y="317" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">x</text>
+  <path d="M 140 192 Q 152 168 164 140" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+  <line x1="262" y1="232" x2="338" y2="232" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <text x="300" y="220" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1D4ED8">右旋 a</text>
+  <text x="300" y="250" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#475569">改 3 指针</text>
+  <line x1="438" y1="158" x2="386" y2="206" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="438" y1="158" x2="492" y2="214" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="492" y1="214" x2="458" y2="270" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="492" y1="214" x2="528" y2="270" stroke="#94A3B8" stroke-width="1.6"/>
+  <circle cx="438" cy="158" r="16" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="438" y="163" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#047857">b</text>
+  <text x="438" y="136" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065F46">(h+1, x+1)</text>
+  <polygon points="386,206 366.0,244 406.0,244" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="386" y="231.08" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">A</text>
+  <text x="386" y="257" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h+1</text>
+  <circle cx="492" cy="214" r="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="492" y="219" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#1D4ED8">a</text>
+  <text x="513" y="218" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">(x, h)</text>
+  <polygon points="458,270 439.0,304 477.0,304" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="458" y="292.44" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">B</text>
+  <text x="458" y="317" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">x</text>
+  <polygon points="528,270 509.0,304 547.0,304" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="528" y="292.44" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">C</text>
+  <text x="528" y="317" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h</text>
+  <rect x="44" y="338" width="532" height="74" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="56" y="360" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#1E3A8A">• 中序序列严格保持：A &lt; b &lt; B &lt; a &lt; C   |   x ∈ {h, h+1}（即 BF(b) ≥ 0）</text>
+  <text x="56" y="381" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#334155">• x = h（插入 &amp; 多数删除）：新根 b 高度 h+3 → h+2（BF(b)=0, BF(a)=0）</text>
+  <text x="56" y="401" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#334155">• x = h+1（仅删除平局 BF(b)=0）：新根 b 高度仍为 h+3（级联停止！）</text>
+  <rect x="610" y="82" width="560" height="345" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <rect x="610" y="82" width="560" height="32" rx="12" fill="#D1FAE5"/>
+  <rect x="610" y="102" width="560" height="12" fill="#D1FAE5"/>
+  <line x1="610" y1="114" x2="1170" y2="114" stroke="#10B981" stroke-width="1" opacity="0.5"/>
+  <text x="624" y="103" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">Case 2: Right-Right (RR) — 单左旋 (Single Left Rotation)</text>
+  <line x1="720" y1="158" x2="670" y2="206" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="720" y1="158" x2="772" y2="214" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="772" y1="214" x2="738" y2="270" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="772" y1="214" x2="808" y2="270" stroke="#94A3B8" stroke-width="1.6"/>
+  <circle cx="720" cy="158" r="16" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+  <text x="720" y="163" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#B91C1C">a</text>
+  <text x="720" y="136" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#7F1D1D">(h, h+2)</text>
+  <polygon points="670,206 651.0,240 689.0,240" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="670" y="228.44" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">A</text>
+  <text x="670" y="253" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h</text>
+  <circle cx="772" cy="214" r="16" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="772" y="219" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#047857">b</text>
+  <text x="793" y="218" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065F46">(x, h+1)</text>
+  <polygon points="738,270 719.0,304 757.0,304" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="738" y="292.44" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">B</text>
+  <text x="738" y="317" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">x</text>
+  <polygon points="808,270 788.0,308 828.0,308" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="808" y="295.08" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">C</text>
+  <text x="808" y="321" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h+1</text>
+  <path d="M 750 192 Q 738 168 726 140" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-green)"/>
+  <line x1="842" y1="232" x2="918" y2="232" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <text x="880" y="220" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#047857">左旋 a</text>
+  <text x="880" y="250" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#475569">改 3 指针</text>
+  <line x1="1032" y1="158" x2="980" y2="214" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="1032" y1="158" x2="1084" y2="206" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="980" y1="214" x2="946" y2="270" stroke="#94A3B8" stroke-width="1.6"/>
+  <line x1="980" y1="214" x2="1014" y2="270" stroke="#94A3B8" stroke-width="1.6"/>
+  <circle cx="1032" cy="158" r="16" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="1032" y="163" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#047857">b</text>
+  <text x="1032" y="136" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065F46">(x+1, h+1)</text>
+  <circle cx="980" cy="214" r="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="980" y="219" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#1D4ED8">a</text>
+  <text x="959" y="218" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">(h, x)</text>
+  <polygon points="1084,206 1064.0,244 1104.0,244" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="1084" y="231.08" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">C</text>
+  <text x="1084" y="257" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h+1</text>
+  <polygon points="946,270 927.0,304 965.0,304" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="946" y="292.44" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">A</text>
+  <text x="946" y="317" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h</text>
+  <polygon points="1014,270 995.0,304 1033.0,304" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="1014" y="292.44" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">B</text>
+  <text x="1014" y="317" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">x</text>
+  <rect x="624" y="338" width="532" height="74" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="636" y="360" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#065F46">• 中序序列严格保持：A &lt; a &lt; B &lt; b &lt; C   |   x ∈ {h, h+1}（即 BF(b) ≤ 0）</text>
+  <text x="636" y="381" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#334155">• LL 情形的完全镜像：b 升为新根，b 原左子树 B 过继为 a 的右子树</text>
+  <text x="636" y="401" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#334155">• 指针更新：parent→b，a.right←B，b.left←a（共 3 个指针，O(1)）</text>
+  <rect x="30" y="448" width="560" height="345" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <rect x="30" y="448" width="560" height="32" rx="12" fill="#EDE9FE"/>
+  <rect x="30" y="468" width="560" height="12" fill="#EDE9FE"/>
+  <line x1="30" y1="480" x2="590" y2="480" stroke="#8B5CF6" stroke-width="1" opacity="0.5"/>
+  <text x="44" y="469" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#6D28D9">Case 3: Left-Right (LR) — 左右双旋 (先左旋 b，再右旋 a)</text>
+  <line x1="180" y1="516" x2="118" y2="564" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="180" y1="516" x2="236" y2="556" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="118" y1="564" x2="76" y2="610" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="118" y1="564" x2="162" y2="614" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="162" y1="614" x2="132" y2="656" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="162" y1="614" x2="192" y2="656" stroke="#94A3B8" stroke-width="1.5"/>
+  <circle cx="180" cy="516" r="15" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+  <text x="180" y="521" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#B91C1C">a</text>
+  <text x="180" y="495" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#7F1D1D">(h+2, h)</text>
+  <circle cx="118" cy="564" r="15" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <text x="118" y="569" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#B45309">b</text>
+  <text x="98" y="568" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#78350F">(h, h+1)</text>
+  <polygon points="236,556 219.0,586 253.0,586" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="236" y="575.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">D</text>
+  <text x="236" y="599" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h</text>
+  <polygon points="76,610 59.0,640 93.0,640" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="76" y="629.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">A</text>
+  <text x="76" y="653" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h</text>
+  <circle cx="162" cy="614" r="15" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="162" y="619" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#6D28D9">c</text>
+  <text x="182" y="618" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#4C1D95">(x,y)</text>
+  <polygon points="132,656 116.0,684 148.0,684" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="132" y="674.48" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">B</text>
+  <text x="132" y="697" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">x</text>
+  <polygon points="192,656 176.0,684 208.0,684" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="192" y="674.48" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">C</text>
+  <text x="192" y="697" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">y</text>
+  <line x1="264" y1="596" x2="336" y2="596" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+  <text x="300" y="582" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#6D28D9">1.左旋 b</text>
+  <text x="300" y="612" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#6D28D9">2.右旋 a</text>
+  <text x="300" y="630" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#475569">改 5 指针</text>
+  <line x1="458" y1="520" x2="398" y2="578" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="458" y1="520" x2="518" y2="578" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="398" y1="578" x2="368" y2="638" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="398" y1="578" x2="428" y2="638" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="518" y1="578" x2="488" y2="638" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="518" y1="578" x2="548" y2="638" stroke="#94A3B8" stroke-width="1.5"/>
+  <circle cx="458" cy="520" r="15" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="458" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#047857">c</text>
+  <text x="458" y="499" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065F46">(h+1, h+1)</text>
+  <circle cx="398" cy="578" r="15" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <text x="398" y="583" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#B45309">b</text>
+  <text x="378" y="582" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#78350F">(h,x)</text>
+  <circle cx="518" cy="578" r="15" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="518" y="583" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#1D4ED8">a</text>
+  <text x="538" y="582" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">(y,h)</text>
+  <polygon points="368,638 352.0,668 384.0,668" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="368" y="657.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">A</text>
+  <text x="368" y="681" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h</text>
+  <polygon points="428,638 412.0,668 444.0,668" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="428" y="657.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">B</text>
+  <text x="428" y="681" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">x</text>
+  <polygon points="488,638 472.0,668 504.0,668" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="488" y="657.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">C</text>
+  <text x="488" y="681" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">y</text>
+  <polygon points="548,638 532.0,668 564.0,668" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="548" y="657.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">D</text>
+  <text x="548" y="681" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h</text>
+  <rect x="44" y="704" width="532" height="74" rx="8" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="56" y="726" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#4C1D95">• 中序保持：A &lt; b &lt; B &lt; c &lt; C &lt; a &lt; D   |   x, y ∈ {h, h-1}（至少一者=h）</text>
+  <text x="56" y="747" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#334155">• 孙子节点 c 直接升为新根，BF(c) 必为 0，且高度恒由 h+3 降为 h+2</text>
+  <text x="56" y="767" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#334155">• 实际工程可直接做“三节点重构”，一次改 5 个指针即可完成</text>
+  <rect x="610" y="448" width="560" height="345" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <rect x="610" y="448" width="560" height="32" rx="12" fill="#FEF3C7"/>
+  <rect x="610" y="468" width="560" height="12" fill="#FEF3C7"/>
+  <line x1="610" y1="480" x2="1170" y2="480" stroke="#F59E0B" stroke-width="1" opacity="0.5"/>
+  <text x="624" y="469" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B45309">Case 4: Right-Left (RL) — 右左双旋 (先右旋 b，再左旋 a)</text>
+  <line x1="716" y1="516" x2="662" y2="556" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="716" y1="516" x2="778" y2="564" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="778" y1="564" x2="734" y2="614" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="778" y1="564" x2="820" y2="610" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="734" y1="614" x2="704" y2="656" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="734" y1="614" x2="764" y2="656" stroke="#94A3B8" stroke-width="1.5"/>
+  <circle cx="716" cy="516" r="15" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+  <text x="716" y="521" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#B91C1C">a</text>
+  <text x="716" y="495" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#7F1D1D">(h, h+2)</text>
+  <polygon points="662,556 645.0,586 679.0,586" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="662" y="575.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">A</text>
+  <text x="662" y="599" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h</text>
+  <circle cx="778" cy="564" r="15" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <text x="778" y="569" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#B45309">b</text>
+  <text x="798" y="568" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#78350F">(h+1, h)</text>
+  <circle cx="734" cy="614" r="15" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="734" y="619" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#6D28D9">c</text>
+  <text x="714" y="618" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#4C1D95">(x,y)</text>
+  <polygon points="820,610 803.0,640 837.0,640" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="820" y="629.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">D</text>
+  <text x="820" y="653" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h</text>
+  <polygon points="704,656 688.0,684 720.0,684" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="704" y="674.48" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">B</text>
+  <text x="704" y="697" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">x</text>
+  <polygon points="764,656 748.0,684 780.0,684" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="764" y="674.48" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">C</text>
+  <text x="764" y="697" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">y</text>
+  <line x1="844" y1="596" x2="916" y2="596" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+  <text x="880" y="582" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#B45309">1.右旋 b</text>
+  <text x="880" y="612" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#B45309">2.左旋 a</text>
+  <text x="880" y="630" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#475569">改 5 指针</text>
+  <line x1="1038" y1="520" x2="978" y2="578" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="1038" y1="520" x2="1098" y2="578" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="978" y1="578" x2="948" y2="638" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="978" y1="578" x2="1008" y2="638" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="1098" y1="578" x2="1068" y2="638" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="1098" y1="578" x2="1128" y2="638" stroke="#94A3B8" stroke-width="1.5"/>
+  <circle cx="1038" cy="520" r="15" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="1038" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#047857">c</text>
+  <text x="1038" y="499" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065F46">(h+1, h+1)</text>
+  <circle cx="978" cy="578" r="15" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="978" y="583" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#1D4ED8">a</text>
+  <text x="958" y="582" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">(h,x)</text>
+  <circle cx="1098" cy="578" r="15" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <text x="1098" y="583" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#B45309">b</text>
+  <text x="1118" y="582" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#78350F">(y,h)</text>
+  <polygon points="948,638 932.0,668 964.0,668" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="948" y="657.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">A</text>
+  <text x="948" y="681" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h</text>
+  <polygon points="1008,638 992.0,668 1024.0,668" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="1008" y="657.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">B</text>
+  <text x="1008" y="681" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">x</text>
+  <polygon points="1068,638 1052.0,668 1084.0,668" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="1068" y="657.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">C</text>
+  <text x="1068" y="681" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">y</text>
+  <polygon points="1128,638 1112.0,668 1144.0,668" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="1128" y="657.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">D</text>
+  <text x="1128" y="681" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">h</text>
+  <rect x="624" y="704" width="532" height="74" rx="8" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1"/>
+  <text x="636" y="726" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#78350F">• 中序保持：A &lt; a &lt; B &lt; c &lt; C &lt; b &lt; D   |   LR 的完全镜像</text>
+  <text x="636" y="747" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#334155">• 三节点重构统一口诀：按中序排成 v₁ &lt; v₂ &lt; v₃，永远提 v₂ 当根</text>
+  <text x="636" y="767" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#334155">• 四棵外子树 T₀&lt;T₁&lt;T₂&lt;T₃ 依次挂到 v₁(T₀,T₁) 与 v₃(T₂,T₃)</text>
+</svg>

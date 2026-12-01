@@ -1,0 +1,53 @@
+--- a/evalboard/__main__.py
++++ b/evalboard/__main__.py
+@@ -7,8 +7,7 @@
+ from .service import serve
+
+ def dispatch_predict(args):
+-    """Connect parsed CLI arguments to predict_csv; return an output dictionary."""
+-    raise NotImplementedError("Wire the predict subcommand")
++    return {"output": str(predict_csv(args.run, args.input, args.output, args.threshold))}
+
+ def main(argv=None):
+     parser = argparse.ArgumentParser(prog="evalboard")
+--- a/evalboard/service.py
++++ b/evalboard/service.py
+@@ -8,10 +8,17 @@
+ from .schema import ID, FEATURES
+
+ def predict_request(bundle, payload):
+-    """Validate records and optional threshold, call predict_frame and return JSON data.
+-    The loaded bundle and the HTTP response/status wrapper are already supplied.
+-    """
+-    raise NotImplementedError("Connect the HTTP request to shared inference")
++    if not isinstance(payload, dict) or set(payload) - {"records", "threshold"}:
++        raise ValueError("expected records and optional threshold")
++    rows = payload.get("records")
++    if (not isinstance(rows, list) or not 1 <= len(rows) <= 1000 or
++        not all(isinstance(row, dict) for row in rows)):
++        raise ValueError("records must contain 1 to 1000 objects")
++    if any(set(row) != {ID, *FEATURES} for row in rows):
++        raise ValueError("each record must contain ID and all six features")
++    result = predict_frame(bundle, pd.DataFrame(rows), payload.get("threshold"))
++    return {"run_id": bundle["config"]["id"],
++            "predictions": result.to_dict(orient="records")}
+
+ def make_server(run_dir, port=8000):
+     run_dir = Path(run_dir)
+--- a/evalboard/prediction.py
++++ b/evalboard/prediction.py
+@@ -33,7 +33,10 @@
+     return output
+
+ def predict_csv(run_dir, input_path, output_path, threshold=None):
+-    """Load a trusted run, predict CSV rows and create a new output file.
+-    Reuse read_table, predict_frame and write_predictions. Preserve source files.
+-    """
+-    raise NotImplementedError("Connect model loading, inference and CSV output")
++    source, target = Path(input_path), Path(output_path)
++    if source.resolve() == target.resolve():
++        raise ValueError("output must not overwrite input")
++    if target.exists():
++        raise FileExistsError(f"output exists: {target}")
++    result = predict_frame(load_run(run_dir), read_table(source), threshold)
++    return write_predictions(result, source, target)

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 650" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="1140" height="650" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="570.0" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="19" font-weight="800" fill="#0F172A">递归执行底层机制：调用栈帧推演 vs. 重叠子问题剪枝</text>
+  <text x="570.0" y="58" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748B">左：factorial(3) 的压栈（Winding）与弹栈（Unwinding）| 右：fib(4) 朴素树重叠子问题 vs. 记忆化剪枝</text>
+  <rect x="26" y="76" width="460" height="548" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="26" y="76" width="460" height="38" rx="14" fill="#1D4ED8"/>
+  <rect x="26" y="98" width="460" height="16" fill="#1D4ED8"/>
+  <text x="44" y="100" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">A. factorial(3) 调用栈与独立栈帧（"Clones"）</text>
+  <text x="76" y="136" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#2563EB">压栈顺序</text>
+  <text x="76" y="152" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#64748B">(Winding)</text>
+  <text x="430" y="136" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#059669">弹栈返回</text>
+  <text x="430" y="152" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#64748B">(Unwinding)</text>
+  <rect x="124" y="142" width="250" height="64" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="138" y="166" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#065F46">f(0)</text>
+  <rect x="298" y="151" width="64" height="20" rx="6" fill="#FFFFFF" stroke="#10B981" stroke-width="1"/>
+  <text x="330" y="165" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065F46">n = 0</text>
+  <text x="138" y="189" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#334155">命中 Base Case! 直接 return 1</text>
+  <rect x="189" y="131" width="120" height="19" rx="9" fill="#047857"/>
+  <text x="249" y="144" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">栈深峰值 Depth = 4</text>
+  <rect x="124" y="226" width="250" height="64" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="138" y="250" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#1E3A8A">f(1)</text>
+  <rect x="298" y="235" width="64" height="20" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+  <text x="330" y="249" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">n = 1</text>
+  <text x="138" y="273" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#334155">挂起等待：return 1 * f(0)</text>
+  <rect x="124" y="310" width="250" height="64" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="138" y="334" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#1E3A8A">f(2)</text>
+  <rect x="298" y="319" width="64" height="20" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+  <text x="330" y="333" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">n = 2</text>
+  <text x="138" y="357" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#334155">挂起等待：return 2 * f(1)</text>
+  <rect x="124" y="394" width="250" height="64" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="138" y="418" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#1E3A8A">f(3)</text>
+  <rect x="298" y="403" width="64" height="20" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1"/>
+  <text x="330" y="417" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1E3A8A">n = 3</text>
+  <text x="138" y="441" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#334155">挂起等待：return 3 * f(2)</text>
+  <rect x="124" y="478" width="250" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="138" y="502" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0F172A">main()</text>
+  <rect x="298" y="487" width="64" height="20" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="330" y="501" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#0F172A">caller</text>
+  <text x="138" y="525" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#334155">调用 res = f(3)  →  最终得 6</text>
+  <path d="M 120 258.0 C 82 258.0, 82 174.0, 118 174.0" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="80" y="220.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#1D4ED8">4. 调 f(0)</text>
+  <path d="M 120 342.0 C 82 342.0, 82 258.0, 118 258.0" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="80" y="304.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#1D4ED8">3. 调 f(1)</text>
+  <path d="M 120 426.0 C 82 426.0, 82 342.0, 118 342.0" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="80" y="388.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#1D4ED8">2. 调 f(2)</text>
+  <path d="M 120 510.0 C 82 510.0, 82 426.0, 118 426.0" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="80" y="472.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#1D4ED8">1. 调 f(3)</text>
+  <path d="M 378 174.0 C 416 174.0, 416 258.0, 380 258.0" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="419" y="220.0" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#047857">ret 1</text>
+  <path d="M 378 258.0 C 416 258.0, 416 342.0, 380 342.0" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="419" y="304.0" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#047857">ret 1×1=1</text>
+  <path d="M 378 342.0 C 416 342.0, 416 426.0, 380 426.0" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="419" y="388.0" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#047857">ret 2×1=2</text>
+  <path d="M 378 426.0 C 416 426.0, 416 510.0, 380 510.0" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="419" y="472.0" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#047857">ret 3×2=6</text>
+  <rect x="44" y="562" width="424" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="56" y="582" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0F172A">空间复杂度本质：Auxiliary Space = 峰值栈帧数 = O(n)</text>
+  <text x="56" y="600" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#475569">每个克隆栈帧保留独立局部变量 n，必须等到内层返回后才能释放</text>
+  <rect x="508" y="76" width="606" height="548" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="508" y="76" width="606" height="38" rx="14" fill="#B91C1C"/>
+  <rect x="508" y="98" width="606" height="16" fill="#B91C1C"/>
+  <text x="526" y="100" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">B. fib(4) 二路递归树：重叠子问题 vs. Memoization 剪枝</text>
+  <rect x="526" y="132" width="14" height="14" rx="4" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="546" y="143" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#334155">首次展开计算</text>
+  <rect x="643" y="132" width="14" height="14" rx="4" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="663" y="143" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#991B1B">重叠重复计算 (Naive 必算)</text>
+  <rect x="828" y="132" width="14" height="14" rx="4" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="848" y="143" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">Memoization 命中剪枝 O(1)</text>
+  <line x1="828" y1="211" x2="703" y2="252" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="828" y1="211" x2="983" y2="252" stroke="#EF4444" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-red)"/>
+  <line x1="703" y1="294" x2="623" y2="339" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="703" y1="294" x2="778" y2="339" stroke="#EF4444" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-red)"/>
+  <line x1="623" y1="381" x2="576" y2="426" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="623" y1="381" x2="670" y2="426" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="983" y1="294" x2="933" y2="339" stroke="#EF4444" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-red)"/>
+  <line x1="983" y1="294" x2="1033" y2="339" stroke="#EF4444" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-red)"/>
+  <rect x="888" y="242" width="194" height="154" rx="12" fill="#FEF2F2" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="985" y="412" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#B91C1C">Memoization 直接剪枝整棵右子树</text>
+  <rect x="787.0" y="170.0" width="82" height="42" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="828" y="189" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1E3A8A">fib(4)</text>
+  <text x="828" y="205" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#2563EB">ret 3</text>
+  <rect x="662.0" y="253.0" width="82" height="42" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="703" y="272" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1E3A8A">fib(3)</text>
+  <text x="703" y="288" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#2563EB">ret 2</text>
+  <rect x="942.0" y="253.0" width="82" height="42" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8" stroke-dasharray="4,2"/>
+  <text x="983" y="272" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#065F46">fib(2)</text>
+  <text x="983" y="288" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#047857">Cache Hit!</text>
+  <rect x="582.0" y="340.0" width="82" height="42" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="623" y="359" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#78350F">fib(2)</text>
+  <text x="623" y="375" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#B45309">ret 1</text>
+  <rect x="737.0" y="340.0" width="82" height="42" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8" stroke-dasharray="4,2"/>
+  <text x="778" y="359" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#065F46">fib(1)</text>
+  <text x="778" y="375" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#047857">Cache Hit!</text>
+  <rect x="892.0" y="340.0" width="82" height="42" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="3,3"/>
+  <text x="933" y="359" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#7F1D1D">fib(1)</text>
+  <text x="933" y="375" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#DC2626">重复!</text>
+  <rect x="992.0" y="340.0" width="82" height="42" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="3,3"/>
+  <text x="1033" y="359" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#7F1D1D">fib(0)</text>
+  <text x="1033" y="375" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#DC2626">重复!</text>
+  <rect x="535.0" y="427.0" width="82" height="42" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="576" y="446" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1E3A8A">fib(1)</text>
+  <text x="576" y="462" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#2563EB">ret 1</text>
+  <rect x="629.0" y="427.0" width="82" height="42" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="670" y="446" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1E3A8A">fib(0)</text>
+  <text x="670" y="462" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#2563EB">ret 0</text>
+  <rect x="526" y="502" width="276" height="106" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="540" y="526" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#991B1B">朴素递归 fib_naive(n)</text>
+  <text x="540" y="548" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">• fib(4) 共 9 次调用 (= 2F₅ - 1)</text>
+  <text x="540" y="568" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">• 时间复杂度：Θ(φ^n) 指数爆炸</text>
+  <text x="540" y="588" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">• 空间复杂度：Θ(n) (仅当前栈深)</text>
+  <rect x="820" y="502" width="276" height="106" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="834" y="526" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#065F46">记忆化 fib_memo(n, memo)</text>
+  <text x="834" y="548" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#047857">• 每个子问题仅展开 1 次，共 2n-1 节点</text>
+  <text x="834" y="568" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#047857">• 时间复杂度：O(n)  (由指数降至线性)</text>
+  <text x="834" y="588" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#047857">• 空间复杂度：O(n)  (memo 字典 + 栈)</text>
+</svg>

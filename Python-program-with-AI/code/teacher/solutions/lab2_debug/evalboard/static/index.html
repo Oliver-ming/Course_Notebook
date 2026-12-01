@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>EvalBoard ML</title>
+<style>
+body{font:17px system-ui;margin:28px auto;max-width:1320px;color:#203040;background:#f7f9fb}
+h1{font-size:34px;margin-bottom:5px}h2{margin-top:0;font-size:23px}p{line-height:1.5}
+section{background:white;padding:22px;border:1px solid #dde3ea;border-radius:6px;margin:20px 0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:12px;border-bottom:1px solid #dde3ea}
+textarea{width:96%;height:128px;font:14px monospace;padding:12px;border:1px solid #bcc6d1}
+button{padding:10px 22px;background:#1f507a;color:white;border:0;font-size:16px;cursor:pointer}
+small{color:#526275}pre{white-space:pre-wrap;background:#eff3f7;padding:16px;min-height:28px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:20px}section{margin:14px 0}pre{font-size:14px} @media(max-width:900px){main{display:block}body{margin:20px}}
+</style>
+<h1>EvalBoard ML</h1><p>Classification experiments · Validation results · Batch prediction</p>
+<main><section><h2>Experiment comparison</h2><table><thead><tr><th>Run</th><th>Model</th><th>Accuracy</th><th>Macro-F1</th></tr></thead><tbody id="runs"></tbody></table></section>
+<section><h2>Prediction</h2><p id="model">Loading selected model...</p>
+<textarea id="payload">{"records":[{"sample_id":"demo-01","monthly_usage":44,"tenure_months":12,"support_tickets":3,"monthly_fee":70,"plan":"basic","region":"north"}]}</textarea>
+<p><button id="predict">Predict records</button> <small>Output probability is P(label = 1).</small></p><pre id="result">Submit records to inspect the response.</pre></section></main>
+<script>
+fetch('/api/runs').then(r=>r.json()).then(d=>{const b=document.getElementById('runs');for(const x of d.runs){const tr=document.createElement('tr');for(const v of [x.id,x.model,x.validation_metrics.accuracy.toFixed(4),x.validation_metrics.macro_f1.toFixed(4)]){const td=document.createElement('td');td.textContent=v;tr.appendChild(td)}b.appendChild(tr)}});
+fetch('/health').then(r=>r.json()).then(d=>document.getElementById('model').textContent='Loaded run: '+d.run_id);
+document.getElementById('predict').onclick=async()=>{const el=document.getElementById('result');try{const payload=JSON.parse(document.getElementById('payload').value);const r=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await r.json();el.textContent='HTTP '+r.status+'\n'+JSON.stringify(data,null,2)}catch(e){el.textContent=String(e)}};
+</script></html>

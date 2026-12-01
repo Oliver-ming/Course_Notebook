@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 745" width="100%" role="img" aria-label="第9课 目标检测与图像分割知识脉络图">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1240" height="745" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="620" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="21" font-weight="800" fill="#0F172A">第 9 课知识脉络：语义分割、目标检测、实例分割、可解释性与 SAM（Slide p.1–149）</text>
+  <text x="620" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">四大视觉任务粒度递增：图像分类 → 语义分割 (逐像素不区分实例) → 目标检测 (框+类) → 实例分割 (像素+区分实例)</text>
+  <rect x="28" y="82" width="352" height="188" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="42" y="108" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#1D4ED8">1. 语义分割与 U-Net (p.10–44)</text>
+  <text x="42" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#1E3A8A">• 滑动窗口痛点: 重叠区域未共享特征, 极慢</text>
+  <text x="42" y="150" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#1E3A8A">• 全卷积网络 (FCN): 全程卷积, 降采样+升采样</text>
+  <text x="42" y="170" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#1E3A8A">• 升采样: NN / Bed-of-Nails / Max Unpooling</text>
+  <text x="42" y="190" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#1E3A8A">• Transposed Conv: 可学习升采样 (防棋盘格)</text>
+  <text x="42" y="210" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#1E3A8A">• U-Net: 对称编解码 + 跳跃连接保留高清边界</text>
+  <text x="42" y="230" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#1E3A8A">• 考题 I.6: 同类多个体合并为单一类别掩码</text>
+  <rect x="444" y="82" width="352" height="188" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="458" y="108" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#B45309">2. 目标检测演进与 DETR (p.45–94)</text>
+  <text x="458" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#78350F">• R-CNN: Selective Search (~2k 框) 独立前向极慢</text>
+  <text x="458" y="150" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#78350F">• Fast R-CNN: 先过 Backbone 再裁剪特征图</text>
+  <text x="458" y="170" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#78350F">• Faster R-CNN: RPN 共享卷积特征生成候选框</text>
+  <text x="458" y="190" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#78350F">• 单阶段 YOLO / SSD: S×S×(5B+C) 网格直接回归</text>
+  <text x="458" y="210" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#78350F">• 评价与后处理: IoU, NMS 抑制重叠, mAP 指标</text>
+  <text x="458" y="230" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#78350F">• DETR: Transformer + Queries + 匈牙利匹配</text>
+  <rect x="860" y="82" width="352" height="188" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="874" y="108" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#047857">3. 实例分割 Mask R-CNN (p.95–107)</text>
+  <text x="874" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#065F46">• 在 Faster R-CNN 并行增加 C×28×28 掩码分支</text>
+  <text x="874" y="150" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#065F46">• 关键突破: RoI Align 替代 RoI Pooling</text>
+  <text x="874" y="170" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#065F46">  取消两次整数取整, 改用双线性插值消除错位</text>
+  <text x="874" y="190" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#065F46">• 类间解耦: 逐类独立 Sigmoid 掩码, 分类分支</text>
+  <text x="874" y="210" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#065F46">  决定选哪一类掩码, 避免类间竞争</text>
+  <text x="874" y="230" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#065F46">• 拓展: 可同时延伸到人体关键点姿态估计 (p.106)</text>
+  <line x1="380" y1="176" x2="442" y2="176" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="796" y1="176" x2="858" y2="176" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <rect x="28" y="306" width="352" height="198" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="42" y="332" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#6D28D9">4. 深度网络可视化与解释 (p.108–131)</text>
+  <text x="42" y="354" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#4C1D95">• 首层卷积核: 学到边缘/方向 Gabor 与颜色斑点</text>
+  <text x="42" y="374" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#4C1D95">• Saliency Maps: ∂S_c / ∂I 取绝对值与 RGB 最大值</text>
+  <text x="42" y="394" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#4C1D95">• CAM (Zhou 2016): GAP + 线性权重回投特征图</text>
+  <text x="42" y="414" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#4C1D95">  局限: 要求末端必须为 GAP+FC, 无法看中间层</text>
+  <text x="42" y="434" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#4C1D95">• Grad-CAM (Selvaraju 2017): 适用任意层!</text>
+  <text x="42" y="454" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#4C1D95">  α_k = GAP(∂S_c/∂A_k),  M^c = ReLU(∑ α_k A_k)</text>
+  <text x="42" y="474" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#4C1D95">• ViT 注意力可视化: 局部/全局结构涌现 (p.130)</text>
+  <rect x="444" y="306" width="352" height="198" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="458" y="332" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#B91C1C">5. 视觉基础模型 SAM (p.132–149)</text>
+  <text x="458" y="354" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#7F1D1D">• 目标: Promptable Segmentation 零样本泛化</text>
+  <text x="458" y="374" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#7F1D1D">• Image Encoder: MAE 预训练 ViT (75% 掩码率)</text>
+  <text x="458" y="394" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#7F1D1D">• Prompt Encoder: 点 / 框 / 文本(CLIP) / 掩码</text>
+  <text x="458" y="414" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#7F1D1D">• Mask Decoder: 双向 Transformer + 3 个掩码</text>
+  <text x="458" y="434" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#7F1D1D">  (whole / part / sub-part 消歧) + IoU 预测头</text>
+  <text x="458" y="454" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#7F1D1D">• SA-1B 数据引擎: 手动→半自动→全自动 (1.1B)</text>
+  <text x="458" y="474" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#7F1D1D">• Lab 9 Task 3: Faster R-CNN 框动态驱动 SAM</text>
+  <rect x="860" y="306" width="352" height="198" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="874" y="332" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#334155">6. Lab 9 与 2025 考题高频陷阱</text>
+  <text x="874" y="354" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#475569">• 预处理差异 (Lab 9 重大陷阱!):</text>
+  <text x="874" y="374" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#475569">  FasterRCNN 内部自带标准化, 只需 ToTensor;</text>
+  <text x="874" y="394" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#475569">  FCN-ResNet50 必须显式减 ImageNet 均值除方差</text>
+  <text x="874" y="414" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#475569">• 边缘/检测 NMS 边界 (Exam 2025 I.10):</text>
+  <text x="874" y="434" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#475569">  严格大于 M_center &gt; M_neighbor 平顶处断裂</text>
+  <text x="874" y="454" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#475569">• SAM 输出索引: masks[0][0][0] (Batch/Box/Best)</text>
+  <text x="874" y="474" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.2" fill="#475569">• DETR 彻底省去 Anchor 与 NMS, 依靠二分图匹配</text>
+  <line x1="380" y1="405" x2="442" y2="405" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <line x1="796" y1="405" x2="858" y2="405" stroke="#EF4444" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <rect x="28" y="540" width="1184" height="178" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="42" y="566" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">核心结构与数学公式速查表</text>
+  <text x="42" y="588" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.4" fill="#1E3A8A">• 卷积 vs 转置卷积输出: 卷积 O = floor((I + 2P - K)/S) + 1  |  转置卷积 O = (I - 1)·S - 2P + K + output_padding</text>
+  <text x="42" y="608" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.4" fill="#1E3A8A">• IoU 与 AP: IoU = Area(A ∩ B) / Area(A ∪ B)  |  AP = Precision-Recall 曲线下面积 (mAP 为所有类别 AP 均值)</text>
+  <text x="42" y="628" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.4" fill="#1E3A8A">• Faster R-CNN RPN 输出通道: 每个空间位置 K 个锚框 → 分类头 2K (或 K) + 回归头 4K (dx, dy, dw, dh)</text>
+  <text x="42" y="648" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.4" fill="#1E3A8A">• Grad-CAM 退化定理: 当网络末端为 GAP → Linear 无偏置层时, ∂S_c/∂A_{h,w,k} = w_{k,c}/(HW), Grad-CAM 与 CAM 严格等价</text>
+  <text x="42" y="668" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.4" fill="#1E3A8A">• Panoptic Segmentation (全景分割拓展): Stuff (不可数背景如天空草地 → 语义) + Things (可数前景如人车 → 实例) 统一预测</text>
+</svg>

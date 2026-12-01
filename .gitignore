@@ -12,14 +12,19 @@
 .DS_Store
 **/.DS_Store
 .ipynb_checkpoints/
+**/.ipynb_checkpoints/
 **/__pycache__/
 *.pyc
 
-# Sync PDFs only
+# Sync PDFs, Markdown notes, SVGs, and Practice notebooks
 *.pptx
 *.ppt
-*.ipynb
 *.py
 *.log
 *.json
 **/_translation_work/
+Python-program-with-AI/data/
+Python-program-with-AI/Python_Code/Github_Copilot_Space/tic-tac-toe/
+Python-program-with-AI/Python_Code/copilot-code-review/pop-quiz/
+*.safetensors
+*.tar.gz

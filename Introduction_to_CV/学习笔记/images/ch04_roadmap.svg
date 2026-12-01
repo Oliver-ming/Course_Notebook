@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="560" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="560" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">Week 4 知识脉络：局部特征检测、描述子与几何鲁棒匹配 (P1–P92)</text>
+  <rect x="30" y="62" width="335" height="215" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="46" y="88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">1. 特征点哲学与孔径问题 (P20–P27)</text>
+  <line x1="44" y1="97" x2="351" y2="97" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="46" y="118" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 匹配挑战：光照变化 + 视角透视畸变</text>
+  <text x="46" y="138" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 优质特征两大铁律：可重复性 + 可区分性</text>
+  <text x="46" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 孔径问题(Aperture Problem)：小窗口内沿</text>
+  <text x="46" y="178" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">  边缘滑动灰度不变 → 边缘只能定1D法向位置</text>
+  <text x="46" y="198" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 角点(Corner)：两个正交方向均有剧烈变化</text>
+  <text x="46" y="218" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">  → 提供完整的 2D 精确定位约束！</text>
+  <line x1="365" y1="170" x2="395" y2="170" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="397" y="62" width="345" height="215" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="413" y="88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#6D28D9">2. Harris 角点检测器 (P28–P56)</text>
+  <line x1="411" y1="97" x2="728" y2="97" stroke="#8B5CF6" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="413" y="118" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 窗口平移误差 E(u,v) 一阶泰勒展开 → 张量 M</text>
+  <text x="413" y="138" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 特征值：双小=平坦；一大一小=边缘；双大=角点</text>
+  <text x="413" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 韦达定理：det(M)=λ1λ2, trace(M)=λ1+λ2</text>
+  <text x="413" y="178" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 响应函数：R = det(M) - k(trace M)² (k≈0.05)</text>
+  <text x="413" y="198" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 后处理：3×3 NMS → qualityLevel 阈值过滤</text>
+  <text x="413" y="218" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">  → minDistance 按 R 降序贪心半径抑制防扎堆</text>
+  <line x1="742" y1="170" x2="772" y2="170" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="774" y="62" width="316" height="215" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="790" y="88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">3. SIFT 三大不变性 (P57–P73)</text>
+  <line x1="788" y1="97" x2="1076" y2="97" stroke="#10B981" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="790" y="118" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• Harris 三大死穴：无尺度 / 无方向 / 无描述子</text>
+  <text x="790" y="138" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• ① 尺度不变：DoG 尺度空间 26 邻域 3D 极值</text>
+  <text x="790" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">  + 低对比度过滤 + Hessian 曲率比排边缘</text>
+  <text x="790" y="178" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• ② 旋转不变：36-bin 主方向直方图对齐坐标系</text>
+  <text x="790" y="198" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• ③ 光照不变 &amp; 128-D：16×16 划 4×4 网格×8 bin</text>
+  <text x="790" y="218" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">  L2 归一化 → 0.2 截断 → 再归一化（抗高光）</text>
+  <line x1="560" y1="277" x2="560" y2="308" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="30" y="310" width="515" height="220" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="46" y="336" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B45309">4. 特征匹配与 Lowe Ratio Test (P74–P79)</text>
+  <line x1="44" y1="345" x2="531" y2="345" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="46" y="366" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• Keypoint(Where: x,y,σ,θ) vs Descriptor(What: 128-D 指纹)</text>
+  <text x="46" y="386" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 暴力匹配(Brute-Force)：复杂度 O(N·M·D)，百万图库遇检索墙</text>
+  <text x="46" y="406" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• k-NN (k=2) 最近邻 d1 与次近邻 d2 比值检验：</text>
+  <text x="46" y="426" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">  保留条件：d1 &lt; 0.75 × d2（期末单选 I.3 原题！）</text>
+  <text x="46" y="446" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 设计动机：抑制重复纹理(砖墙/窗格)或无对应点导致的歧义误匹配</text>
+  <text x="46" y="466" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 课件 Lab4 规律：阈值从 0.60→0.75→0.90 放宽，匹配数增但假阳性激增</text>
+  <line x1="545" y1="420" x2="575" y2="420" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <rect x="577" y="310" width="513" height="220" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="593" y="336" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B91C1C">5. RANSAC 单应性与现代演进 (P80–P92)</text>
+  <line x1="591" y1="345" x2="1076" y2="345" stroke="#EF4444" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="593" y="366" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• Ratio Test 仅查局部相似度，不检查全局几何一致性！</text>
+  <text x="593" y="386" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 单应性矩阵 H (3×3, 齐次尺度下 8 DoF)：需 4 对非共线点求解</text>
+  <text x="593" y="406" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• RANSAC 迭代：随机抽 4 对 → 求 H → 统计重投影误差 &lt; ε 的内点</text>
+  <text x="593" y="426" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 最终必须用全部内点重新拟合 H（Refinement，期末多选 II.5！）</text>
+  <text x="593" y="446" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 样本数公式：N = log(1-P) / log(1-w^n)（80% 错配约 2500 次达 ~98-99%）</text>
+  <text x="593" y="466" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 典型失效：白墙无纹理/重复格栅/非刚体大形变/强遮挡；ORB 快 ~100×</text>
+  <text x="593" y="486" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 大规模检索：BoW 视觉词袋 + 倒排索引；期末 IV.3：古典几何 vs 深度特征</text>
+</svg>

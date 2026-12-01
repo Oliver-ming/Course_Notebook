@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="560" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="560" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">Week 3 知识脉络：从图像梯度到精确边缘与轮廓形状分析 (P1–P118)</text>
+  <rect x="30" y="62" width="335" height="205" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="46" y="88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B91C1C">1. 朴素高频方案为何失败 (P23–P30)</text>
+  <line x1="44" y1="97" x2="351" y2="97" stroke="#EF4444" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="46" y="118" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 试错：I - GaussianBlur(I) 提取高频</text>
+  <text x="46" y="138" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 结果：12 枚硬币检出 200+ 碎轮廓！</text>
+  <text x="46" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 三大缺陷：</text>
+  <text x="46" y="178" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">  ① 断裂不连续 (Disconnected)</text>
+  <text x="46" y="198" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">  ② 噪声伪边缘极多 (Noisy)</text>
+  <text x="46" y="218" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">  ③ 边缘宽 5–10 px，无法精确定位</text>
+  <line x1="365" y1="165" x2="395" y2="165" stroke="#EF4444" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <rect x="397" y="62" width="345" height="205" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="413" y="88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">2. 微分算子：1阶 vs 2阶 (P31–P58)</text>
+  <line x1="411" y1="97" x2="728" y2="97" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="413" y="118" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 梯度向量 ∇I=(Gx, Gy)，几何铁律：∇I ⊥ 边缘</text>
+  <text x="413" y="138" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• Sobel 核：融合平滑[1,2,1]与差分[-1,0,1]</text>
+  <text x="413" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">  注意：Sobel X(dx=1) 测水平变化 → 检出垂直边</text>
+  <text x="413" y="178" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 工程坑：必须用 CV_64F，uint8 会截断负梯度！</text>
+  <text x="413" y="198" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 2阶拉普拉斯 ∇²I：各向同性、零交叉定位</text>
+  <text x="413" y="218" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">  噪声极敏感 → 必须结合高斯平滑 (LoG)</text>
+  <line x1="742" y1="165" x2="772" y2="165" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="774" y="62" width="316" height="205" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="790" y="88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">3. Canny 黄金五步 (P59–P78)</text>
+  <line x1="788" y1="97" x2="1076" y2="97" stroke="#10B981" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="790" y="118" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 三大最优目标：低误检 / 精定位 / 单像素响应</text>
+  <text x="790" y="138" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• Step 1: 高斯去噪（为什么先模糊再找边？）</text>
+  <text x="790" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• Step 2: Sobel 计算幅值 |∇I| 与方向 θ</text>
+  <text x="790" y="178" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• Step 3: NMS（非极大值抑制）→ 削成 1px 脊线</text>
+  <text x="790" y="198" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• Step 4: 双阈值分类 Strong / Weak / Non-edge</text>
+  <text x="790" y="218" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• Step 5: 滞后边界追踪 (8邻域 BFS/DFS)</text>
+  <line x1="560" y1="267" x2="560" y2="298" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="30" y="300" width="515" height="230" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="46" y="326" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#6D28D9">4. 边缘(Edge) vs 轮廓(Contour) 与提取 (P79–P95)</text>
+  <line x1="44" y1="335" x2="531" y2="335" stroke="#8B5CF6" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="46" y="356" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 本质差异：边缘是 2D 二值像素标签（离散可断）；轮廓是有序点列曲线（连续可计数）</text>
+  <text x="46" y="376" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 边界追踪算法：&quot;盲人摸墙&quot; (Suzuki-Abe 拓扑边界追踪)</text>
+  <text x="46" y="396" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• findContours 检索模式：RETR_EXTERNAL(仅最外层) / RETR_LIST / RETR_TREE</text>
+  <text x="46" y="416" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 层次数组 hierarchy[i] = [Next, Previous, First_Child, Parent]</text>
+  <text x="46" y="436" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 压缩存储：CHAIN_APPROX_SIMPLE（矩形仅存4顶点，省内存）vs NONE</text>
+  <text x="46" y="456" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 质心矩计算：cx = m10 / m00, cy = m01 / m00（必须先判断 m00 &gt; 0 防除零）</text>
+  <text x="46" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 注意：OpenCV 4 返回 (contours, hierarchy)；OpenCV 3 返回 3 个值</text>
+  <line x1="545" y1="415" x2="575" y2="415" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="577" y="300" width="513" height="230" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="593" y="326" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B45309">5. 形状描述子与实战极限 (P96–P118)</text>
+  <line x1="591" y1="335" x2="1076" y2="335" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="593" y="356" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 圆度 Circularity = 4π·Area / Perimeter²（正圆=1.0, 正方≈0.785, 星≈0.3）</text>
+  <text x="593" y="376" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 长宽比 Aspect Ratio = w / h（区分圆币与细长杂物）</text>
+  <text x="593" y="396" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 占空比 Extent = Area / (w × h)（正圆=π/4≈0.785, 正方=1.0, 星≈0.4）</text>
+  <text x="593" y="416" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 实战结果对比：高频(237轮廓) → 纯Canny(~23) → Canny+面积圆度过滤(12)</text>
+  <text x="593" y="436" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 真实世界警示(P115–116)：第 13 枚罗马小银币因纹理复杂+外边界断裂被漏检！</text>
+  <text x="593" y="456" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 补救方法（对接期末 IV.1）：形态学闭运算(Closing)桥接断口 + 自适应光照</text>
+  <text x="593" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 工业应用：车道线检测(ROI→Canny→Hough) / 医学细胞计数 / 文档扫描</text>
+</svg>

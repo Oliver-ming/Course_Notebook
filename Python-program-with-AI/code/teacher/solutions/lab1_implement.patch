@@ -1,0 +1,71 @@
+--- a/evalboard/runner.py
++++ b/evalboard/runner.py
+@@ -8,11 +8,18 @@
+ from .reporting import write_summary
+
+ def execute_candidates(config, target: Path) -> list[dict]:
+-    """Train/save each candidate; append completion records to events.jsonl.
+-    Return rows with id, model and validation_metrics.
+-    Helpers: train_candidate, save_run. The output directory already exists.
+-    """
+-    raise NotImplementedError("Implement candidate execution")
++    """Train each candidate once, persist it, and return validation summaries."""
++    results = []
++    for candidate in config.candidates:
++        bundle, predictions = train_candidate(
++            candidate, config.train, config.validation, config.seed)
++        save_run(bundle, target / candidate["id"], predictions)
++        row = {"id": candidate["id"], "model": candidate["model"],
++               "validation_metrics": bundle["validation_metrics"]}
++        results.append(row)
++        with (target / "events.jsonl").open("a", encoding="utf-8") as handle:
++            handle.write(json.dumps({"event": "candidate_complete", **row}) + "\n")
++    return results
+
+ def run_comparison(config_path: str | Path, output_dir: str | Path) -> dict:
+     config = load_config(config_path)
+--- a/evalboard/config.py
++++ b/evalboard/config.py
+@@ -36,5 +36,22 @@
+     return ExperimentConfig(train.resolve(), val.resolve(), candidates, metric, seed)
+
+ def validate_candidates(candidates, seed=17) -> tuple[dict, ...]:
+-    """Validate safe unique IDs and supported model parameters; copy each dict."""
+-    raise NotImplementedError("Implement candidate validation")
++    """Validate IDs and model parameters; return independent config dictionaries."""
++    if not isinstance(candidates, list) or not candidates:
++        raise ValueError("candidates must be a non-empty list")
++    seen, result = set(), []
++    for candidate in candidates:
++        if not isinstance(candidate, dict):
++            raise ValueError("candidate must be an object")
++        run_id = candidate.get("id")
++        if not isinstance(run_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", run_id):
++            raise ValueError("candidate id must be a safe directory name")
++        if run_id in seen:
++            raise ValueError("candidate ids must be unique")
++        allowed = {"id", "model", "C"} if candidate.get("model") == "logreg" else {"id", "model", "max_depth"}
++        if set(candidate) - allowed:
++            raise ValueError("unsupported candidate parameter")
++        build_pipeline(candidate, seed)  # Validate parameters without fitting.
++        seen.add(run_id)
++        result.append(dict(candidate))
++    return tuple(result)
+--- a/evalboard/reporting.py
++++ b/evalboard/reporting.py
+@@ -14,7 +14,11 @@
+     return sorted(results, key=lambda r: (-r["validation_metrics"][metric], r["id"]))
+
+ def write_summary(results: list[dict], metric: str, directory: Path) -> dict:
+-    """Write ranked leaderboard.json and selection.json; return selection.
+-    Reuse rank_results. Selection keys: run_id, metric, value, selection_split.
+-    """
+-    raise NotImplementedError("Implement summary output")
++    ranked = rank_results(results, metric)
++    best = ranked[0]
++    selection = {"run_id": best["id"], "metric": metric,
++                 "value": best["validation_metrics"][metric], "selection_split": "validation"}
++    for name, content in [("leaderboard.json", ranked), ("selection.json", selection)]:
++        with (directory / name).open("x", encoding="utf-8") as handle:
++            json.dump(content, handle, indent=2, allow_nan=False)
++    return selection

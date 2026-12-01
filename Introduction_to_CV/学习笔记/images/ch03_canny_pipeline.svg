@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="580" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="560" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">核心机制图：Canny 五步流水线、NMS 四方向量化与平顶峰(Flat-Peak)陷阱</text>
+  <rect x="28" y="64" width="192" height="118" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="44" y="90" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">1. 高斯平滑</text>
+  <line x1="42" y1="99" x2="206" y2="99" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="44" y="120" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">抑制高频随机噪声</text>
+  <text x="44" y="139" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">防止伪梯度爆发</text>
+  <text x="44" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">cv2.GaussianBlur</text>
+  <line x1="220" y1="123" x2="244" y2="123" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="246" y="64" width="192" height="118" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="262" y="90" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#6D28D9">2. Sobel 梯度</text>
+  <line x1="260" y1="99" x2="424" y2="99" stroke="#8B5CF6" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="262" y="120" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">M = √(Gx²+Gy²)</text>
+  <text x="262" y="139" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">θ = atan2(Gy,Gx)</text>
+  <text x="262" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">此时边缘宽 5–10px</text>
+  <line x1="438" y1="123" x2="462" y2="123" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="464" y="64" width="192" height="118" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="480" y="90" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B45309">3. NMS 细化</text>
+  <line x1="478" y1="99" x2="642" y2="99" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="480" y="120" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">沿梯度方向比邻域</text>
+  <text x="480" y="139" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">仅保留局部脊线峰</text>
+  <text x="480" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">宽度压至 1 像素</text>
+  <line x1="656" y1="123" x2="680" y2="123" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="682" y="64" width="192" height="118" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="698" y="90" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">4. 双阈值分类</text>
+  <line x1="696" y1="99" x2="860" y2="99" stroke="#10B981" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="698" y="120" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">M≥T_high → 强边</text>
+  <text x="698" y="139" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">T_low≤M&lt;T_high → 弱</text>
+  <text x="698" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">M&lt;T_low → 丢弃</text>
+  <line x1="874" y1="123" x2="898" y2="123" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="900" y="64" width="192" height="118" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="916" y="90" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B91C1C">5. 滞后追踪</text>
+  <line x1="914" y1="99" x2="1078" y2="99" stroke="#EF4444" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="916" y="120" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">强边作种子 8-邻域</text>
+  <text x="916" y="139" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">连通弱边晋升强边</text>
+  <text x="916" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">孤立弱边全部淘汰</text>
+  <rect x="28" y="206" width="520" height="348" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="44" y="232" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B45309">Step 3 精解：梯度方向 4 扇区量化（模 180° 折叠）</text>
+  <line x1="42" y1="241" x2="534" y2="241" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="44" y="262" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#78350F">核心几何：梯度方向 θ 垂直于边缘走向，且 θ 与 θ+180° 共线（对应同一对邻域）</text>
+  <text x="44" y="282" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#78350F">• 0°   (水平梯度 → 垂直边): θ ∈ [-22.5°, 22.5°) 或 [157.5°, 180°] → 比 左/右</text>
+  <text x="44" y="302" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#78350F">• 45°  (主斜梯度 → 副斜边): θ ∈ [22.5°, 67.5°)   → 比 右上(r-1,c+1) / 左下(r+1,c-1)</text>
+  <text x="44" y="322" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#78350F">• 90°  (垂直梯度 → 水平边): θ ∈ [67.5°, 112.5°)  → 比 上(r-1,c) / 下(r+1,c)</text>
+  <text x="44" y="342" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#78350F">• 135° (副斜梯度 → 主斜边): θ ∈ [112.5°, 157.5°) → 比 左上(r-1,c-1) / 右下(r+1,c+1)</text>
+  <text x="97" y="385" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#B45309">0° (左/右)</text>
+  <rect x="55" y="395" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="83" y="395" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="111" y="395" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="55" y="423" width="26" height="26" fill="#FDE68A" stroke="#B45309" stroke-width="1"/>
+  <rect x="83" y="423" width="26" height="26" fill="#F59E0B" stroke="#B45309" stroke-width="1"/>
+  <text x="96" y="440" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">P</text>
+  <rect x="111" y="423" width="26" height="26" fill="#FDE68A" stroke="#B45309" stroke-width="1"/>
+  <rect x="55" y="451" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="83" y="451" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="111" y="451" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <text x="217" y="385" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#B45309">45° (右上/左下)</text>
+  <rect x="175" y="395" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="203" y="395" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="231" y="395" width="26" height="26" fill="#FDE68A" stroke="#B45309" stroke-width="1"/>
+  <rect x="175" y="423" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="203" y="423" width="26" height="26" fill="#F59E0B" stroke="#B45309" stroke-width="1"/>
+  <text x="216" y="440" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">P</text>
+  <rect x="231" y="423" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="175" y="451" width="26" height="26" fill="#FDE68A" stroke="#B45309" stroke-width="1"/>
+  <rect x="203" y="451" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="231" y="451" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <text x="337" y="385" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#B45309">90° (上/下)</text>
+  <rect x="295" y="395" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="323" y="395" width="26" height="26" fill="#FDE68A" stroke="#B45309" stroke-width="1"/>
+  <rect x="351" y="395" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="295" y="423" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="323" y="423" width="26" height="26" fill="#F59E0B" stroke="#B45309" stroke-width="1"/>
+  <text x="336" y="440" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">P</text>
+  <rect x="351" y="423" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="295" y="451" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="323" y="451" width="26" height="26" fill="#FDE68A" stroke="#B45309" stroke-width="1"/>
+  <rect x="351" y="451" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <text x="457" y="385" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#B45309">135° (左上/右下)</text>
+  <rect x="415" y="395" width="26" height="26" fill="#FDE68A" stroke="#B45309" stroke-width="1"/>
+  <rect x="443" y="395" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="471" y="395" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="415" y="423" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="443" y="423" width="26" height="26" fill="#F59E0B" stroke="#B45309" stroke-width="1"/>
+  <text x="456" y="440" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">P</text>
+  <rect x="471" y="423" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="415" y="451" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="443" y="451" width="26" height="26" fill="#FFFFFF" stroke="#B45309" stroke-width="1"/>
+  <rect x="471" y="451" width="26" height="26" fill="#FDE68A" stroke="#B45309" stroke-width="1"/>
+  <text x="288" y="512" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">注：y 向下时 atan2(Gy,Gx) 的 45° 对应右下/左上(与 y 向上相反)，</text>
+  <text x="288" y="530" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">但无论坐标朝向如何，梯度方向始终垂直于边缘走向。</text>
+  <rect x="568" y="206" width="524" height="178" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="584" y="232" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B91C1C">考场高频陷阱：NMS 平顶峰 (Flat Peak) 相等打破规则（期末 I.10）</text>
+  <line x1="582" y1="241" x2="1078" y2="241" stroke="#EF4444" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="584" y="262" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#7F1D1D">假设模糊阶跃边在离散网格上产生两个相等最大值：M = [10, 80, 80, 10]</text>
+  <text x="584" y="283" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#7F1D1D">• 方案 A（严格大于 M_c &gt; M_n，期末题 I.10）：两像素均不满足 80 &gt; 80 → 全被抑制 → 边缘断裂！</text>
+  <text x="584" y="304" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#7F1D1D">• 方案 B（宽松大于等于 M_c ≥ M_n，课件 P67）：两像素均满足 → 全被保留 → 产生 2px 粗边！</text>
+  <text x="584" y="325" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#7F1D1D">• 工程正解：一侧严格大于、另一侧大于等于（如 M[r,c] &gt; prev and M[r,c] &gt;= next），</text>
+  <text x="584" y="346" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#7F1D1D">  或在连续方向上做双线性亚像素插值（Sub-pixel NMS）。</text>
+  <rect x="568" y="398" width="524" height="156" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="584" y="424" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">Step 4–5：双阈值 + 滞后连接（Why 8-connected BFS/DFS?）</text>
+  <line x1="582" y1="433" x2="1078" y2="433" stroke="#10B981" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="584" y="454" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#065F46">• 强边 ≥ T_high：置信度极高，直接作为图搜索的种子节点(Seeds)入队</text>
+  <text x="584" y="475" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#065F46">• 弱边 ∈ [T_low, T_high)：单看强度不足，但若通过 8-邻域路径连回任一强边则保留</text>
+  <text x="584" y="496" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#065F46">• 孤立弱边（即使 5 个弱边互相连通但不碰强边）：依然整团丢弃！</text>
+  <text x="584" y="517" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#065F46">• 典型经验比值：T_high : T_low ≈ 2:1 或 3:1（如 50 和 150），确保主干不断、孤噪全消。</text>
+</svg>

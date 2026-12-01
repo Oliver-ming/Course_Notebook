@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="980" height="540" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="490" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="19" font-weight="700" fill="#0F172A">Lec-5 核心机制图解：树分裂准则统一流程 vs. 概率阈值与不平衡陷阱</text>
+  <text x="490" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">左：决策树不纯度下降四步法与三大算法对比 | 右：逻辑回归阈值调节与稀有正类精确率衰减</text>
+  <rect x="24" y="76" width="456" height="436" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="40" y="102" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">决策树分裂统一工作流：ΔI = I(D) − ∑(|Dv|/|D|)I(Dv)</text>
+  <rect x="40" y="116" width="424" height="92" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="54" y="140" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">统一四步计算流程</text>
+  <text x="54" y="162" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">① 计算父节点不纯度 I(D)（熵 H 或 基尼 Gini）</text>
+  <text x="54" y="182" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">② 计算各子节点不纯度 I(Dv) 并按样本占比加权求和</text>
+  <text x="54" y="202" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">③ 求不纯度减少量 ΔI；选 ΔI（或 GainRatio）最大者分裂</text>
+  <rect x="40" y="224" width="424" height="86" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="54" y="248" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">ID3 vs. C4.5：多值偏向与 SplitInfo 校正</text>
+  <text x="54" y="270" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">ID3（Gain）：偏爱取值极多的属性（如 ID，子节点全纯）</text>
+  <text x="54" y="290" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">C4.5（GainRatio = Gain / SplitInfo）：用分支熵惩罚多路分裂</text>
+  <text x="54" y="310" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">注：C4.5 先筛出 Gain ≥ 平均值的候选，防 SplitInfo 极小放大</text>
+  <rect x="40" y="326" width="424" height="86" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="54" y="350" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#6D28D9">CART：二叉树与基尼不纯度</text>
+  <text x="54" y="372" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">Gini(D) = 1 − ∑ pj²（纯节点=0，二分类均等=0.5）</text>
+  <text x="54" y="392" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">仅做二元分裂（支持分类与回归 MSE），采用代价复杂度剪枝</text>
+  <rect x="40" y="428" width="424" height="68" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="54" y="452" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B91C1C">空分支与连续属性边界规则</text>
+  <text x="54" y="474" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">空分支预测父节点多数类；连续属性可于不同阈值多次复用</text>
+  <rect x="500" y="76" width="456" height="436" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="516" y="102" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B45309">概率输出、阈值移动与高准确率假象</text>
+  <rect x="516" y="116" width="424" height="92" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="530" y="140" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B45309">逻辑回归：得分 → 概率 → 决策边界</text>
+  <text x="530" y="162" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">线性得分 z = w^T x + b  →  p = σ(z) = 1 / (1 + e^(-z))</text>
+  <text x="530" y="182" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">预测规则：若 p ≥ t 判为正类(1)，否则判为负类(0)</text>
+  <text x="530" y="202" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">降低阈值 t：通常提高 Recall，但也增加 False Positives</text>
+  <rect x="516" y="224" width="424" height="106" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="530" y="248" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B91C1C">稀有正类计算实例（10,000 样本，正例占 2%）</text>
+  <text x="530" y="270" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">设定：P=200, N=9,800；模型 Recall=80%, FPR=1%</text>
+  <text x="530" y="290" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">TP = 0.80 × 200 = 160；FP = 0.01 × 9,800 = 98</text>
+  <text x="530" y="310" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">Precision = 160 / (160 + 98) ≈ 62.0%（低FPR仍致大量误报）</text>
+  <text x="530" y="330" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">对照：全预测负类 Accuracy=98%，但 Recall=0%（无用）</text>
+  <rect x="516" y="346" width="424" height="150" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="530" y="370" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">集成学习降误差机理对照</text>
+  <text x="530" y="392" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">Bagging / 随机森林：Bootstrap + 随机特征子集 → 降低方差</text>
+  <text x="530" y="412" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">  （基模型需满足两个条件：有一定准确率 + 彼此误差多样）</text>
+  <text x="530" y="432" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">AdaBoost：提升错分样本权重，αm = 0.5 ln((1−εm)/εm)</text>
+  <text x="530" y="452" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">Gradient Boosting：Fm(x) = Fm-1(x) + η hm(x) 拟合负梯度</text>
+  <text x="530" y="472" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">不平衡防泄漏：SMOTE/过采样仅可在训练集或 CV 折内拟合</text>
+</svg>

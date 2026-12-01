@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="680" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560" y="42" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0F172A">第10课：多样化结构化数据挖掘（Temporal · Spatial · Graph）知识脉络</text>
+  <text x="560" y="68" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">从独立同分布表格（i.i.d.）迈向依赖型数据（Dependent Data）：统一四步工作流（Represent → Neighbors → Task → Validate）</text>
+
+  <!-- Core Paradigm Shift -->
+  <rect x="40" y="86" width="1040" height="58" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="560" y="110" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">核心范式跃迁：观测之间不再独立（Slides 2–4, 94）</text>
+  <text x="560" y="132" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">时间顺序、空间邻近与网络连边决定了「谁能解释谁」，也决定了随机划分（Random Split）会引发致命的数据泄漏！</text>
+
+  <!-- Three Arrows -->
+  <line x1="205" y1="144" x2="205" y2="176" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="560" y1="144" x2="560" y2="176" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="915" y1="144" x2="915" y2="176" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Column 1: Temporal -->
+  <rect x="40" y="182" width="332" height="320" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="206" y="210" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#047857">1. 时间序列数据（Session 1-A, S6–30）</text>
+  <text x="58" y="236" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#065F46">• 结构拆解：水平 + 趋势 + 季节性 + 残差</text>
+  <text x="58" y="260" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 弱平稳性（Weak Stationarity）：</text>
+  <text x="72" y="280" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">均值与方差恒定，协方差仅依赖滞后 k</text>
+  <text x="58" y="304" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 滞后特征与自相关函数（ACF）：</text>
+  <text x="72" y="324" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">全样本均值中心化，统一分母 γ̂(0)</text>
+  <text x="58" y="348" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 相似性度量：欧氏距离 vs. DTW 动态时间规整</text>
+  <text x="72" y="368" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">O(nm) 动态规划，支持局部变速对齐</text>
+  <text x="58" y="392" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 预测基线与前沿：Naïve / Seasonal Naïve</text>
+  <text x="72" y="412" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">ARIMA、TimesFM / Chronos / Moirai</text>
+  <rect x="58" y="432" width="296" height="54" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1"/>
+  <text x="206" y="454" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#B91C1C">验证铁律：严格按时间先后切分</text>
+  <text x="206" y="474" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">归一化/填补仅在训练期拟合，防止滑动窗重叠泄漏</text>
+
+  <!-- Column 2: Spatial & Spatiotemporal -->
+  <rect x="394" y="182" width="332" height="320" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="560" y="210" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#B45309">2. 空间与时空数据（Session 1-B, S31–56）</text>
+  <text x="412" y="236" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#78350F">• 空间表示：点 / 线 / 多边形 / 栅格 / 空间场</text>
+  <text x="412" y="260" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 邻域规则：度量距离、邻接、路网、方向关系</text>
+  <text x="412" y="284" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 空间自相关 Moran's I：</text>
+  <text x="426" y="304" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">I &gt; 0 相似值聚集；I &lt; 0 相邻值相异</text>
+  <text x="412" y="328" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 时空三形态：固定传感器网 / 轨迹 / 动态事件</text>
+  <text x="412" y="352" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 建模范式：X ∈ ℝ^(W×N×F) → X̂ ∈ ℝ^(H×N×F')</text>
+  <text x="426" y="372" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">时空图神经网络（STGNN）：时间编码 + 空间消息传递</text>
+  <text x="412" y="396" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 轨迹流程：清洗 → 分段 → 表示 → 比较 → 挖掘</text>
+  <rect x="412" y="432" width="296" height="54" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1"/>
+  <text x="560" y="454" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#B91C1C">验证铁律：时间块 / 空间块 / 时空块留出</text>
+  <text x="560" y="474" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">随机混合相邻时空点会导致严重的邻域泄漏</text>
+
+  <!-- Column 3: Graph & Network -->
+  <rect x="748" y="182" width="332" height="320" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="914" y="210" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#6D28D9">3. 图与网络数据（Session 2, S57–93）</text>
+  <text x="766" y="236" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#4C1D95">• 置换不变性：X' = PX, A' = PAPᵀ（无规范序）</text>
+  <text x="766" y="260" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 节点中心性：度 / 特征向量 / PageRank /</text>
+  <text x="780" y="280" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">接近中心性（Closeness）/ 介数（Betweenness）</text>
+  <text x="766" y="304" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 社区发现：模块度 Q（Louvain 贪心折叠）</text>
+  <text x="780" y="324" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">与图拉普拉斯谱聚类（L = D − A）</text>
+  <text x="766" y="348" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 链路预测：CN / Jaccard / Adamic-Adar</text>
+  <text x="766" y="372" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 图表示学习：随机游走、GNN 消息传递与池化、</text>
+  <text x="780" y="392" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">异构图、动态时序图、GraphGPS 全局注意力</text>
+  <rect x="766" y="432" width="296" height="54" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1"/>
+  <text x="914" y="454" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#B91C1C">验证铁律：按预测单元与时间切分</text>
+  <text x="914" y="474" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">未来链路预测严禁用 t₀ 之后的边构造特征</text>
+
+  <!-- Bottom Synthesis Table -->
+  <rect x="40" y="524" width="1040" height="128" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="560" y="550" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F172A">全章大一统视角：预测单元（Unit） × 邻域定义（Neighborhood） × 评估防线（Leakage Guard）</text>
+  <text x="64" y="578" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#334155">• 时间序列：单元 = 时间步/窗口/整条序列  |  邻域 = 滞后 k / 滑动窗口  |  评估 = 滚动原点 / 严格时间截断</text>
+  <text x="64" y="604" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#334155">• 时空网络：单元 = 传感器节点/区域/轨迹  |  邻域 = 空间距离/路网/动态图  |  评估 = 时空双维度留出（Block Holdout）</text>
+  <text x="64" y="630" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#334155">• 图与网络：单元 = 节点 / 连边 (u,v) / 整张图  |  邻域 = 多跳邻居 / 异构关系  |  评估 = 按图切分 / 历史边建特征测未来边</text>
+</svg>

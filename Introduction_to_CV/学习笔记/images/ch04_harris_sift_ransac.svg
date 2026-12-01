@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="580" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="560" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">核心机制图：Harris 特征值分类平面、SIFT 尺度方向对齐与 RANSAC 几何滤波闭环</text>
+  <rect x="28" y="60" width="345" height="250" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="44" y="86" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#6D28D9">1. Harris 结构张量特征值平面 (P33–P39)</text>
+  <line x1="42" y1="95" x2="359" y2="95" stroke="#8B5CF6" stroke-opacity="0.35" stroke-width="1"/>
+  <line x1="85" y1="275" x2="330" y2="275" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="85" y1="275" x2="85" y2="120" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="320" y="293" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#334155">λ1</text>
+  <text x="69" y="130" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#334155">λ2</text>
+  <rect x="87" y="227" width="64" height="46" rx="4" fill="#E2E8F0" stroke="#64748B"/>
+  <text x="119" y="253" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#334155">平坦 Flat</text>
+  <text x="119" y="268" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#475569">|R|≈0</text>
+  <rect x="190" y="227" width="125" height="46" rx="4" fill="#FEE2E2" stroke="#EF4444"/>
+  <text x="252" y="253" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">边缘 Edge (R &lt; 0)</text>
+  <text x="252" y="268" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#7F1D1D">λ1 ≫ λ2</text>
+  <rect x="190" y="133" width="125" height="72" rx="6" fill="#DCFCE7" stroke="#10B981"/>
+  <text x="252" y="163" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#047857">角点 Corner</text>
+  <text x="252" y="183" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#065F46">R ≫ 0 (λ1≈λ2大)</text>
+  <rect x="87" y="133" width="85" height="72" rx="4" fill="#FEE2E2" stroke="#EF4444" stroke-dasharray="3,2"/>
+  <text x="129" y="167" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#B91C1C">边缘 Edge</text>
+  <text x="129" y="185" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#7F1D1D">R &lt; 0</text>
+  <rect x="392" y="60" width="350" height="250" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="408" y="86" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">2. SIFT：DoG 26邻域 + 主方向 + 128D (P64–73)</text>
+  <line x1="406" y1="95" x2="728" y2="95" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="408" y="116" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">• DoG 极值检测：D(x,y,σ) = G(x,y,kσ) - G(x,y,σ)</text>
+  <text x="408" y="137" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">  在同层(8) + 上层(9) + 下层(9) = 26 邻域中取极值</text>
+  <text x="408" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">• 筛除垃圾点：|D| &lt; 0.03(低对比度) + Hessian 边缘比</text>
+  <text x="408" y="179" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">• 旋转对齐：36-bin(每10°)直方图找主峰，旋转 Patch</text>
+  <text x="408" y="200" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">• 描述子生成(128维)：</text>
+  <text x="408" y="221" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">  对齐后 16×16 邻域 → 划分 4×4=16 个 4×4 子块</text>
+  <text x="408" y="242" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">  每块统计 8-bin(45°) 梯度幅值直方图 (atan2!)</text>
+  <text x="408" y="263" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">  16 × 8 = 128 维 → L2 归一 → 0.2 截断 → 再归一</text>
+  <rect x="762" y="60" width="330" height="250" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="778" y="86" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B45309">3. Lowe Ratio Test 抑制重复歧义 (P77)</text>
+  <line x1="776" y1="95" x2="1078" y2="95" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="778" y="116" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.3" fill="#78350F">对图 A 每个描述子 q，在图 B 找最近 2 个邻点：</text>
+  <text x="778" y="137" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.3" fill="#78350F">• 最近邻 m1 距离 d1，次近邻 m2 距离 d2</text>
+  <text x="778" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.3" fill="#78350F">• 判据：仅当 d1 / d2 &lt; 0.75 时保留匹配！</text>
+  <text x="778" y="179" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.3" fill="#78350F">• 情况① 独特角点：d1 ≪ d2，比值≈0.2 → 保留</text>
+  <text x="778" y="200" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.3" fill="#78350F">• 情况② 重复砖墙：d1 ≈ d2，比值≈0.95 → 剔除</text>
+  <text x="778" y="221" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.3" fill="#78350F">• 情况③ 无对应点：d1, d2 均大且相近 → 剔除</text>
+  <text x="778" y="242" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.3" fill="#78350F">• 注意：仅查局部外观，仍可能包含全局几何</text>
+  <text x="778" y="263" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.3" fill="#78350F">  不自洽的局外点 (Outliers)，必须接 RANSAC！</text>
+  <line x1="373" y1="185" x2="390" y2="185" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="742" y1="185" x2="760" y2="185" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="28" y="332" width="1064" height="222" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="44" y="358" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">4. RANSAC 单应性估计闭环（即使 80% 错配，仍能在毫秒级以 ~98–99% 概率找回真模型，P81–87）</text>
+  <line x1="42" y1="367" x2="1078" y2="367" stroke="#10B981" stroke-opacity="0.35" stroke-width="1"/>
+  <rect x="46" y="382" width="190" height="112" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="62" y="408" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1D4ED8">① 最小抽样 (n=4)</text>
+  <line x1="60" y1="417" x2="222" y2="417" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="62" y="438" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">从 good matches 随机</text>
+  <text x="62" y="457" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">抽 4 对非共线匹配点</text>
+  <text x="62" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">(8 DoF 需要 ≥4 对)</text>
+  <line x1="236" y1="438" x2="254" y2="438" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="256" y="382" width="190" height="112" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="272" y="408" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#6D28D9">② 求解候选 H</text>
+  <line x1="270" y1="417" x2="432" y2="417" stroke="#8B5CF6" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="272" y="438" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">用 4 对点解 3×3</text>
+  <text x="272" y="457" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">单应性矩阵 H</text>
+  <text x="272" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">(x' ~ H x 齐次变换)</text>
+  <line x1="446" y1="438" x2="464" y2="438" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="466" y="382" width="190" height="112" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="482" y="408" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#B45309">③ 全量重投影计分</text>
+  <line x1="480" y1="417" x2="642" y2="417" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="482" y="438" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">计算所有点重投影误差</text>
+  <text x="482" y="457" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">||p'_i - H p_i|| &lt; ε</text>
+  <text x="482" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">统计内点数量 Inliers</text>
+  <line x1="656" y1="438" x2="674" y2="438" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="676" y="382" width="190" height="112" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="692" y="408" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#B91C1C">④ 重复 N 轮选最优</text>
+  <line x1="690" y1="417" x2="852" y2="417" stroke="#EF4444" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="692" y="438" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">N=log(1-P)/log(1-w⁴)</text>
+  <text x="692" y="457" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">w=0.2 → N≈2498 轮</text>
+  <text x="692" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">保留内点最多的 H*</text>
+  <line x1="866" y1="438" x2="884" y2="438" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="886" y="382" width="190" height="112" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="902" y="408" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#047857">⑤ 全体内点精修</text>
+  <line x1="900" y1="417" x2="1062" y2="417" stroke="#10B981" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="902" y="438" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">用 H* 对应的全部内点</text>
+  <text x="902" y="457" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">重新最小二乘拟合 H</text>
+  <text x="902" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">(Refinement 降噪!)</text>
+  <text x="560" y="532" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#065F46">关键对比：普通最小二乘法 (OLS) 对单个极端离群点高度敏感；RANSAC 通过“先假设后投票 + 全内点重估”实现随机性下的高鲁棒几何对齐。</text>
+</svg>

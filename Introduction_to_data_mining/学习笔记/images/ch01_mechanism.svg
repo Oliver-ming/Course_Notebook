@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="500" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="480" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">L01 核心机制：同一数据源如何分化为不同挖掘任务</text>
+  <text x="480" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">「数据类型本身不决定方法」——分析目标与语义决定数据表示与算法选择</text>
+
+  <!-- Center Top: Same Data, Different Questions -->
+  <rect x="30" y="85" width="900" height="215" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="50" y="135" width="180" height="115" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="140" y="165" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">同一批原始出行记录</text>
+  <text x="140" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">(Mobility Records)</text>
+  <text x="140" y="210" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">起止站点、时间戳、</text>
+  <text x="140" y="228" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">轨迹点、用户类型</text>
+
+  <!-- Arrows to 4 Tasks -->
+  <line x1="230" y1="155" x2="290" y2="122" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="230" y1="178" x2="290" y2="168" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="230" y1="202" x2="290" y2="215" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="230" y1="225" x2="290" y2="262" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 4 Question Boxes -->
+  <rect x="295" y="100" width="320" height="40" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="310" y="125" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#065F46">问题 1：预测未来各小时需求量？</text>
+
+  <rect x="295" y="148" width="320" height="40" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="310" y="173" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#78350F">问题 2：将相似出行模式的区域分组？</text>
+
+  <rect x="295" y="196" width="320" height="40" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="310" y="221" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#7F1D1D">问题 3：找出异常轨迹或故障借还？</text>
+
+  <rect x="295" y="244" width="320" height="40" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="310" y="269" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#4C1D95">问题 4：发现高频共现路线或规律？</text>
+
+  <!-- Arrows to 4 Methods -->
+  <line x1="615" y1="120" x2="660" y2="120" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="615" y1="168" x2="660" y2="168" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="615" y1="216" x2="660" y2="216" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="615" y1="264" x2="660" y2="264" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="665" y="100" width="245" height="40" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="787" y="125" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#047857">有监督预测 (Regression / Cls)</text>
+
+  <rect x="665" y="148" width="245" height="40" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="787" y="173" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#B45309">无监督聚类 (Clustering)</text>
+
+  <rect x="665" y="196" width="245" height="40" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="787" y="221" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#B91C1C">异常检测 (Anomaly Detection)</text>
+
+  <rect x="665" y="244" width="245" height="40" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="787" y="269" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#6D28D9">模式挖掘 (Pattern Mining)</text>
+
+  <!-- Bottom: Same Structure, Different Semantics + Stored vs Streaming -->
+  <rect x="30" y="320" width="440" height="155" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="250" y="348" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B45309">同构异义 (Same Structure, Different Semantics)</text>
+  <text x="50" y="376" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">同为“序列 (Sequence)”结构，语义不同则挖掘目标迥异：</text>
+  <text x="50" y="402" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• DNA 序列 (ACGT...) → 发现保守基序 (Motifs) 与基因突变</text>
+  <text x="50" y="426" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 购买序列 (Laptop→Camera) → 发现用户偏好与下一件推荐</text>
+  <text x="50" y="454" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#B45309">结论：语义与业务目标共同定义挖掘算法</text>
+
+  <rect x="490" y="320" width="440" height="155" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="710" y="348" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#6D28D9">到达方式决定算法范式 (Stored vs. Streaming)</text>
+  <text x="510" y="376" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 存储数据 (Stored)：有限静态、可多次扫描 (如关系表/历史库)</text>
+  <text x="510" y="402" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 流数据 (Streaming)：潜在无限、概念漂移、单遍/滑动窗处理</text>
+  <text x="510" y="426" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">  必须在完整数据集到达前做出实时决策（如视频监控/传感器）</text>
+  <text x="510" y="454" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#6D28D9">关键约束：内存有界 + 亚线性/单遍扫描</text>
+</svg>

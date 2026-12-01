@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 704" width="100%" role="img" aria-label="第8课 核心机制图：缩放点积注意力与 Vision Transformer 架构">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1220" height="704" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="610" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#0F172A">核心机制对比：Scaled Dot-Product Attention (左) 与 Vision Transformer (右)</text>
+  <rect x="28" y="58" width="564" height="618" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="310" y="86" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#1D4ED8">A. 缩放点积自注意力与因果掩码数据流</text>
+  <rect x="52" y="104" width="155" height="76" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="66" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">Q = X W_q</text>
+  <text x="66" y="152" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">形状: (N, d_k)</text>
+  <text x="66" y="172" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">Query 查询向量</text>
+  <rect x="232" y="104" width="155" height="76" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="246" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">K = X W_k</text>
+  <text x="246" y="152" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">形状: (N, d_k)</text>
+  <text x="246" y="172" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">Key 索引向量</text>
+  <rect x="412" y="104" width="155" height="76" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="426" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">V = X W_v</text>
+  <text x="426" y="152" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">形状: (N, d_v)</text>
+  <text x="426" y="172" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">Value 内容向量</text>
+  <line x1="130" y1="180" x2="200" y2="212" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="310" y1="180" x2="245" y2="212" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="52" y="214" width="335" height="98" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="66" y="240" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#6D28D9">1. 矩阵乘与尺度缩放: E = Q K^T / √d_k</text>
+  <text x="66" y="262" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">• 计算量: O(N² · d_k)  |  矩阵形状: (N, N)</text>
+  <text x="66" y="282" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">• 为何 ÷ √d_k: 若 q,k ~ N(0,I), 则 Var(q·k) = d_k</text>
+  <text x="66" y="302" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">  除以 √d_k 将方差拉回 1, 防止 Softmax 梯度消失</text>
+  <line x1="220" y1="312" x2="220" y2="340" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="52" y="342" width="335" height="98" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="66" y="368" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B45309">2. 可选因果掩码 (Decoder Masked Attn)</text>
+  <text x="66" y="390" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">• 令 j &gt; i (未来位置) E[i, j] = -∞ (非 0 !)</text>
+  <text x="66" y="410" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">• softmax(-∞) = 0, 阻断未来信息泄露</text>
+  <text x="66" y="430" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">• Encoder 中无掩码 (全双向全局交互)</text>
+  <line x1="220" y1="440" x2="220" y2="468" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <rect x="52" y="470" width="335" height="88" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="66" y="496" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B91C1C">3. 行归一化: A = softmax(E, dim=-1)</text>
+  <text x="66" y="518" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">• 每行权重严格正且 ∑_j A[i,j] = 1</text>
+  <text x="66" y="538" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">• 显存瓶颈: 需存储 N×N 权重矩阵 → O(N²)</text>
+  <line x1="387" y1="514" x2="410" y2="514" stroke="#EF4444" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <line x1="490" y1="180" x2="490" y2="468" stroke="#10B981" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="532" y="326" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#10B981">参与加权</text>
+  <rect x="412" y="470" width="155" height="88" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="426" y="496" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">4. 输出 Y = A V</text>
+  <text x="426" y="518" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">形状: (N, d_v)</text>
+  <text x="426" y="538" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">计算量: O(N² d_v)</text>
+  <rect x="52" y="574" width="515" height="84" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="66" y="600" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#334155">置换等变性 vs 不变性关键结论</text>
+  <text x="66" y="622" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#475569">• 若将输入矩阵 X 行重排为 P X, 则 Self-Attn 输出为 P Y (置换等变)</text>
+  <text x="66" y="642" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#475569">• 因此必须显式注入 Positional Encoding 才能区分词序或空间位置!</text>
+  <rect x="616" y="58" width="576" height="618" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="904" y="86" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#047857">B. Vision Transformer (ViT) 分块与编码流水线</text>
+  <rect x="640" y="104" width="240" height="100" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="654" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">1. 图像分块 (Patchify)</text>
+  <text x="654" y="152" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">输入图像: H × W × C (如 224×224×3)</text>
+  <text x="654" y="172" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">切分为 N 个 P×P 非重叠块:</text>
+  <text x="654" y="192" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">N = (H·W) / P²  (P=16 → N=196)</text>
+  <line x1="880" y1="154" x2="922" y2="154" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="924" y="104" width="244" height="100" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="938" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#6D28D9">2. 展平与线性投影</text>
+  <text x="938" y="152" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">每块展平为 P²·C 维 (768 维)</text>
+  <text x="938" y="172" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">经线性投影 E ∈ R^(P²C × D)</text>
+  <text x="938" y="192" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">等价于 stride=P, kernel=P 卷积</text>
+  <line x1="1046" y1="204" x2="1046" y2="228" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <line x1="1046" y1="228" x2="904" y2="228" stroke="#8B5CF6" stroke-width="1.8"/>
+  <line x1="904" y1="228" x2="904" y2="248" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="640" y="250" width="528" height="98" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="654" y="276" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B45309">3. 拼接 [CLS] Token 与相加位置编码 (Embedding)</text>
+  <text x="654" y="298" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">• 序列长度变为 N + 1:  Z_0 = [ x_cls ; x_1 E ; x_2 E ; ... ; x_N E ] + E_pos</text>
+  <text x="654" y="318" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">• E_pos ∈ R^((N+1)×D): ViT 通常使用可学习 1D 位置编码 (按元素相加)</text>
+  <text x="654" y="338" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">• 若测试分辨率改变, 需对 E_pos 做 2D 双三次插值 (Bicubic Interpolation)</text>
+  <line x1="904" y1="348" x2="904" y2="374" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <rect x="640" y="376" width="528" height="112" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="654" y="402" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">4. Transformer Encoder × L 层 (Pre-LN 现代标准)</text>
+  <text x="654" y="424" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• Z'_l = MSA( LayerNorm(Z_{l-1}) ) + Z_{l-1}    (全局所有 Patch 相互关注)</text>
+  <text x="654" y="444" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• Z_l  = MLP( LayerNorm(Z'_l) ) + Z'_l         (逐 Token 非线性变换)</text>
+  <text x="654" y="464" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• 无局部卷积窗口限制, 第 1 层即可建立图像左上角到右下角的长程依赖</text>
+  <line x1="904" y1="488" x2="904" y2="514" stroke="#10B981" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="640" y="516" width="528" height="142" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="654" y="542" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B91C1C">5. 分类头与归纳偏置权衡 (CNN vs ViT)</text>
+  <text x="654" y="564" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">• 取第 0 位输出 Z_L[0] ([CLS]) → LayerNorm → MLP Head → 类别概率</text>
+  <text x="654" y="584" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">• 归纳偏置对比: CNN 强偏置 (局部+平移等变) → 小样本易收敛;</text>
+  <text x="654" y="604" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">  ViT 弱偏置 (仅在 Patch 内部与 MLP 存在局部共享) → 需大数据或强增强/MAE</text>
+  <text x="654" y="624" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">• Token 复杂度: P 减半 → N 变为 4 倍 → Self-Attention 计算与显存变为 16 倍!</text>
+</svg>

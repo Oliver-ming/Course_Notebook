@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 770" width="100%">
+  <defs>
+    <marker id="arrow-slate" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#059669"/>
+    </marker>
+    <marker id="arrow-rose" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#7C3AED"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="770" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="600.0" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">Boyer-Moore（坏字符 + 好后缀）与 KMP（Border / next 跳跃）核心机制图解</text>
+  <text x="600.0" y="58" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748B">Top: Boyer-Moore Right-to-Left Scan &amp; max(Δ_BC, Δ_GS) Shift  ·  Bottom: KMP Left-to-Right Scan &amp; Non-Backtracking Text Pointer i</text>
+  <rect x="30" y="78" width="1140" height="335" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="50" y="106" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B45309">A. Boyer-Moore (BM) 机制：对齐内部从右向左扫描 + 取 max(Δ_BC, Δ_GS) 安全右移</text>
+  <text x="110" y="167" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">T[1..9]</text>
+  <rect x="120" y="146" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="141.0" y="167" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">A</text>
+  <text x="141.0" y="140" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">1</text>
+  <rect x="162" y="146" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="183.0" y="167" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">C</text>
+  <text x="183.0" y="140" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">2</text>
+  <rect x="204" y="146" width="42" height="32" rx="4" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="225.0" y="167" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#B91C1C">B</text>
+  <text x="225.0" y="140" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">3</text>
+  <rect x="246" y="146" width="42" height="32" rx="4" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="267.0" y="167" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#047857">A</text>
+  <text x="267.0" y="140" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">4</text>
+  <rect x="288" y="146" width="42" height="32" rx="4" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="309.0" y="167" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#047857">B</text>
+  <text x="309.0" y="140" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">5</text>
+  <rect x="330" y="146" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="351.0" y="167" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">C</text>
+  <text x="351.0" y="140" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">6</text>
+  <rect x="372" y="146" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="393.0" y="167" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">A</text>
+  <text x="393.0" y="140" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">7</text>
+  <rect x="414" y="146" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="435.0" y="167" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">A</text>
+  <text x="435.0" y="140" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">8</text>
+  <rect x="456" y="146" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="477.0" y="167" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B</text>
+  <text x="477.0" y="140" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">9</text>
+  <text x="110" y="219" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">P (s=0)</text>
+  <rect x="120" y="198" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="141.0" y="219" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">A</text>
+  <text x="141.0" y="243" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">1</text>
+  <rect x="162" y="198" width="42" height="32" rx="4" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="183.0" y="219" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#B45309">B</text>
+  <text x="183.0" y="243" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">2</text>
+  <rect x="204" y="198" width="42" height="32" rx="4" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="225.0" y="219" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#B91C1C">C</text>
+  <text x="225.0" y="243" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">3</text>
+  <rect x="246" y="198" width="42" height="32" rx="4" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="267.0" y="219" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#047857">A</text>
+  <text x="267.0" y="243" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">4</text>
+  <rect x="288" y="198" width="42" height="32" rx="4" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="309.0" y="219" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#047857">B</text>
+  <text x="309.0" y="243" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">5</text>
+  <path d="M 309 252 L 225 252" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+  <text x="267" y="268" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#475569">← 从右向左比较 (5→4→3)</text>
+  <line x1="225" y1="178" x2="225" y2="198" stroke="#DC2626" stroke-width="2"/>
+  <text x="225" y="192" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#DC2626">✗</text>
+  <rect x="246" y="294" width="42" height="32" rx="4" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="267.0" y="315" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#047857">A</text>
+  <text x="267.0" y="339" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">1</text>
+  <rect x="288" y="294" width="42" height="32" rx="4" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="309.0" y="315" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#047857">B</text>
+  <text x="309.0" y="339" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">2</text>
+  <rect x="330" y="294" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="351.0" y="315" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">C</text>
+  <text x="351.0" y="339" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">3</text>
+  <rect x="372" y="294" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="393.0" y="315" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">A</text>
+  <text x="393.0" y="339" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">4</text>
+  <rect x="414" y="294" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="435.0" y="315" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B</text>
+  <text x="435.0" y="339" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">5</text>
+  <text x="110" y="315" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">P (s'=3)</text>
+  <line x1="100" y1="232" x2="100" y2="290" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="180.9" y="315" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#047857">右移 Δs = 3</text>
+  <rect x="550" y="126" width="600" height="125" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <rect x="550" y="126" width="600" height="32" rx="12" fill="#FEF3C7"/>
+  <rect x="550" y="146" width="600" height="12" fill="#FEF3C7"/>
+  <line x1="550" y1="158" x2="1150" y2="158" stroke="#F59E0B" stroke-width="1" opacity="0.5"/>
+  <text x="564" y="147" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B45309">坏字符规则 (Bad-Character, Δ_BC) — 本例 Δ_BC = 1</text>
+  <text x="564" y="180" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#78350F">• 在 j=3 失配：文本坏字符 c = T[3] = &#x27;B&#x27;，在 P[1..2] 最右出现于 k = 2</text>
+  <text x="564" y="203" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#78350F">• 对齐 P[2]=&#x27;B&#x27; 到 T[3] ⇒ 建议右移 Δ_BC = j - k = 3 - 2 = 1</text>
+  <text x="564" y="226" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#78350F">• 若 c 不在 P[1..j-1] 内则直接移 j（避免全局 last 表给出负偏移！）</text>
+  <rect x="550" y="266" width="600" height="130" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <rect x="550" y="266" width="600" height="32" rx="12" fill="#D1FAE5"/>
+  <rect x="550" y="286" width="600" height="12" fill="#D1FAE5"/>
+  <line x1="550" y1="298" x2="1150" y2="298" stroke="#10B981" stroke-width="1" opacity="0.5"/>
+  <text x="564" y="287" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">好后缀规则 (Good-Suffix, Δ_GS) — 本例 Δ_GS = 3  ⇒ 取 max = 3</text>
+  <text x="564" y="320" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#065F46">• 已匹配好后缀 t = P[4..5] = &quot;AB&quot;（等于 T[4..5]）</text>
+  <text x="564" y="343" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="400" fill="#065F46">• 规则 1：找 P 内另一处 t；若无，规则 2：找 t 最长后缀 = P 前缀 P[1..2]=&quot;AB&quot;</text>
+  <text x="564" y="366" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" font-weight="700" fill="#065F46">• 将 P[1..2] 对齐到 T[4..5] ⇒ 建议右移 Δ_GS = m - 2 = 3；Δs = max(1, 1, 3) = 3</text>
+  <rect x="30" y="430" width="1140" height="310" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="50" y="458" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#047857">B. KMP 算法机制：从左向右扫描 + 复用最长 Border (next[q])，文本指针 i 永不回退</text>
+  <text x="110" y="525" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">T[1..9]</text>
+  <rect x="120" y="504" width="42" height="32" rx="4" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="141.0" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#047857">a</text>
+  <text x="141.0" y="498" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">1</text>
+  <rect x="162" y="504" width="42" height="32" rx="4" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="183.0" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#047857">b</text>
+  <text x="183.0" y="498" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">2</text>
+  <rect x="204" y="504" width="42" height="32" rx="4" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="225.0" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#6D28D9">a</text>
+  <text x="225.0" y="498" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">3</text>
+  <rect x="246" y="504" width="42" height="32" rx="4" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="267.0" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#6D28D9">b</text>
+  <text x="267.0" y="498" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">4</text>
+  <rect x="288" y="504" width="42" height="32" rx="4" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="309.0" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#6D28D9">a</text>
+  <text x="309.0" y="498" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">5</text>
+  <rect x="330" y="504" width="42" height="32" rx="4" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="351.0" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#B91C1C">a</text>
+  <text x="351.0" y="498" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">6</text>
+  <rect x="372" y="504" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="393.0" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">b</text>
+  <text x="393.0" y="498" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">7</text>
+  <rect x="414" y="504" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="435.0" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">c</text>
+  <text x="435.0" y="498" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">8</text>
+  <rect x="456" y="504" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="477.0" y="525" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">a</text>
+  <text x="477.0" y="498" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">9</text>
+  <text x="110" y="579" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">P (s=0)</text>
+  <rect x="120" y="558" width="42" height="32" rx="4" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="141.0" y="579" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#6D28D9">a</text>
+  <text x="141.0" y="603" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">1</text>
+  <rect x="162" y="558" width="42" height="32" rx="4" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="183.0" y="579" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#6D28D9">b</text>
+  <text x="183.0" y="603" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">2</text>
+  <rect x="204" y="558" width="42" height="32" rx="4" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="225.0" y="579" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#6D28D9">a</text>
+  <text x="225.0" y="603" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">3</text>
+  <rect x="246" y="558" width="42" height="32" rx="4" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="267.0" y="579" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#047857">b</text>
+  <text x="267.0" y="603" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">4</text>
+  <rect x="288" y="558" width="42" height="32" rx="4" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="309.0" y="579" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#047857">a</text>
+  <text x="309.0" y="603" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">5</text>
+  <rect x="330" y="558" width="42" height="32" rx="4" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="351.0" y="579" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#B91C1C">b</text>
+  <text x="351.0" y="603" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">6</text>
+  <rect x="372" y="558" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="393.0" y="579" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">c</text>
+  <text x="393.0" y="603" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">7</text>
+  <line x1="351.0" y1="536" x2="351.0" y2="558" stroke="#DC2626" stroke-width="2"/>
+  <text x="351.0" y="478" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#DC2626">↓ i=6 (不回退!)</text>
+  <rect x="204" y="646" width="42" height="32" rx="4" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="225.0" y="667" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#6D28D9">a</text>
+  <text x="225.0" y="691" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">1</text>
+  <rect x="246" y="646" width="42" height="32" rx="4" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="267.0" y="667" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#6D28D9">b</text>
+  <text x="267.0" y="691" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">2</text>
+  <rect x="288" y="646" width="42" height="32" rx="4" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="309.0" y="667" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#6D28D9">a</text>
+  <text x="309.0" y="691" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">3</text>
+  <rect x="330" y="646" width="42" height="32" rx="4" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="351.0" y="667" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#1D4ED8">b</text>
+  <text x="351.0" y="691" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">4</text>
+  <rect x="372" y="646" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="393.0" y="667" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">a</text>
+  <text x="393.0" y="691" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">5</text>
+  <rect x="414" y="646" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="435.0" y="667" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">b</text>
+  <text x="435.0" y="691" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">6</text>
+  <rect x="456" y="646" width="42" height="32" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="477.0" y="667" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">c</text>
+  <text x="477.0" y="691" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">7</text>
+  <text x="110" y="667" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">P (s'=2)</text>
+  <path d="M 204 662 L 178 662 L 178 618 L 138 618 L 138 592" fill="none" stroke="#7C3AED" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-purple)"/>
+  <text x="157.8" y="684" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#6D28D9">右移 q-k = 2</text>
+  <path d="M 351.0 646 L 351.0 618 L 436 618 L 436 546 L 361.0 546 L 361.0 538" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+  <text x="442" y="586" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">比 P[4] 与 T[6]</text>
+  <rect x="600" y="480" width="550" height="240" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <rect x="600" y="480" width="550" height="32" rx="12" fill="#EDE9FE"/>
+  <rect x="600" y="500" width="550" height="12" fill="#EDE9FE"/>
+  <line x1="600" y1="512" x2="1150" y2="512" stroke="#8B5CF6" stroke-width="1" opacity="0.5"/>
+  <text x="614" y="501" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#6D28D9">Border 复用与 O(n + m) 势能证明（Slides 30–46）</text>
+  <text x="614" y="534" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#4C1D95">• 已匹配段 P[1..5] = &quot;ababa&quot; (q = 5)，在 P[6]=&#x27;b&#x27; vs T[6]=&#x27;a&#x27; 失配</text>
+  <text x="614" y="558" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#4C1D95">• 紫色高亮段为最长 Border：P[1..3] = &quot;aba&quot; == P[3..5] = &quot;aba&quot; ⇒ k = next[5] = 3</text>
+  <text x="614" y="582" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#4C1D95">• 将 P 右移 q - k = 2 格：P[1..3] 恰好对齐 T[3..5]，i 保持在 6 永不左退！</text>
+  <text x="614" y="606" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#4C1D95">• 为什么必须取“最大 k”（最小右移）？跳过过多会错过重叠有效偏移（Slide 30）</text>
+  <text x="614" y="630" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#4C1D95">• 线性时间势能证明 (Φ = q ≥ 0)：</text>
+  <text x="614" y="654" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.6" font-weight="400" fill="#4C1D95">  外层推进 i 共 n 次，q 最多加 n 次 (+1)；内层 q=next[q] 严格减 ≥1 ⇒ 最多执行 n 次</text>
+  <text x="614" y="678" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#4C1D95">  同理 compute_Next(P) 自匹配耗时 Θ(m) ⇒ 总时间严格 O(n + m)，空间 O(m)</text>
+</svg>

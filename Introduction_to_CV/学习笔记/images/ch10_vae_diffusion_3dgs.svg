@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 700" width="100%" role="img" aria-label="第10课 核心机制图：VAE 重参数化、DDPM 采样与 3DGS 光栅化管线">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1220" height="700" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="610" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#0F172A">核心机制图解：VAE 重参数化 (上)、DDPM 前逆向过程 (中) 与 3DGS 泼溅混合 (下)</text>
+  <rect x="28" y="56" width="1164" height="176" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="46" y="82" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">A. VAE 重参数化技巧 (Reparameterization Trick) 与 ELBO 损失</text>
+  <rect x="46" y="98" width="175" height="114" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="60" y="124" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">输入 x &amp; 编码器</text>
+  <text x="60" y="146" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">Encoder q_φ(z|x)</text>
+  <text x="60" y="166" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">输出均值 μ 与</text>
+  <text x="60" y="186" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">对数方差 log(σ²)</text>
+  <line x1="221" y1="155" x2="260" y2="155" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="262" y="98" width="250" height="114" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="276" y="124" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B45309">随机噪声节点 ε ~ N(0, I)</text>
+  <text x="276" y="146" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">采样独立标准高斯噪声 ε</text>
+  <text x="276" y="166" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">重参数化: z = μ + σ ⊙ ε</text>
+  <text x="276" y="186" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">梯度 ∂z/∂μ=1, ∂z/∂σ=ε 可导!</text>
+  <line x1="512" y1="155" x2="551" y2="155" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <rect x="553" y="98" width="200" height="114" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="567" y="124" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#6D28D9">解码器 p_θ(x|z)</text>
+  <text x="567" y="146" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">潜变量 z 送入 Decoder</text>
+  <text x="567" y="166" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">重构输出 x_hat</text>
+  <text x="567" y="186" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">推理时直接从 N(0,I) 采样</text>
+  <line x1="753" y1="155" x2="792" y2="155" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="794" y="98" width="378" height="114" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="808" y="124" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B91C1C">ELBO 负下界损失 (含 Slide 33 勘误修正)</text>
+  <text x="808" y="146" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">L = ||x - x_hat||² + D_KL(q_φ(z|x) || N(0,I))</text>
+  <text x="808" y="166" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">KL = +1/2 ∑ (σ_j² + μ_j² - 1 - log σ_j²) ≥ 0</text>
+  <text x="808" y="186" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">(注意: 原课件漏了 σ² 平方并误加了负号!)</text>
+  <rect x="28" y="248" width="1164" height="176" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="46" y="274" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#6D28D9">B. DDPM 前向闭式加噪 vs 逆向迭代去噪 (及 LDM/ControlNet)</text>
+  <rect x="46" y="290" width="300" height="114" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="60" y="316" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#334155">前向加噪过程 (无需可学习参数)</text>
+  <text x="60" y="338" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#475569">单步: x_t = √(1-β_t) x_{t-1} + √β_t ε</text>
+  <text x="60" y="358" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#475569">闭式任意步 (α_t=1-β_t, ᾱ_t=∏α_s):</text>
+  <text x="60" y="378" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#475569">x_t = √(ᾱ_t) x_0 + √(1-ᾱ_t) ε</text>
+  <line x1="346" y1="326" x2="430" y2="326" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <text x="388" y="316" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#8B5CF6">t = 0 → T</text>
+  <line x1="430" y1="376" x2="346" y2="376" stroke="#10B981" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="388" y="366" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#10B981">t = T → 0</text>
+  <rect x="432" y="290" width="368" height="114" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="446" y="316" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#6D28D9">逆向去噪网络 ε_θ(x_t, t) (目标 ||ε - ε_θ||²)</text>
+  <text x="446" y="338" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#4C1D95">预测加在 x_t 上的总噪声 ε_θ(x_t, t)</text>
+  <text x="446" y="358" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#4C1D95">x_{t-1} = 1/√α_t · (x_t - β_t/√(1-ᾱ_t) ε_θ) + σ_t z</text>
+  <text x="446" y="378" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#4C1D95">LDM 优化: 扩散移至 VAE 潜空间, 提速百倍</text>
+  <line x1="800" y1="347" x2="842" y2="347" stroke="#10B981" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="844" y="290" width="328" height="114" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="858" y="316" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B45309">条件注入: Cross-Attn &amp; ControlNet</text>
+  <text x="858" y="338" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#78350F">• 文本条件: CLIP 嵌入经 Cross-Attention 注入</text>
+  <text x="858" y="358" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#78350F">• 空间条件 (Canny/Pose/Depth): ControlNet</text>
+  <text x="858" y="378" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.8" fill="#78350F">• Zero Conv (w=0,b=0): 第0步无扰动且梯度非0</text>
+  <rect x="28" y="440" width="1164" height="234" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="46" y="466" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#047857">C. 3D Gaussian Splatting 核心管线 (对应 Lab 10 Task 1 &amp; Task 2)</text>
+  <rect x="46" y="484" width="260" height="170" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="60" y="510" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">1. 3D 协方差构建 (TODO 1.1)</text>
+  <text x="60" y="532" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 四元数归一化: q ← q / ||q||</text>
+  <text x="60" y="552" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 转旋转矩阵 R ∈ SO(3)</text>
+  <text x="60" y="572" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 尺度矩阵 S = diag(s_x,s_y,s_z)</text>
+  <text x="60" y="592" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• Σ = R · S · S^T · R^T</text>
+  <text x="60" y="612" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 物理意义: 保证 Σ 永远对称</text>
+  <text x="60" y="632" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">  正半定, 避免梯度更新崩溃!</text>
+  <line x1="306" y1="569" x2="340" y2="569" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="342" y="484" width="260" height="170" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="356" y="510" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#6D28D9">2. EWA 投影泼溅 (TODO 1.2)</text>
+  <text x="356" y="532" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• W: 世界到相机旋转 (3×3)</text>
+  <text x="356" y="552" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• J: 透视投影仿射雅可比 (3×3)</text>
+  <text x="356" y="572" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">  J ≈ diag(f_x/z_0, f_y/z_0, 1)</text>
+  <text x="356" y="592" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• T = J @ W</text>
+  <text x="356" y="612" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• Σ' = T · Σ · T^T</text>
+  <text x="356" y="632" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 截取左上角 2×2: Σ'_2 = Σ'[:2,:2]</text>
+  <line x1="602" y1="569" x2="636" y2="569" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="638" y="484" width="250" height="170" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="652" y="510" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B45309">3. Tile 划分与深度排序</text>
+  <text x="652" y="532" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 屏幕划分为 16×16 像素 Tile</text>
+  <text x="652" y="552" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 复制跨边界的高斯球到对应</text>
+  <text x="652" y="572" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">  Tile 的列表中</text>
+  <text x="652" y="592" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 按相机深度 z 从前向后排序</text>
+  <text x="652" y="612" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">  (Front-to-Back Sorting)</text>
+  <text x="652" y="632" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 为并行光栅化与早停做准备</text>
+  <line x1="888" y1="569" x2="922" y2="569" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+  <rect x="924" y="484" width="248" height="170" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="938" y="510" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">4. Alpha 混合与早停 (Task 2)</text>
+  <text x="938" y="532" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 初始化: C = 0, T = 1.0</text>
+  <text x="938" y="552" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 遍历排序后的高斯 i:</text>
+  <text x="938" y="572" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">  C += c_i · α_i · T</text>
+  <text x="938" y="592" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">  T *= (1 - α_i)</text>
+  <text x="938" y="612" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 早停阈值: if T &lt; 0.01: break</text>
+  <text x="938" y="632" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 遮挡饱和后跳过余下高斯!</text>
+</svg>

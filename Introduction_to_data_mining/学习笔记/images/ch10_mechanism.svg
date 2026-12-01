@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="640" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560" y="40" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#0F172A">核心机制图解：DTW 动态规划矩阵回溯 &amp; GNN 置换等变消息传递</text>
+  <text x="560" y="64" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">左：X=(0,2,2,0) 与 Y=(0,0,2,0) 的 DTW 累积代价矩阵（Slides 20–22）  |  右：GNN 邻域聚合与置换不变性（Slides 64, 86–88）</text>
+
+  <!-- Left Panel: DTW -->
+  <rect x="36" y="84" width="516" height="524" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="294" y="112" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#047857">A. 动态时间规整 DTW：X=(0,2,2,0), Y=(0,0,2,0)</text>
+
+  <!-- Formula box -->
+  <rect x="56" y="126" width="476" height="54" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.2"/>
+  <text x="294" y="148" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#065F46">D(i,j) = |X_i - Y_j| + min{ D(i-1,j), D(i,j-1), D(i-1,j-1) }</text>
+  <text x="294" y="168" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#047857">边界初始化：D(0,0) = 0，其余零索引边界 D(i,0)=D(0,j)=+∞</text>
+
+  <!-- 5x5 Matrix Table for D(i,j) -->
+  <!-- Column headers -->
+  <rect x="86" y="196" width="84" height="38" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="128" y="220" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0F172A">X \ Y</text>
+
+  <rect x="170" y="196" width="84" height="38" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="212" y="220" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">1: 0</text>
+  <rect x="254" y="196" width="84" height="38" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="296" y="220" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">2: 0</text>
+  <rect x="338" y="196" width="84" height="38" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="380" y="220" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">3: 2</text>
+  <rect x="422" y="196" width="84" height="38" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="464" y="220" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">4: 0</text>
+
+  <!-- Row 1: X1=0 -->
+  <rect x="86" y="234" width="84" height="44" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="128" y="261" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">1: 0</text>
+  <rect x="170" y="234" width="84" height="44" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="212" y="261" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#B45309">0</text>
+  <rect x="254" y="234" width="84" height="44" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="296" y="261" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#B45309">0</text>
+  <rect x="338" y="234" width="84" height="44" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+  <text x="380" y="261" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#334155">2</text>
+  <rect x="422" y="234" width="84" height="44" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+  <text x="464" y="261" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#334155">2</text>
+
+  <!-- Row 2: X2=2 -->
+  <rect x="86" y="278" width="84" height="44" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="128" y="305" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">2: 2</text>
+  <rect x="170" y="278" width="84" height="44" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+  <text x="212" y="305" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#334155">2</text>
+  <rect x="254" y="278" width="84" height="44" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+  <text x="296" y="305" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#334155">2</text>
+  <rect x="338" y="278" width="84" height="44" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="380" y="305" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#B45309">0</text>
+  <rect x="422" y="278" width="84" height="44" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+  <text x="464" y="305" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#334155">2</text>
+
+  <!-- Row 3: X3=2 -->
+  <rect x="86" y="322" width="84" height="44" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="128" y="349" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">3: 2</text>
+  <rect x="170" y="322" width="84" height="44" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+  <text x="212" y="349" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#334155">4</text>
+  <rect x="254" y="322" width="84" height="44" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+  <text x="296" y="349" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#334155">4</text>
+  <rect x="338" y="322" width="84" height="44" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="380" y="349" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#B45309">0</text>
+  <rect x="422" y="322" width="84" height="44" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+  <text x="464" y="349" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#334155">2</text>
+
+  <!-- Row 4: X4=0 -->
+  <rect x="86" y="366" width="84" height="44" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="128" y="393" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">4: 0</text>
+  <rect x="170" y="366" width="84" height="44" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+  <text x="212" y="393" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#334155">4</text>
+  <rect x="254" y="366" width="84" height="44" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+  <text x="296" y="393" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#334155">4</text>
+  <rect x="338" y="366" width="84" height="44" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+  <text x="380" y="393" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#334155">2</text>
+  <rect x="422" y="366" width="84" height="44" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="464" y="393" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#B45309">0</text>
+
+  <!-- DTW Explanation -->
+  <rect x="56" y="426" width="476" height="164" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.2"/>
+  <text x="72" y="450" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">最优对齐路径与性质总结</text>
+  <text x="72" y="474" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#065F46">路径：(1,1) → (1,2) → (2,3) → (3,3) → (4,4)，总代价 D(4,4) = 0</text>
+  <text x="72" y="498" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 对比固定对齐（欧氏/曼哈顿）：位置 2 处 |2 − 0| = 2，总代价 = 2</text>
+  <text x="72" y="522" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 关键陷阱：X ≠ Y 但 DTW(X,Y) = 0，且 DTW 通常不满足三角不等式！</text>
+  <text x="72" y="546" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 工程约束：需加规整窗口（如 Sakoe-Chiba 带）防过度拉伸，下游配合</text>
+  <text x="72" y="568" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">  k-medoids 或层次聚类使用（不能直接套用欧氏均值 k-means）。</text>
+
+  <!-- Right Panel: GNN Message Passing & Pooling -->
+  <rect x="568" y="84" width="516" height="524" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="826" y="112" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#6D28D9">B. GNN 邻域聚合与多层次任务架构</text>
+
+  <!-- Graph Neighborhood -->
+  <rect x="588" y="126" width="476" height="196" rx="8" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="826" y="148" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#6D28D9">1. 邻域消息传递（1 层聚合 1-hop，L 层感知 L-hop）</text>
+
+  <!-- Nodes u1, u2, u3 -> v -->
+  <circle cx="648" cy="186" r="20" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="648" y="191" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1D4ED8">u₁</text>
+  <circle cx="648" cy="238" r="20" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="648" y="243" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1D4ED8">u₂</text>
+  <circle cx="648" cy="290" r="20" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="648" y="295" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1D4ED8">u₃</text>
+
+  <!-- AGGREGATE Box -->
+  <rect x="734" y="206" width="144" height="64" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="806" y="232" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B45309">AGGREGATE</text>
+  <text x="806" y="254" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#78350F">sum / mean / max</text>
+
+  <line x1="668" y1="186" x2="732" y2="226" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="668" y1="238" x2="732" y2="238" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="668" y1="290" x2="732" y2="250" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <line x1="878" y1="238" x2="928" y2="238" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Target node v -->
+  <circle cx="962" cy="238" r="28" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="962" y="234" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#047857">h_v</text>
+  <text x="962" y="250" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#065F46">(l+1)</text>
+
+  <!-- Update Equation & Symmetry -->
+  <rect x="588" y="336" width="476" height="122" rx="8" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="604" y="360" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#6D28D9">2. 更新公式与置换对称性（Permutation Symmetry）</text>
+  <text x="604" y="384" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#4C1D95">h_v^(l+1) = σ( W_self h_v^(l) + AGG{ W_nbr h_u^(l) : u ∈ N(v) } )</text>
+  <text x="604" y="410" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 节点级输出必须满足「置换等变性」：节点重编号 P 后，输出同步置换 P·Y</text>
+  <text x="604" y="434" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 整图级输出必须满足「置换不变性」：h_G = POOL{ h_v : v ∈ V } 不随编号改变</text>
+
+  <!-- Extensions -->
+  <rect x="588" y="472" width="476" height="118" rx="8" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="604" y="496" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#6D28D9">3. 三大进阶扩展（Slides 89–91）</text>
+  <text x="604" y="520" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 异构图（HGT）：按节点类型与边关系类型分别参数化（不可混用权重）</text>
+  <text x="604" y="544" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 动态图（TGN）：记忆状态 + 时间编码 + 消息聚合，严格按时间戳防未来泄漏</text>
+  <text x="604" y="568" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• Graph Transformer（GraphGPS）：结构编码 + 局部 MPNN + 全局注意力 O(|V|²)</text>
+</svg>

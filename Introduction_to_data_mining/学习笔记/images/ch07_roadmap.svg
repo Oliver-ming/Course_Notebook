@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="980" height="560" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="490" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="19" font-weight="700" fill="#0F172A">AIAA 3111 Lec-7：聚类基础（Cluster Analysis: Basic Concepts）</text>
+  <text x="490" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">从簇的语义定义、K-means 迭代优化到层次聚类树状图、DBSCAN 与聚类验证</text>
+  <text x="28" y="86" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">Session 1：相似性、簇模型与 K-means 算法</text>
+  <rect x="28" y="98" width="218" height="138" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="42" y="122" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">1. 簇的本质与成员语义</text>
+  <text x="42" y="144" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">划分 vs 层次；互斥/重叠/模糊/部分</text>
+  <text x="42" y="164" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">5类簇定义：分离/原型/连通/密度/模型</text>
+  <text x="42" y="184" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">数据特征、度量与缩放决定几何结构</text>
+  <line x1="248" y1="167" x2="262" y2="167" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="264" y="98" width="218" height="138" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="278" y="122" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">2. K-means 目标与迭代</text>
+  <text x="278" y="144" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">最小化 SSE = ∑∑ ||xi − μj||²</text>
+  <text x="278" y="164" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">交替：最近质心分配 ↔ 均值更新质心</text>
+  <text x="278" y="184" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">单调不增必收敛，但仅保证局部最优</text>
+  <line x1="484" y1="167" x2="498" y2="167" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="500" y="98" width="218" height="138" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="514" y="122" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B45309">3. 初始化与改进策略</text>
+  <text x="514" y="144" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">单次随机种子易陷入劣质局部最优</text>
+  <text x="514" y="164" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">K-means++：按 D(x)² 概率选初始中心</text>
+  <text x="514" y="184" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">Bisecting K-means：贪心二分高SSE簇</text>
+  <line x1="720" y1="167" x2="734" y2="167" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="736" y="98" width="218" height="138" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="750" y="122" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B91C1C">4. K-means 失效边界</text>
+  <text x="750" y="144" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">非球形/弯曲簇（Voronoi 区域为凸）</text>
+  <text x="750" y="164" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">大小悬殊或密度差异大时易切错/合并</text>
+  <text x="750" y="184" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">均值对离群点极度敏感（可改 K-medoids）</text>
+  <text x="28" y="272" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">Session 2：层次聚类、DBSCAN 密度与有效性评估</text>
+  <rect x="28" y="284" width="218" height="138" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="42" y="308" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#6D28D9">5. 凝聚层次聚类与树状图</text>
+  <text x="42" y="330" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">自底向上反复合并最近簇对</text>
+  <text x="42" y="350" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">单链(连通/链式) vs 全链(紧致/怕噪)</text>
+  <text x="42" y="370" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">平均链(折中) vs Ward(最小SSE增量)</text>
+  <line x1="248" y1="353" x2="262" y2="353" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="264" y="284" width="218" height="138" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="278" y="308" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">6. DBSCAN 密度聚类</text>
+  <text x="278" y="330" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">参数：邻域半径 ε 与最小点数 MinPts</text>
+  <text x="278" y="350" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">核心点 / 边界点 / 噪声点（无需预设 k）</text>
+  <text x="278" y="370" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">基于核心点链扩展任意形状密集簇</text>
+  <line x1="484" y1="353" x2="498" y2="353" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="500" y="284" width="218" height="138" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="514" y="308" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B45309">7. 内部与外部评估指标</text>
+  <text x="514" y="330" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">内部：SST = SSE + SSB；轮廓系数 s(i)</text>
+  <text x="514" y="350" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">外部：Purity / Entropy / ARI / NMI</text>
+  <text x="514" y="370" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">Elbow 法则仅作启发，非“真实 k”证明</text>
+  <line x1="720" y1="353" x2="734" y2="353" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="736" y="284" width="218" height="138" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="750" y="308" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">8. 显著性与选型工作流</text>
+  <text x="750" y="330" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">随机点也能聚出簇！须做零模型置换检验</text>
+  <text x="750" y="350" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">复杂度：K-means O(nkdI) vs 层次 O(n²)</text>
+  <text x="750" y="370" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">三角验证：几何指标 + 稳定性 + 业务解释</text>
+  <rect x="28" y="452" width="924" height="82" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="42" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#334155">聚类分析统一范式（Represent → Measure Proximity → Find Structure → Validate）</text>
+  <text x="42" y="498" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">无监督不等于无假设：距离度量、特征缩放与簇模型本身就是先验假设；算法输出只是关于数据结构的“可检验论证”</text>
+</svg>

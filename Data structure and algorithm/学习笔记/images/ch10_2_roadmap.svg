@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%">
+  <defs>
+    <marker id="arrow-slate" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#059669"/>
+    </marker>
+    <marker id="arrow-rose" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#7C3AED"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="680" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="600.0" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">第 10.2 课：AVL 树（动态平衡二叉搜索树）— 知识架构与核心脉络</text>
+  <text x="600.0" y="58" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748B">Height-Balance Invariant |h_L - h_R| ≤ 1  ·  Fibonacci Bound h ≤ 1.44 log₂ n  ·  4 Rotations  ·  Insert vs. Delete</text>
+  <rect x="40" y="84" width="325" height="150" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <rect x="40" y="84" width="325" height="32" rx="12" fill="#FEE2E2"/>
+  <rect x="40" y="104" width="325" height="12" fill="#FEE2E2"/>
+  <line x1="40" y1="116" x2="365" y2="116" stroke="#EF4444" stroke-width="1" opacity="0.5"/>
+  <text x="54" y="105" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B91C1C">1. 普通 BST 的退化痛点</text>
+  <text x="54" y="138" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#7F1D1D">• 有序/逆序插入：退化为 O(n) 单链</text>
+  <text x="54" y="162" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#7F1D1D">• 连续 Hibbard 删除：偏斜至 Θ(√n)</text>
+  <text x="54" y="186" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#7F1D1D">• 需要动态自平衡机制，将树高死锁在</text>
+  <text x="54" y="210" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#7F1D1D">  O(log n) 上界内</text>
+  <line x1="365" y1="159" x2="398" y2="159" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+  <rect x="400" y="84" width="405" height="150" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <rect x="400" y="84" width="405" height="32" rx="12" fill="#DBEAFE"/>
+  <rect x="400" y="104" width="405" height="12" fill="#DBEAFE"/>
+  <line x1="400" y1="116" x2="805" y2="116" stroke="#3B82F6" stroke-width="1" opacity="0.5"/>
+  <text x="414" y="105" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">2. AVL 定义与平衡因子（Slides 3–6）</text>
+  <text x="414" y="138" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">• 平衡约束：∀u, |h_L(u) - h_R(u)| ≤ 1</text>
+  <text x="414" y="162" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#1E3A8A">• 课件高度约定：h(None) = 0，h(leaf) = 1</text>
+  <text x="414" y="186" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#1E3A8A">• 节点存子树高度 ⇒ O(1) 算 BF(u) = h_L - h_R</text>
+  <text x="414" y="210" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#1E3A8A">• 高度基数平移 +1 不影响 BF 差值本身</text>
+  <line x1="805" y1="159" x2="838" y2="159" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="840" y="84" width="320" height="150" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <rect x="840" y="84" width="320" height="32" rx="12" fill="#EDE9FE"/>
+  <rect x="840" y="104" width="320" height="12" fill="#EDE9FE"/>
+  <line x1="840" y1="116" x2="1160" y2="116" stroke="#8B5CF6" stroke-width="1" opacity="0.5"/>
+  <text x="854" y="105" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#6D28D9">3. Fibonacci 严格树高证明</text>
+  <text x="854" y="138" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#4C1D95">• 极小 AVL 递推：N(h) = 1 + N(h-1) + N(h-2)</text>
+  <text x="854" y="162" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#4C1D95">• 归纳解：N(h) = F_{h+2} - 1 ≥ φ^h - 1</text>
+  <text x="854" y="186" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#4C1D95">• ⇒ h ≤ 1.4404 log₂(n+1) = O(log n)</text>
+  <text x="854" y="210" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#4C1D95">• 比完全二叉树最多高 ~44%（优于红黑树）</text>
+  <path d="M 602 234 L 602 263" fill="none" stroke="#6D28D9" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="40" y="265" width="1120" height="175" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <rect x="40" y="265" width="1120" height="32" rx="12" fill="#FEF3C7"/>
+  <rect x="40" y="285" width="1120" height="12" fill="#FEF3C7"/>
+  <line x1="40" y1="297" x2="1160" y2="297" stroke="#F59E0B" stroke-width="1" opacity="0.5"/>
+  <text x="600.0" y="286" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B45309">4. 失衡修复引擎：最低失衡节点（2-Level Imbalance: |BF(a)| = 2）与 4 种旋转</text>
+  <rect x="60" y="310" width="520" height="114" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="74" y="334" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">LL（单右旋） &amp;  RR（单左旋）— 改 3 个指针，O(1)</text>
+  <text x="74" y="359" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#1E3A8A">• 场景：a 与较高孩子 b 同向偏重（BF 同号，或删除时 BF(b)=0）</text>
+  <text x="74" y="384" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#1E3A8A">• 性质：严格保持中序序列 A &lt; b &lt; B &lt; a &lt; C 不变</text>
+  <rect x="615" y="310" width="525" height="114" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="629" y="334" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#065F46">LR（左右双旋） &amp;  RL（右左双旋）— 改 5 个指针，O(1)</text>
+  <text x="629" y="359" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#065F46">• 场景：a 与较高孩子 b 反向偏重（“之”字形，孙子 c 为中心）</text>
+  <text x="629" y="384" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#065F46">• 三节点重构统一视角：中值键 v₂ 升为新根，左右挂 v₁, v₃</text>
+  <path d="M 600 440 L 600 462 L 310 462 L 310 475" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <path d="M 600 462 L 890 462 L 890 475" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+  <rect x="40" y="477" width="540" height="170" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <rect x="40" y="477" width="540" height="32" rx="12" fill="#D1FAE5"/>
+  <rect x="40" y="497" width="540" height="12" fill="#D1FAE5"/>
+  <line x1="40" y1="509" x2="580" y2="509" stroke="#10B981" stroke-width="1" opacity="0.5"/>
+  <text x="54" y="498" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">5. AVL 插入（Insertion）：至多 1 次旋转，O(log n)</text>
+  <text x="54" y="531" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#065F46">• 仅插入路径祖先 BF 可能变化，且 |BF| 至多升至 2</text>
+  <text x="54" y="556" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#065F46">• 修复最低失衡节点后，子树总高度必由 h+3 复原为 h+2</text>
+  <text x="54" y="581" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#065F46">• 所有更高层祖先的高度完全不变 ⇒ 无需继续向上旋转！</text>
+  <text x="54" y="606" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#065F46">• 结论：单次插入最多执行 1 次单旋或 1 次双旋</text>
+  <rect x="620" y="477" width="540" height="170" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <rect x="620" y="477" width="540" height="32" rx="12" fill="#FEE2E2"/>
+  <rect x="620" y="497" width="540" height="12" fill="#FEE2E2"/>
+  <line x1="620" y1="509" x2="1160" y2="509" stroke="#EF4444" stroke-width="1" opacity="0.5"/>
+  <text x="634" y="498" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B91C1C">6. AVL 删除（Deletion）：至多 O(log n) 次级联旋转</text>
+  <text x="634" y="531" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#7F1D1D">• 先按 BST Case 1/2/3 转化为叶/单孩子删除，沿路径回溯</text>
+  <text x="634" y="556" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#7F1D1D">• 平局规则（Tie-breaking）：若 b 孩子 BF=0，必须选单旋（LL/RR）</text>
+  <text x="634" y="581" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#7F1D1D">• 除 BF(b)=0 单旋外，旋转后子树高度会由 h+3 减 1 变为 h+2</text>
+  <text x="634" y="606" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#7F1D1D">• 高度缩减可能破坏上层祖先平衡 ⇒ 级联向上最多 O(log n) 次旋转</text>
+</svg>

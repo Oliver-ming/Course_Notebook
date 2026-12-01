@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 680" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="1140" height="680" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="570.0" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#0F172A">UFUG 2602 期中复习全景知识架构（Chapters 1–6）</text>
+  <text x="570.0" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#64748B">主线脉络：计算建模（RAM）→ 逻辑抽象（ADT）→ 物理实现（数组/链表/栈/队列）→ 效率度量 → 递归分治与排序全景</text>
+  <rect x="310" y="80" width="520" height="98" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+  <rect x="310" y="80" width="520" height="32" rx="12" fill="#475569"/>
+  <rect x="310" y="98" width="520" height="14" fill="#475569"/>
+  <text x="322" y="101" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Ch.1 计算基石：RAM 模型与算法五准则</text>
+  <rect x="780" y="86" width="42" height="19" rx="9" fill="#FFFFFF" fill-opacity="0.22"/>
+  <text x="801.0" y="99" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Ch.1</text>
+  <text x="322" y="132" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• 五准则：输入、输出、确定性、有穷性（区别死循环）、有效性</text>
+  <text x="322" y="153" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• RAM 抽象：单字内存 M[1..]、常数寄存器、单步读写/运算计数</text>
+  <path d="M 430 178 C 430 198, 285 190, 285 212" fill="none" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 710 178 C 710 198, 855 190, 855 212" fill="none" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <rect x="28" y="214" width="514" height="150" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <rect x="28" y="214" width="514" height="32" rx="12" fill="#1D4ED8"/>
+  <rect x="28" y="232" width="514" height="14" fill="#1D4ED8"/>
+  <text x="40" y="235" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Ch.1, 3, 4 数据抽象与线性数据结构</text>
+  <rect x="464" y="220" width="70" height="19" rx="9" fill="#FFFFFF" fill-opacity="0.22"/>
+  <text x="499.0" y="233" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Ch.1,3,4</text>
+  <text x="40" y="266" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• Data Type vs. Data Structure vs. ADT (接口 What vs 实现 How)</text>
+  <text x="40" y="287" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• 顺序存储：动态数组（O(1)随机访问，头插 O(n)，TicTacToe 深拷贝）</text>
+  <text x="40" y="308" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• 链式存储：单链表（尾删 O(n)）vs 哨兵双链表（头尾均 O(1)）</text>
+  <text x="40" y="329" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• 受限 ADT：栈 Stack (LIFO) &amp; 循环数组队列 Queue (FIFO, % N)</text>
+  <rect x="598" y="214" width="514" height="150" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <rect x="598" y="214" width="514" height="32" rx="12" fill="#B45309"/>
+  <rect x="598" y="232" width="514" height="14" fill="#B45309"/>
+  <text x="610" y="235" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Ch.2 &amp; 3 复杂度微积分与基础搜索/排序</text>
+  <rect x="1048" y="220" width="56" height="19" rx="9" fill="#FFFFFF" fill-opacity="0.22"/>
+  <text x="1076.0" y="233" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Ch.2,3</text>
+  <text x="610" y="266" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• 逐行代价模型（t_j）与三大渐近界（O / Ω / Θ）及增长率层级链</text>
+  <text x="610" y="287" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• 核心定律：对数底无关；多项式支配对数幂；指数支配多项式</text>
+  <text x="610" y="308" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• 搜索对比：无序线性扫描 O(n) vs. 有序二分搜索 O(log n)</text>
+  <text x="610" y="329" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• 基础排序：Insertion / Bubble / Selection O(n²) &amp; Counting O(n+k)</text>
+  <path d="M 285 364 L 285 410" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-purple)"/>
+  <rect x="294" y="374" width="128" height="22" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1"/>
+  <text x="358" y="389" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#5B21B6">隐式支撑调用栈</text>
+  <path d="M 855 364 L 855 410" fill="none" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="864" y="374" width="136" height="22" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+  <text x="932" y="389" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#065F46">递推与渐近界工具</text>
+  <rect x="28" y="412" width="514" height="152" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.8"/>
+  <rect x="28" y="412" width="514" height="32" rx="12" fill="#6D28D9"/>
+  <rect x="28" y="430" width="514" height="14" fill="#6D28D9"/>
+  <text x="40" y="433" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Ch.5.1 递归机制与重叠子问题剪枝</text>
+  <rect x="478" y="418" width="56" height="19" rx="9" fill="#FFFFFF" fill-opacity="0.22"/>
+  <text x="506.0" y="431" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Ch.5.1</text>
+  <text x="40" y="464" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• 两大要素：Base Case + 收敛 Recursive Formula（缺则爆栈）</text>
+  <text x="40" y="485" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• 调用栈空间：Auxiliary Space = 递归树最大深度（常漏算坑!）</text>
+  <text x="40" y="506" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• 重度重复子问题：Naive Fib Θ(φ^n) vs. Memoization O(n)</text>
+  <text x="40" y="527" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• 经典模型：二分搜索（left&gt;right 边界）、汉诺塔 2^n-1、全排列回溯</text>
+  <rect x="598" y="412" width="514" height="152" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <rect x="598" y="412" width="514" height="32" rx="12" fill="#047857"/>
+  <rect x="598" y="430" width="514" height="14" fill="#047857"/>
+  <text x="610" y="433" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Ch.5.2 &amp; 6 分治法、主定理与高级排序</text>
+  <rect x="1034" y="418" width="70" height="19" rx="9" fill="#FFFFFF" fill-opacity="0.22"/>
+  <text x="1069.0" y="431" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Ch.5.2,6</text>
+  <text x="610" y="464" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• 主定理（Master Theorem）：比较 log_β α 与 γ（Root/Equal/Leaf）</text>
+  <text x="610" y="485" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• Merge Sort：稳居 Θ(n log n)，稳定（&lt;=），数组 O(n)/链表 O(1)空间</text>
+  <text x="610" y="506" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• Quick Sort：Lomuto 原地划分 O(1)，平均 O(n log n) 最快，最坏 O(n²)</text>
+  <text x="610" y="527" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E293B">• 理论极限：决策树/排列池证比较排序下界 Ω(n log n) + 随机化期望</text>
+  <line x1="544" y1="488" x2="594" y2="488" stroke="#64748B" stroke-width="2.2" marker-end="url(#arrow-slate)"/>
+  <rect x="28" y="584" width="1084" height="72" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="48" y="610" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="800" fill="#991B1B">期中四大高频命题板块与防坑指南</text>
+  <text x="48" y="636" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">① 渐近判定与非典型递推式 (25-30%)  |  ② 线性 ADT 指针与循环队列边界 (20-25%)  |  ③ 六大排序轨迹/稳定性/栈空间 (25-30%)  |  ④ 递归改错与算法设计 (15-20%)</text>
+</svg>

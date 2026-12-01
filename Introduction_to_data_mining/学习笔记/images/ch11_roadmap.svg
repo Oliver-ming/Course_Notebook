@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="680" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560" y="42" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0F172A">第11课：大语言模型与数据挖掘（LLMs in Data Mining）知识脉络</text>
+  <text x="560" y="68" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">主线：语言模型基础 → 提示工程与四层校验 → 文档解析与 RAG → LLM 增强数据挖掘 → 表格智能与数据智能体（Data Agents）</text>
+
+  <!-- Session 1 Banner -->
+  <rect x="40" y="86" width="1040" height="36" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="560" y="109" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">Session 1：基础原理、提示工程与可信检索（Slides 4–48）</text>
+
+  <!-- S1 Block 1: LM Foundations -->
+  <rect x="40" y="134" width="332" height="176" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="206" y="160" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#6D28D9">1. 语言模型基础（S4–16）</text>
+  <text x="56" y="184" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 自回归预测：条件概率链式预测下一 Token</text>
+  <text x="56" y="206" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• Token ≠ 词；上下文窗口决定单次可见证据</text>
+  <text x="56" y="228" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 三阶段：预训练 / 后训练（改权重）vs 推理（不改）</text>
+  <text x="56" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 统一文本接口（Text-to-Text）与模型家族谱系</text>
+  <text x="56" y="274" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">核心警示：续写流畅度 ≠ 事实真实性</text>
+
+  <line x1="372" y1="222" x2="392" y2="222" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- S1 Block 2: Prompt Engineering -->
+  <rect x="394" y="134" width="332" height="176" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="560" y="160" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#B45309">2. 提示工程与校验（S17–33）</text>
+  <text x="410" y="184" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 分隔符隔离数据防注入（不保证绝对免疫）</text>
+  <text x="410" y="206" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 结构化输出（JSON/HTML）+ 前置条件检查</text>
+  <text x="410" y="228" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 少样本示例 + 任务分解 + 独立求解后再核验</text>
+  <text x="410" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 四层校验：语法 → 模式(Schema) → 证据 → 正确性</text>
+  <text x="410" y="274" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">警示：降温度（T）仅降随机性，不能消除幻觉</text>
+
+  <line x1="726" y1="222" x2="746" y2="222" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- S1 Block 3: Doc Processing & RAG -->
+  <rect x="748" y="134" width="332" height="176" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="914" y="160" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#047857">3. 文档预处理与 RAG（S34–48）</text>
+  <text x="764" y="184" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 异构解析：PDF/HTML/PPT 归一化为元素+元数据</text>
+  <text x="764" y="206" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 分块（Chunking）：固定长度 vs 元素感知（保表头）</text>
+  <text x="764" y="228" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 语义向量检索（Sentence-BERT 余弦相似度）</text>
+  <text x="764" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 检索评估（P@K, R@K）与生成依据支持度分离</text>
+  <text x="764" y="274" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#047857">原则：证据不足必须显式拒答（Abstain）</text>
+
+  <!-- Session 2 Banner -->
+  <rect x="40" y="330" width="1040" height="36" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="560" y="353" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">Session 2：LLM 赋能的数据挖掘、表格学习与数据智能体（Slides 62–90）</text>
+
+  <!-- S2 Block 1: Mining Tasks -->
+  <rect x="40" y="378" width="332" height="190" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="206" y="404" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#047857">4. 经典挖掘任务增强（S63–72）</text>
+  <text x="56" y="428" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 知识图谱：UrbanKGent 实体/关系抽取 + 模式校验</text>
+  <text x="56" y="452" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 逻辑规则：ChatRule 候选生成 + 留出集排序过滤</text>
+  <text x="56" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 文本分类：CARP（先找线索与推理，再给标签）</text>
+  <text x="56" y="500" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 少样本聚类：LLM 产成对 Must/Cannot-Link 约束</text>
+  <text x="56" y="524" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 异常检测：AD-LLM（零样本筛查/增强/选型）</text>
+  <text x="56" y="550" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#047857">关键：LLM 提供候选与约束，传统算法做优化与打分</text>
+
+  <!-- S2 Block 2: Tabular Learning & Ops -->
+  <rect x="394" y="378" width="332" height="190" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="560" y="404" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#B45309">5. 表格学习与操作（S73–76, 90）</text>
+  <text x="410" y="428" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• LIFT：表格行序列化为文本 + 微调（更新权重）</text>
+  <text x="410" y="452" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• CAAFE：语义特征工程（生成代码 + 验证集筛选）</text>
+  <text x="410" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• TableLLM：文档读表问答 vs 电子表格代码执行</text>
+  <text x="410" y="500" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• LoRA：冻结基座权重，低秩矩阵高效微调适配</text>
+  <text x="410" y="524" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• SQL/Pandas 核验：半开区间日期、COUNT(DISTINCT)</text>
+  <text x="410" y="550" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">警示：代码能跑通 ≠ 语义正确（防泄漏与除零）</text>
+
+  <!-- S2 Block 3: Data Agents & Evaluation -->
+  <rect x="748" y="378" width="332" height="190" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="914" y="404" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#B91C1C">6. 数据智能体与四维评估（S77–83）</text>
+  <text x="764" y="428" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">• Observe–Plan–Act–Check 自主循环 + 预算熔断</text>
+  <text x="764" y="452" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">• DeepAnalyze / DeepSeek-R1：执行反馈与推理训练</text>
+  <text x="764" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">• DSBench / DSAEval 四维评估：</text>
+  <text x="776" y="498" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">① 任务结果  ② 代码执行  ③ 证据溯源  ④ 成本权限</text>
+  <text x="764" y="524" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">• 工具权限边界与人工审批门（Approval Gate）</text>
+  <text x="764" y="550" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">警示：精美的报告可能掩盖错误的分析流水线</text>
+
+  <!-- Footer -->
+  <rect x="40" y="586" width="1040" height="68" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="560" y="612" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0F172A">全课工程总原则（Slides 82–84）</text>
+  <text x="560" y="636" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#334155">不要把 20,000 条记录硬塞进一个 Prompt：用传统算法/向量检索做规模化计算，用 LLM 做语义理解与解释，用确定性工具做数值与逻辑校验。</text>
+</svg>

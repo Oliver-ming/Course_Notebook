@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="980" height="560" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="490" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="19" font-weight="700" fill="#0F172A">AIAA 3111 Lec-8：高级聚类（Cluster Analysis: Advanced Concepts）</text>
+  <text x="490" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">软分配与生成模型、高维子空间与密度山峰、图表示与谱/共享近邻聚类</text>
+  <text x="28" y="86" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#6D28D9">Session 1：模糊/概率模型、拓扑映射与高维密度结构</text>
+  <rect x="28" y="98" width="218" height="138" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="42" y="122" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B45309">1. 模糊 C 均值 (FCM)</text>
+  <text x="42" y="144" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">软隶属度 0 ≤ uij ≤ 1, ∑ uij = 1</text>
+  <text x="42" y="164" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">模糊指数 m&gt;1 控制边界软化程度</text>
+  <text x="42" y="184" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">交替更新 uij 与加权质心 cj</text>
+  <line x1="248" y1="167" x2="262" y2="167" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="264" y="98" width="218" height="138" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="278" y="122" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#6D28D9">2. 高斯混合模型 (GMM+EM)</text>
+  <text x="278" y="144" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">K 个高斯成分叠加，隐变量 zi</text>
+  <text x="278" y="164" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">E-step 后验责任 γik；M-step 更新参数</text>
+  <text x="278" y="184" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">协方差控制形状；BIC 惩罚复杂度选 K</text>
+  <line x1="484" y1="167" x2="498" y2="167" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="500" y="98" width="218" height="138" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="514" y="122" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">3. 自组织映射 (SOM)</text>
+  <text x="514" y="144" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">2D 网格单元存 d 维原型向量 wj</text>
+  <text x="514" y="164" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">找 BMU 并协同更新网格邻域权重</text>
+  <text x="514" y="184" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">保拓扑低维可视化与 U-matrix</text>
+  <line x1="720" y1="167" x2="734" y2="167" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="736" y="98" width="218" height="138" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="750" y="122" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">4. CLIQUE 与 DENCLUE</text>
+  <text x="750" y="144" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">CLIQUE：网格单元+Apriori子空间剪枝</text>
+  <text x="750" y="164" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">DENCLUE：高斯核叠加成密度地形</text>
+  <text x="750" y="184" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">沿梯度爬坡至密度吸引子并过滤阈值 ξ</text>
+  <text x="28" y="272" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">Session 2：邻近图构建、动态合并、谱嵌入与 SNN</text>
+  <rect x="28" y="284" width="218" height="138" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="42" y="308" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">5. 邻近图构建与稀疏化</text>
+  <text x="42" y="330" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">ε-邻域 / kNN / Mutual kNN / 全连接核</text>
+  <text x="42" y="350" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">稀疏化降算力并锐化边界(防断连)</text>
+  <text x="42" y="370" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">图结构本身即聚类建模的核心决策</text>
+  <line x1="248" y1="353" x2="262" y2="353" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="264" y="284" width="218" height="138" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="278" y="308" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">6. CHAMELEON 动态合并</text>
+  <text x="278" y="330" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">Phase 1：稀疏 kNN 图过划分为小簇</text>
+  <text x="278" y="350" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">Phase 2：按 RI · RC^α 动态合并</text>
+  <text x="278" y="370" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">同时考察相对互连度与相对紧密度</text>
+  <line x1="484" y1="353" x2="498" y2="353" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="500" y="284" width="218" height="138" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="514" y="308" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#6D28D9">7. 谱聚类 (Spectral)</text>
+  <text x="514" y="330" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">构建亲和矩阵 W 与拉普拉斯 L = D−W</text>
+  <text x="514" y="350" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">取前 k 个特征向量构成低维行嵌入</text>
+  <text x="514" y="370" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">对嵌入矩阵的每一行运行 K-means</text>
+  <line x1="720" y1="353" x2="734" y2="353" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="736" y="284" width="218" height="138" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="750" y="308" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B45309">8. 共享近邻 (SNN)</text>
+  <text x="750" y="330" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">用 kNN 列表重叠度替代绝对距离</text>
+  <text x="750" y="350" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">Jarvis-Patrick 阈值 S 易碎或误连</text>
+  <text x="750" y="370" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">SNN 密度聚类抗高维退化与变密度</text>
+  <rect x="28" y="452" width="924" height="82" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="42" y="476" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#334155">高级聚类方法选择决策树（先选表示与假设，再选算法）</text>
+  <text x="42" y="498" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#475569">模糊边界→FCM | 概率不确定性/椭球→GMM+EM | 子空间簇→CLIQUE | 复杂连通图→CHAMELEON/Spectral | 变密度高维→SNN</text>
+</svg>

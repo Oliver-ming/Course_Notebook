@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 634" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/></marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/></marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="634" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="560.0" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">第 7.2 课：哈希冲突处理全景架构</text>
+  <text x="560.0" y="56" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#64748B">Collision Resolution — 拉链法 vs. 开放寻址法三大探测策略、墓碑删除与动态再哈希</text>
+  <rect x="340" y="74" width="440" height="48" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="560" y="103" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">哈希冲突处理 (Collision Resolution)   负载因子 α = n / b</text>
+  <path d="M 420 122 L 420 140 L 170 140 L 170 156" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+  <path d="M 700 122 L 700 140 L 715 140 L 715 156" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="28" y="158" width="284" height="450" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <path d="M 40 158 H 300 Q 312 158 312 170 V 192 H 28 V 170 Q 28 158 40 158 Z" fill="#D1FAE5"/>
+  <line x1="28" y1="192" x2="312" y2="192" stroke="#10B981" stroke-width="1"/>
+  <text x="44" y="181" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">1. 拉链法 (Separate Chaining)</text>
+  <rect x="44" y="206" width="252" height="124" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <path d="M 54 206 H 286 Q 296 206 296 216 V 236 H 44 V 216 Q 44 206 54 206 Z" fill="#F1F5F9"/>
+  <line x1="44" y1="236" x2="296" y2="236" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="58" y="227" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#334155">结构与核心特征</text>
+  <text x="58" y="256" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">• 每个桶维护一条链表（或动态数组）</text>
+  <text x="58" y="276" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">• 可容纳多键冲突，α 可大于 1</text>
+  <text x="58" y="296" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">• 删除直接摘除节点，无墓碑问题</text>
+  <text x="58" y="316" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">• 课件 Exercise 1 约定新键尾插</text>
+  <rect x="44" y="344" width="252" height="120" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <path d="M 54 344 H 286 Q 296 344 296 354 V 374 H 44 V 354 Q 44 344 54 344 Z" fill="#D1FAE5"/>
+  <line x1="44" y1="374" x2="296" y2="374" stroke="#10B981" stroke-width="1"/>
+  <text x="58" y="365" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">SUHA 期望探测次数</text>
+  <text x="58" y="394" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#065F46">• 不成功查找: 1 + α</text>
+  <text x="58" y="414" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#065F46">• 成功查找: ≈ 1 + α / 2</text>
+  <text x="58" y="434" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#065F46">• 最坏情况（全撞同桶）: Θ(n)</text>
+  <text x="58" y="454" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#065F46">• 高 α 下依然稳健（如 α=0.92）</text>
+  <rect x="44" y="478" width="252" height="114" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <path d="M 54 478 H 286 Q 296 478 296 488 V 508 H 44 V 488 Q 44 478 54 478 Z" fill="#FEF3C7"/>
+  <line x1="44" y1="508" x2="296" y2="508" stroke="#F59E0B" stroke-width="1"/>
+  <text x="58" y="499" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B45309">工程权衡</text>
+  <text x="58" y="528" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#78350F">✓ 实现简单，永不“插满失败”</text>
+  <text x="58" y="548" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#78350F">✗ 节点需额外指针，堆离散分配</text>
+  <text x="58" y="568" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#78350F">  导致 CPU 缓存局部性较差</text>
+  <rect x="334" y="158" width="758" height="450" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <path d="M 346 158 H 1080 Q 1092 158 1092 170 V 192 H 334 V 170 Q 334 158 346 158 Z" fill="#DBEAFE"/>
+  <line x1="334" y1="192" x2="1092" y2="192" stroke="#3B82F6" stroke-width="1"/>
+  <text x="350" y="181" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">2. 开放寻址法 (Open Addressing) — 所有元素直存 H[0..b-1]，必有 α ≤ 1</text>
+  <rect x="352" y="206" width="232" height="224" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <path d="M 362 206 H 574 Q 584 206 584 216 V 236 H 352 V 216 Q 352 206 362 206 Z" fill="#FEF3C7"/>
+  <line x1="352" y1="236" x2="584" y2="236" stroke="#F59E0B" stroke-width="1"/>
+  <text x="366" y="227" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B45309">线性探测 (Linear)</text>
+  <text x="366" y="256" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#78350F">h(k, i) = (h(k) + i) mod b</text>
+  <text x="366" y="276" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#78350F">• 步长恒 +1，缓存命中率最高</text>
+  <text x="366" y="296" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#B91C1C">• 缺陷: 一次聚集 (Primary)</text>
+  <text x="366" y="316" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#78350F">  长簇命中概率 (L+1)/b 越滚越大</text>
+  <text x="366" y="336" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#78350F">• SUHA 期望探测:</text>
+  <text x="366" y="356" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#78350F">  成功 ½(1 + 1/(1-α))</text>
+  <text x="366" y="376" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#78350F">  失败 ½(1 + 1/(1-α)²)</text>
+  <rect x="597" y="206" width="232" height="224" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <path d="M 607 206 H 819 Q 829 206 829 216 V 236 H 597 V 216 Q 597 206 607 206 Z" fill="#EDE9FE"/>
+  <line x1="597" y1="236" x2="829" y2="236" stroke="#8B5CF6" stroke-width="1"/>
+  <text x="611" y="227" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#6D28D9">二次探测 (Quadratic)</text>
+  <text x="611" y="256" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4C1D95">单侧: (h(k) + i²) mod b</text>
+  <text x="611" y="276" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4C1D95">对称: (h(k) ± i²) mod b</text>
+  <text x="611" y="296" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#6D28D9">★ 素数半满定理 (Slide 44):</text>
+  <text x="611" y="316" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#4C1D95">  b 素数且 α &lt; 0.5 ⇒ 前 (b+1)/2</text>
+  <text x="611" y="336" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#4C1D95">  次探测互异，必能找到空槽！</text>
+  <text x="611" y="356" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#B91C1C">• 缺陷: 二次聚集 (Secondary)</text>
+  <text x="611" y="376" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#4C1D95">  同 h(k) 键共享同一探测路径</text>
+  <rect x="842" y="206" width="232" height="224" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <path d="M 852 206 H 1064 Q 1074 206 1074 216 V 236 H 842 V 216 Q 842 206 852 206 Z" fill="#D1FAE5"/>
+  <line x1="842" y1="236" x2="1074" y2="236" stroke="#10B981" stroke-width="1"/>
+  <text x="856" y="227" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">双重哈希 (Double Hash)</text>
+  <text x="856" y="256" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#065F46">(h₁(k) + i·h₂(k)) mod b</text>
+  <text x="856" y="274.5" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#047857">★ 黄金法则 (Slide 46):</text>
+  <text x="856" y="293.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#065F46">  h₂(k) ≠ 0 且 gcd(h₂(k), b) = 1</text>
+  <text x="856" y="311.5" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#065F46">  才可遍历全表 b 个槽位</text>
+  <text x="856" y="330.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#065F46">• 消除一次 &amp; 二次聚集</text>
+  <text x="856" y="348.5" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#065F46">• SUHA 逼近均匀哈希:</text>
+  <text x="856" y="367.0" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.2" font-weight="400" fill="#065F46">  失败 ≤ 1/(1-α)</text>
+  <text x="856" y="384.0" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.2" font-weight="400" fill="#065F46">  成功 ≈ (1/α) ln(1/(1-α))</text>
+  <rect x="352" y="444" width="356" height="148" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <path d="M 362 444 H 698 Q 708 444 708 454 V 474 H 352 V 454 Q 352 444 362 444 Z" fill="#FEE2E2"/>
+  <line x1="352" y1="474" x2="708" y2="474" stroke="#EF4444" stroke-width="1"/>
+  <text x="366" y="465" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B91C1C">3. 惰性删除与墓碑 (Lazy Deletion &amp; Tombstone)</text>
+  <text x="366" y="494" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#7F1D1D">• 三态槽位: EMPTY / OCCUPIED / DELETED</text>
+  <text x="366" y="515" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#7F1D1D">• Search 遇 DELETED 越过继续，遇 EMPTY 才停</text>
+  <text x="366" y="536" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#7F1D1D">• Insert 记首个 DELETED，探至 EMPTY 确认无重再复用</text>
+  <text x="366" y="557" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#B91C1C">• 有效负载因子: α_eff = (n + t) / b</text>
+  <rect x="722" y="444" width="352" height="148" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <path d="M 732 444 H 1064 Q 1074 444 1074 454 V 474 H 722 V 454 Q 722 444 732 444 Z" fill="#F1F5F9"/>
+  <line x1="722" y1="474" x2="1074" y2="474" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="736" y="465" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#334155">4. 动态再哈希 (Dynamic Rehashing)</text>
+  <text x="736" y="494" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">• 当 (n + t) / b ≥ α_max (如 0.5~0.7) 触发重建</text>
+  <text x="736" y="515" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">• 容量扩容 b' = next_prime(2b)（或仅清理墓碑）</text>
+  <text x="736" y="536" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">• 仅迁移 OCCUPIED 键，重置墓碑数 t ← 0</text>
+  <text x="736" y="557" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">• 势能法 Φ(H) 证明: 均摊操作时间 O(1)</text>
+</svg>

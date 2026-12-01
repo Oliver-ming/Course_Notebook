@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 740" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="1140" height="740" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="570.0" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="19" font-weight="800" fill="#0F172A">六大排序算法工程选型决策树与全景对比矩阵</text>
+  <text x="570.0" y="58" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748B">上部：根据输入特征与约束快速选型（Decision Flowchart） | 下部：时间、空间、稳定性、原地性与自适应全维对比</text>
+  <rect x="26" y="76" width="1088" height="270" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="46" y="102" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="800" fill="#0F172A">Part A. 排序算法选型决策流（如何根据题目约束 5 秒锁定最优算法？）</text>
+  <rect x="46" y="122" width="186" height="68" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+  <text x="139.0" y="148" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">1. 小整数值域?</text>
+  <text x="139.0" y="170" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#475569">键值在 [0, k] 且 k=O(n)</text>
+  <line x1="139.0" y1="190" x2="139.0" y2="244" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="121.0" y="204" width="36" height="18" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+  <text x="139.0" y="217" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#047857">Yes</text>
+  <rect x="46" y="248" width="186" height="68" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.8"/>
+  <text x="139.0" y="274" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="800" fill="#4C1D95">Counting Sort</text>
+  <text x="139.0" y="296" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#6D28D9">Θ(n+k) 非比较·稳定</text>
+  <line x1="232" y1="156.0" x2="262" y2="156.0" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <text x="247" y="149.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#64748B">No</text>
+  <rect x="264" y="122" width="186" height="68" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+  <text x="357.0" y="148" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">2. 极小或近乎有序?</text>
+  <text x="357.0" y="170" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#475569">n ≤ 16 或逆序对极少</text>
+  <line x1="357.0" y1="190" x2="357.0" y2="244" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="339.0" y="204" width="36" height="18" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+  <text x="357.0" y="217" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#047857">Yes</text>
+  <rect x="264" y="248" width="186" height="68" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="357.0" y="274" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="800" fill="#78350F">Insertion Sort</text>
+  <text x="357.0" y="296" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#B45309">最好 Θ(n) · 原地稳定</text>
+  <line x1="450" y1="156.0" x2="480" y2="156.0" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <text x="465" y="149.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#64748B">No</text>
+  <rect x="482" y="122" width="186" height="68" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+  <text x="575.0" y="148" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">3. 严格最坏/稳定/链表?</text>
+  <text x="575.0" y="170" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#475569">要稳 O(n log n) 或链表</text>
+  <line x1="575.0" y1="190" x2="575.0" y2="244" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="557.0" y="204" width="36" height="18" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+  <text x="575.0" y="217" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#047857">Yes</text>
+  <rect x="482" y="248" width="186" height="68" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="575.0" y="274" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="800" fill="#065F46">Merge Sort</text>
+  <text x="575.0" y="296" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#047857">Θ(n log n) · 稳定(&lt;=)</text>
+  <line x1="668" y1="156.0" x2="698" y2="156.0" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <text x="683" y="149.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#64748B">No</text>
+  <rect x="700" y="122" width="186" height="68" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+  <text x="793.0" y="148" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0F172A">4. 通用最快 + 原地?</text>
+  <text x="793.0" y="170" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#475569">追求平均速度与 O(log n)栈</text>
+  <line x1="793.0" y1="190" x2="793.0" y2="244" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="775.0" y="204" width="36" height="18" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+  <text x="793.0" y="217" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#047857">Yes</text>
+  <rect x="700" y="248" width="186" height="68" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="793.0" y="274" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13.5" font-weight="800" fill="#1E3A8A">Quick Sort</text>
+  <text x="793.0" y="296" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#1D4ED8">平均 Θ(n log n)·缓存佳</text>
+  <line x1="886" y1="156.0" x2="916" y2="156.0" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <text x="901" y="149.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#64748B">No</text>
+  <rect x="918" y="122" width="176" height="194" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="1006" y="146" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="800" fill="#991B1B">特殊考场情景</text>
+  <line x1="930" y1="156" x2="1082" y2="156" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="930" y="178" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#7F1D1D">• 写操作/交换最少：</text>
+  <text x="936" y="196" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#991B1B">Selection Sort (≤ n-1 次)</text>
+  <text x="936" y="212" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#991B1B">恒 Θ(n²)，不稳定！</text>
+  <text x="930" y="242" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#7F1D1D">• 教学/带早停标志：</text>
+  <text x="936" y="260" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#991B1B">Bubble Sort (有序 Θ(n))</text>
+  <text x="936" y="276" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#991B1B">交换次数 = 逆序对数</text>
+  <text x="936" y="298" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#B91C1C">注：选随机枢轴防快排退化</text>
+  <rect x="26" y="366" width="1088" height="350" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="46" y="394" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="800" fill="#0F172A">Part B. 六大排序算法多维性质对比矩阵（含复杂度分级色标）</text>
+  <rect x="40" y="410" width="1060" height="34" rx="8" fill="#1E293B"/>
+  <text x="129.0" y="431" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">算法名称</text>
+  <text x="269.0" y="431" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">最好时间</text>
+  <text x="379.0" y="431" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">平均时间</text>
+  <text x="491.5" y="431" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">最坏时间</text>
+  <text x="626.5" y="431" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">辅助空间(含栈)</text>
+  <text x="754.0" y="431" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">稳定性</text>
+  <text x="844.0" y="431" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">原地</text>
+  <text x="926.5" y="431" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">自适应</text>
+  <text x="1034.0" y="431" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">核心考点备注</text>
+  <rect x="40" y="448" width="1060" height="40" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="54" y="472" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="800" fill="#0F172A">Insertion Sort</text>
+  <rect x="242.0" y="456" width="54" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="269.0" y="472" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">Θ(n)</text>
+  <rect x="351.5" y="456" width="55.0" height="24" rx="12" fill="#FEE2E2"/>
+  <text x="379.0" y="472" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#991B1B">Θ(n²)</text>
+  <rect x="464.0" y="456" width="55.0" height="24" rx="12" fill="#FEE2E2"/>
+  <text x="491.5" y="472" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#991B1B">Θ(n²)</text>
+  <rect x="599.5" y="456" width="54" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="626.5" y="472" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">O(1)</text>
+  <rect x="722.6" y="456" width="62.8" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="754.0" y="472" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">Stable</text>
+  <rect x="817.0" y="456" width="54" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="844.0" y="472" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">Yes</text>
+  <rect x="899.5" y="456" width="54" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="926.5" y="472" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">Yes</text>
+  <text x="1034.0" y="472" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">小/近有序最快</text>
+  <rect x="40" y="490" width="1060" height="40" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="54" y="514" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="800" fill="#0F172A">Bubble Sort</text>
+  <rect x="241.5" y="498" width="55.0" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="269.0" y="514" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">Θ(n)*</text>
+  <rect x="351.5" y="498" width="55.0" height="24" rx="12" fill="#FEE2E2"/>
+  <text x="379.0" y="514" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#991B1B">Θ(n²)</text>
+  <rect x="464.0" y="498" width="55.0" height="24" rx="12" fill="#FEE2E2"/>
+  <text x="491.5" y="514" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#991B1B">Θ(n²)</text>
+  <rect x="599.5" y="498" width="54" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="626.5" y="514" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">O(1)</text>
+  <rect x="722.6" y="498" width="62.8" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="754.0" y="514" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">Stable</text>
+  <rect x="817.0" y="498" width="54" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="844.0" y="514" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">Yes</text>
+  <rect x="899.5" y="498" width="54" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="926.5" y="514" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">Yes*</text>
+  <text x="1034.0" y="514" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">*需带早停标志</text>
+  <rect x="40" y="532" width="1060" height="40" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="54" y="556" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="800" fill="#0F172A">Selection Sort</text>
+  <rect x="241.5" y="540" width="55.0" height="24" rx="12" fill="#FEE2E2"/>
+  <text x="269.0" y="556" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#991B1B">Θ(n²)</text>
+  <rect x="351.5" y="540" width="55.0" height="24" rx="12" fill="#FEE2E2"/>
+  <text x="379.0" y="556" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#991B1B">Θ(n²)</text>
+  <rect x="464.0" y="540" width="55.0" height="24" rx="12" fill="#FEE2E2"/>
+  <text x="491.5" y="556" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#991B1B">Θ(n²)</text>
+  <rect x="595.1" y="540" width="62.8" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="626.5" y="556" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">O(1)迭代</text>
+  <rect x="714.8" y="540" width="78.4" height="24" rx="12" fill="#FEE2E2"/>
+  <text x="754.0" y="556" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#991B1B">Unstable</text>
+  <rect x="817.0" y="540" width="54" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="844.0" y="556" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">Yes</text>
+  <rect x="899.5" y="540" width="54" height="24" rx="12" fill="#F1F5F9"/>
+  <text x="926.5" y="556" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#475569">No</text>
+  <text x="1034.0" y="556" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">交换 ≤ n-1 次</text>
+  <rect x="40" y="574" width="1060" height="40" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="54" y="598" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="800" fill="#0F172A">Counting Sort</text>
+  <rect x="237.6" y="582" width="62.8" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="269.0" y="598" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1E40AF">Θ(n+k)</text>
+  <rect x="347.6" y="582" width="62.8" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="379.0" y="598" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1E40AF">Θ(n+k)</text>
+  <rect x="460.1" y="582" width="62.8" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="491.5" y="598" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1E40AF">Θ(n+k)</text>
+  <rect x="595.1" y="582" width="62.8" height="24" rx="12" fill="#FEF3C7"/>
+  <text x="626.5" y="598" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#92400E">O(n+k)</text>
+  <rect x="718.7" y="582" width="70.6" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="754.0" y="598" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">Stable*</text>
+  <rect x="817.0" y="582" width="54" height="24" rx="12" fill="#FEE2E2"/>
+  <text x="844.0" y="598" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#991B1B">No</text>
+  <rect x="899.5" y="582" width="54" height="24" rx="12" fill="#F1F5F9"/>
+  <text x="926.5" y="598" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#475569">No</text>
+  <text x="1034.0" y="598" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">限小整数 [0,k]</text>
+  <rect x="40" y="616" width="1060" height="40" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="54" y="640" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="800" fill="#0F172A">Merge Sort</text>
+  <rect x="222.0" y="624" width="94.0" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="269.0" y="640" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1E40AF">Θ(n log n)</text>
+  <rect x="332.0" y="624" width="94.0" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="379.0" y="640" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1E40AF">Θ(n log n)</text>
+  <rect x="444.5" y="624" width="94.0" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="491.5" y="640" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1E40AF">Θ(n log n)</text>
+  <rect x="591.2" y="624" width="70.6" height="24" rx="12" fill="#FEF3C7"/>
+  <text x="626.5" y="640" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#92400E">O(n) 数组</text>
+  <rect x="722.6" y="624" width="62.8" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="754.0" y="640" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">Stable</text>
+  <rect x="817.0" y="624" width="54" height="24" rx="12" fill="#FEE2E2"/>
+  <text x="844.0" y="640" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#991B1B">No*</text>
+  <rect x="899.5" y="624" width="54" height="24" rx="12" fill="#F1F5F9"/>
+  <text x="926.5" y="640" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#475569">No</text>
+  <text x="1034.0" y="640" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">链表可达 O(1)</text>
+  <rect x="40" y="658" width="1060" height="40" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="54" y="682" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="800" fill="#0F172A">Quick Sort</text>
+  <rect x="222.0" y="666" width="94.0" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="269.0" y="682" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1E40AF">Θ(n log n)</text>
+  <rect x="332.0" y="666" width="94.0" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="379.0" y="682" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1E40AF">Θ(n log n)</text>
+  <rect x="464.0" y="666" width="55.0" height="24" rx="12" fill="#FEE2E2"/>
+  <text x="491.5" y="682" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#991B1B">Θ(n²)</text>
+  <rect x="567.8" y="666" width="117.39999999999999" height="24" rx="12" fill="#FEF3C7"/>
+  <text x="626.5" y="682" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#92400E">O(log n)~O(n)</text>
+  <rect x="714.8" y="666" width="78.4" height="24" rx="12" fill="#FEE2E2"/>
+  <text x="754.0" y="682" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#991B1B">Unstable</text>
+  <rect x="817.0" y="666" width="54" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="844.0" y="682" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#166534">Yes</text>
+  <rect x="899.5" y="666" width="54" height="24" rx="12" fill="#F1F5F9"/>
+  <text x="926.5" y="682" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#475569">No</text>
+  <text x="1034.0" y="682" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">实践最快/缓存佳</text>
+  <text x="46" y="704" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#64748B">注释：Counting Sort 需前缀和反向回填才稳定；Selection Sort 递归版需 O(n) 栈空间；Merge Sort 迭代链表版可达严格 O(1) 总辅助空间。</text>
+</svg>

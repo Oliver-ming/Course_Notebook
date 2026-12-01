@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="480" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">L03 模式挖掘基础：算法范式、输出压缩与评估体系</text>
+  <text x="480" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">向下封闭性 (Downward Closure) → 三大挖掘算法 → 闭/极大压缩 → 零不变性兴趣度评估</text>
+
+  <!-- Foundation -->
+  <rect x="28" y="82" width="904" height="82" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="46" y="106" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">基石：事务数据库 TDB 与向下封闭性（Apriori 性质）</text>
+  <text x="46" y="128" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 支持度单调性：若 Y ⊂ X，则 sup(Y) ≥ sup(X)；若任一子集非频繁，则所有超集必非频繁（无假阴性剪枝）。</text>
+  <text x="46" y="148" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 关联规则两阶段：① 先按 minsup 挖频繁项集；② 再拆分为 X ⇒ Y 按 minconf = s(X∪Y)/s(X) 过滤（注意置信度不满足反单调性！）。</text>
+
+  <!-- 3 Algorithms -->
+  <rect x="28" y="182" width="286" height="162" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="171" y="206" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#B45309">范式 1：Apriori（水平 BFS）</text>
+  <text x="44" y="230" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 核心：逐层自连接 Fk⋈Fk + 子集剪枝</text>
+  <text x="44" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 瓶颈：海量候选 C2、多次全库扫描</text>
+  <text x="44" y="272" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#B45309">• 两大经典优化：</text>
+  <text x="52" y="292" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">1) Partitioning：仅 2 次磁盘扫描</text>
+  <text x="60" y="310" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">(全局频繁 ⇒ 至少在一分区内局部频繁)</text>
+  <text x="52" y="328" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">2) DHP：哈希桶计数剪枝（上界过滤）</text>
+
+  <rect x="337" y="182" width="286" height="162" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="480" y="206" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#6D28D9">范式 2：ECLAT（垂直 DFS）</text>
+  <text x="353" y="230" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 表示：垂直 TID-list，t(X)={包含X的TID}</text>
+  <text x="353" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 核心：等价类前缀树 DFS + 集合交集</text>
+  <text x="353" y="270" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#4C1D95">  sup(X∪Y) = |t(X) ∩ t(Y)|</text>
+  <text x="353" y="294" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#6D28D9">• Diffset 加速（稠密数据省内存）：</text>
+  <text x="361" y="314" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">Δ(P→PX) = t(P) − t(PX)，仅存丢失TID</text>
+  <text x="361" y="332" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">缺点：长 TID-list 交集内存开销大</text>
+
+  <rect x="646" y="182" width="286" height="162" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="789" y="206" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#047857">范式 3：FP-Growth（前缀树增长）</text>
+  <text x="662" y="230" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 仅 2 次全库扫描，不生成全局候选集</text>
+  <text x="662" y="250" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 按 f-list（频次降序）对齐事务前缀</text>
+  <text x="662" y="270" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 构造 FP-tree + Header Table 链表</text>
+  <text x="662" y="290" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 自底向上提取条件模式基 → 递归投影</text>
+  <text x="662" y="310" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#047857">• 单路径优化：k 节点单路径直接输出 2ᵏ−1</text>
+  <text x="662" y="328" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• 外存扩展：Parallel vs Partition 投影</text>
+
+  <!-- Bottom Left: Output Compression -->
+  <rect x="28" y="362" width="440" height="154" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="248" y="388" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">输出压缩：Closed（闭）vs Maximal（极大）</text>
+  <text x="46" y="414" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 闭频繁项集 (Closed)：不存在真超集 Y⊃X 使 sup(Y) = sup(X)</text>
+  <text x="56" y="434" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#047857">→ 无损压缩！sup(X) = max{sup(Y) : Y∈Closed, X⊆Y}（CLOSET+）</text>
+  <text x="46" y="458" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 极大频繁项集 (Maximal)：不存在频繁真超集 Y⊃X</text>
+  <text x="56" y="478" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">→ 有损压缩！仅保留频繁边界，丢失子集精确支持度</text>
+  <text x="46" y="502" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">黄金包含关系：Maximal ⊆ Closed ⊆ Frequent（极大必闭，闭未必极大）</text>
+
+  <!-- Bottom Right: Pattern Evaluation -->
+  <rect x="492" y="362" width="440" height="154" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="712" y="388" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B91C1C">模式评估：超越 Support-Confidence 框架</text>
+  <text x="510" y="414" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">• 高置信度陷阱：若 conf(X⇒Y) &lt; s(Y)，则 lift &lt; 1（负相关误导！）</text>
+  <text x="510" y="436" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#7F1D1D">• Lift 与 χ² 的致命伤：非零不变（海量 ¬A¬B 零事务 d 膨胀会扭曲结果）</text>
+  <text x="510" y="460" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#047857">• 五大零不变测度（独立于 d 和 N）：</text>
+  <text x="520" y="480" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">Jaccard, Cosine, All-conf, Max-conf, Kulc = ½[P(B|A)+P(A|B)]</text>
+  <text x="510" y="502" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#B91C1C">• 黄金组合：Kulc + IR（不平衡比 |b−c|/(a+b+c)）兼顾强度与偏斜</text>
+</svg>

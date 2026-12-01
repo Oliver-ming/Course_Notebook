@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1120" height="760" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="560.0" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#0F172A">第 4 课：栈与队列知识脉络</text>
+  <text x="560.0" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#64748B">UFUG 2602 · 受限线性结构 (Restricted Linear Structures) 的底层实现、算法应用与互模拟</text>
+  <rect x="32" y="84" width="336" height="646" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 32 124 L 32 96 Q 32 84 44 84 L 356 84 Q 368 84 368 96 L 368 124 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="200.0" y="109.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">1. 栈 Stack（LIFO：后进先出）</text>
+  <rect x="48" y="138" width="304" height="64" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="62" y="160" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">ADT 核心接口（仅操作栈顶 Top）</text>
+  <text x="62" y="184" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1D4ED8">push(e), pop(), top(), is_empty(), len(S)</text>
+  <rect x="48" y="214" width="304" height="188" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <path d="M 48 244 L 48 226 Q 48 214 60 214 L 340 214 Q 352 214 352 226 L 352 244 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="200.0" y="234.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">底层实现对比</text>
+  <text x="62" y="266" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0F172A">• 数组栈：栈顶指针 t（空时 t = -1）</text>
+  <text x="74" y="288" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">固定容量抛 Full / 倍增扩容均摊 O(1)</text>
+  <text x="62" y="314" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#1D4ED8">• 单数组共享双栈（TwoStacks）：</text>
+  <text x="74" y="336" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#334155">相向生长 · 满栈条件 top1 + 1 == top2</text>
+  <text x="62" y="362" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#047857">• 链表栈：head 作 top（严格最坏 O(1)）</text>
+  <text x="74" y="384" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">为何不用 tail？单链表尾删需 Θ(n)</text>
+  <rect x="48" y="412" width="304" height="306" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <path d="M 48 442 L 48 424 Q 48 412 60 412 L 340 412 Q 352 412 352 424 L 352 442 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="200.0" y="432.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">经典应用与理论考点</text>
+  <text x="62" y="462" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#1E3A8A">① 函数调用栈（Call Stack）与序列反转</text>
+  <text x="62" y="490" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#1E3A8A">② 合法出栈序列（Stack Permutation）：</text>
+  <text x="74" y="511" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#334155">总数 = 卡特兰数 Cₙ = C(2n,n)/(n+1)</text>
+  <text x="74" y="530" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">充要条件：禁止出现 312 模式！</text>
+  <text x="62" y="558" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#1E3A8A">③ 括号匹配 ParenMatch &amp; HTML 标签</text>
+  <text x="62" y="586" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#1E3A8A">④ 最小栈 Min Stack：辅助栈 O(1) 取最值</text>
+  <text x="62" y="614" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#1E3A8A">⑤ 表达式解析：</text>
+  <text x="74" y="635" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#334155">后缀 (RPN) 求值：先弹右操作数 b</text>
+  <text x="74" y="654" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#334155">中缀转后缀：运算符栈 + 优先级/结合性</text>
+  <rect x="62" y="678" width="276" height="24" rx="12.0" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+  <text x="200.0" y="694.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#1D4ED8">括号匹配 / RPN：时间 O(n) · 空间 O(n)</text>
+  <rect x="392" y="84" width="336" height="646" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 392 124 L 392 96 Q 392 84 404 84 L 716 84 Q 728 84 728 96 L 728 124 Z" fill="#D1FAE5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="560.0" y="109.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">2. 队列 Queue（FIFO：先进先出）</text>
+  <rect x="408" y="138" width="304" height="64" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="422" y="160" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">ADT 核心接口（Rear 入队 · Front 出队）</text>
+  <text x="422" y="184" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#047857">enqueue(e), dequeue(), first(), len(Q)</text>
+  <rect x="408" y="214" width="304" height="330" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <path d="M 408 244 L 408 226 Q 408 214 420 214 L 700 214 Q 712 214 712 226 L 712 244 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="560.0" y="234.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">底层实现演进路线</text>
+  <text x="422" y="264" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#B91C1C">❌ 朴素数组 #1 (append + pop(0))：</text>
+  <text x="434" y="284" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">每次出队左移搬迁 ⇒ dequeue 退化 Θ(n)</text>
+  <text x="422" y="310" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#B91C1C">❌ 朴素数组 #2 (只增 front 不回绕)：</text>
+  <text x="434" y="330" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">前端废弃槽不复用 ⇒ 空间泄露 O(m)</text>
+  <text x="422" y="358" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#047857">✅ 链表队列 (LinkedQueue)：</text>
+  <text x="434" y="378" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#334155">head + tail 指针，严格最坏 O(1)</text>
+  <rect x="420" y="394" width="280" height="136" rx="9" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="560" y="416" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">★ 核心：循环数组 (Ring Buffer)</text>
+  <text x="432" y="440" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#047857">• avail = (front + size) % N</text>
+  <text x="432" y="460" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#047857">• front = (front + 1) % N</text>
+  <text x="432" y="482" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#334155">• 判满：_size 计数器 vs 牺牲一空位</text>
+  <text x="432" y="502" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#334155">• 扩容重排对齐 front=0；&lt;N/4 减半防抖</text>
+  <rect x="408" y="556" width="304" height="158" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <path d="M 408 586 L 408 568 Q 408 556 420 556 L 700 556 Q 712 556 712 568 L 712 586 Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="560.0" y="576.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B45309">栈与队列互相模拟（高频推导）</text>
+  <text x="422" y="608" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#78350F">• 双栈模拟队列 (in_stack + out_stack)：</text>
+  <text x="434" y="628" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B45309">铁律：仅当 out_stack 为空才倾倒！</text>
+  <text x="434" y="648" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#334155">记账法 (每入队预存 3 枚硬币) ⇒ 均摊 O(1)</text>
+  <text x="422" y="674" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#78350F">• 双队列模拟栈：</text>
+  <text x="434" y="694" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#334155">Push O(n)/Pop O(1) 或 Push O(1)/Pop O(n)</text>
+  <rect x="752" y="84" width="336" height="646" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 752 124 L 752 96 Q 752 84 764 84 L 1076 84 Q 1088 84 1088 96 L 1088 124 Z" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="920.0" y="109.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#6D28D9">3. 双端队列与单调队列（拓展）</text>
+  <rect x="768" y="138" width="304" height="168" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <path d="M 768 168 L 768 150 Q 768 138 780 138 L 1060 138 Q 1072 138 1072 150 L 1072 168 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="920.0" y="158.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">双端队列 Deque (Double-Ended)</text>
+  <text x="782" y="190" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#4C1D95">• 两端均可 insert / delete / peek：</text>
+  <text x="794" y="212" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#6D28D9">insertFront / insertRear / deleteFront...</text>
+  <text x="782" y="238" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0F172A">• 循环数组前端左移防负余数技巧：</text>
+  <text x="794" y="260" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#4C1D95">front = (front - 1 + N) % N</text>
+  <text x="782" y="286" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="500" fill="#334155">• 哨兵双向链表：代码极简且无扩容尖峰</text>
+  <rect x="768" y="322" width="304" height="392" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <path d="M 768 352 L 768 334 Q 768 322 780 322 L 1060 322 Q 1072 322 1072 334 L 1072 352 Z" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="920.0" y="342.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#6D28D9">单调队列 → 滑动窗口最大值</text>
+  <text x="782" y="376" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#4C1D95">问题：窗口大小为 k，求每个窗口最大值</text>
+  <text x="782" y="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#6D28D9">维护队头→队尾【单调递减】双端队列 dq：</text>
+  <rect x="784" y="418" width="272" height="46" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="796" y="437" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#6D28D9">Step 1 出界淘汰</text>
+  <text x="796" y="455" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#334155">移除滑出左边界的队头 (dq[0] ≤ i-k)</text>
+  <rect x="784" y="472" width="272" height="46" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="796" y="491" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#6D28D9">Step 2 单调维护</text>
+  <text x="796" y="509" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#334155">从队尾弹出 ≤ nums[i] 的无用元素</text>
+  <rect x="784" y="526" width="272" height="46" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="796" y="545" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#6D28D9">Step 3 新元入尾</text>
+  <text x="796" y="563" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#334155">将当前下标 i 压入 dq 队尾</text>
+  <rect x="784" y="580" width="272" height="46" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="796" y="599" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#6D28D9">Step 4 取队头</text>
+  <text x="796" y="617" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#334155">i ≥ k-1 时，nums[dq[0]] 即当前最大值</text>
+  <rect x="784" y="642" width="272" height="24" rx="12.0" fill="#D1FAE5" stroke="#10B981" stroke-width="1"/>
+  <text x="920.0" y="658.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#047857">每元素最多入/出队 1 次 ⇒ 均摊 O(n)</text>
+  <rect x="784" y="676" width="272" height="24" rx="12.0" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="920.0" y="692.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B45309">建议存下标 i 而非值，防重复值误删！</text>
+</svg>

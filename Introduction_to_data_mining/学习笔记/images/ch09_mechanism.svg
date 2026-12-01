@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="640" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560" y="40" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#0F172A">核心机制对比：LOF 局部可达密度 vs. 孤立森林（Isolation Forest）</text>
+  <text x="560" y="64" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">同源教学数据集 D = {0, 1, 2, 8}（k = 2）的完整数值计算与机制对照（Slides 32–39, 81）</text>
+
+  <!-- Left Panel: LOF 4-step pipeline -->
+  <rect x="36" y="84" width="516" height="524" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="294" y="112" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#047857">A. 局部离群因子 LOF 计算流水线（D = {0, 1, 2, 8}, k = 2）</text>
+
+  <!-- Step 1 -->
+  <rect x="56" y="128" width="476" height="86" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.2"/>
+  <text x="72" y="150" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">Step 1: k-距离与 k-距离邻域 N₂(p)（不含自身，含并列距离）</text>
+  <text x="72" y="172" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#065F46">2-dist(0)=2, N₂(0)={1,2} | 2-dist(1)=1, N₂(1)={0,2}</text>
+  <text x="72" y="194" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#065F46">2-dist(2)=2, N₂(2)={0,1} | 2-dist(8)=7, N₂(8)={1,2} (d=7,6)</text>
+
+  <line x1="294" y1="214" x2="294" y2="234" stroke="#10B981" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Step 2 -->
+  <rect x="56" y="238" width="476" height="92" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.2"/>
+  <text x="72" y="260" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">Step 2: 非对称可达距离 reach_dist_k(p, q) = max{ k-dist(q), d(p, q) }</text>
+  <text x="72" y="282" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#065F46">reach(1,0) = max{2, 1} = 2  ≠  reach(0,1) = max{1, 1} = 1</text>
+  <text x="72" y="302" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#065F46">reach(8,1) = max{1, 7} = 7  |  reach(8,2) = max{2, 6} = 6</text>
+  <text x="72" y="320" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#B45309">注：下界 k-dist(q) 属于参考邻居 q，用于平滑极小距离波动</text>
+
+  <line x1="294" y1="330" x2="294" y2="350" stroke="#10B981" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Step 3 -->
+  <rect x="56" y="354" width="476" height="88" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.2"/>
+  <text x="72" y="376" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">Step 3: 局部可达密度 lrd_k(p) = |N_k(p)| / ∑ reach_dist_k(p, q)</text>
+  <text x="72" y="398" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#065F46">lrd₂(0) = 2/(1+2) = 2/3 ≈ 0.667 | lrd₂(1) = 2/(2+2) = 1/2 = 0.500</text>
+  <text x="72" y="418" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#065F46">lrd₂(2) = 2/(2+1) = 2/3 ≈ 0.667 | lrd₂(8) = 2/(7+6) = 2/13 ≈ 0.154</text>
+
+  <line x1="294" y1="442" x2="294" y2="462" stroke="#10B981" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Step 4 -->
+  <rect x="56" y="466" width="476" height="124" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.2"/>
+  <text x="72" y="488" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">Step 4: LOF_k(p) = 平均邻居密度 / 自身密度</text>
+  <text x="72" y="510" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#065F46">LOF₂(8) = [(1/2 + 2/3)/2] / (2/13) = (7/12)/(2/13) = 91/24 ≈ 3.79</text>
+  <text x="72" y="532" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#065F46">LOF₂(1) = [(2/3 + 2/3)/2] / (1/2)  = 4/3 ≈ 1.33</text>
+  <text x="72" y="554" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#065F46">LOF₂(0) = LOF₂(2) = [(1/2 + 2/3)/2] / (2/3) = 7/8 = 0.875 (&lt; 1)</text>
+  <text x="72" y="576" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#047857">结论：相对稀疏者 LOF 远大于 1；内部更密者 LOF 可略小于 1。</text>
+
+  <!-- Right Panel: Isolation Forest -->
+  <rect x="568" y="84" width="516" height="524" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="826" y="112" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#B45309">B. 孤立森林（Isolation Forest）随机切分树机制</text>
+
+  <!-- Tree Diagram -->
+  <rect x="588" y="128" width="476" height="270" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="826" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B45309">单棵随机树示例（无需计算距离或密度）</text>
+
+  <!-- Root -->
+  <rect x="736" y="164" width="180" height="42" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="826" y="182" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">{0, 1, 2, 8}</text>
+  <text x="826" y="198" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">随机切分 x &lt; 4.0</text>
+
+  <!-- Branches -->
+  <line x1="780" y1="206" x2="710" y2="246" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="872" y1="206" x2="942" y2="246" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="728" y="224" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#475569">≤ 4.0</text>
+  <text x="905" y="224" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#475569">&gt; 4.0</text>
+
+  <!-- Left child -->
+  <rect x="630" y="250" width="160" height="42" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="710" y="268" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">{0, 1, 2}</text>
+  <text x="710" y="284" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">随机切分 x &lt; 1.5</text>
+
+  <!-- Right leaf (8 isolated!) -->
+  <rect x="886" y="250" width="136" height="42" rx="6" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="954" y="268" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#B91C1C">{8} 孤立!</text>
+  <text x="954" y="284" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#7F1D1D">路径长度 h = 1</text>
+
+  <!-- Sub-branches from {0,1,2} -->
+  <line x1="680" y1="292" x2="646" y2="332" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="740" y1="292" x2="774" y2="332" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="598" y="336" width="106" height="42" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="651" y="354" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">{0, 1}</text>
+  <text x="651" y="370" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#065F46">仍需继续切分</text>
+
+  <rect x="722" y="336" width="106" height="42" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="775" y="354" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">{2}</text>
+  <text x="775" y="370" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#065F46">路径长度 h = 2</text>
+
+  <!-- Scoring & Comparison -->
+  <rect x="588" y="412" width="476" height="178" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="604" y="436" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B45309">多棵子采样树平均路径与分数映射</text>
+  <text x="604" y="460" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 分数公式：s(x, ψ) = 2^(-E[h(x)] / c(ψ))，其中 c(ψ) 为 BST 平均失败路径长度</text>
+  <text x="604" y="484" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 越靠近 1 越异常（E[h(x)] ≪ c(ψ)）；≈ 0.5 无明显异常；≪ 0.5 处于极密区</text>
+  <text x="604" y="510" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#1D4ED8">对比视角：</text>
+  <text x="604" y="532" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">  - LOF：O(n²) 局部相对密度，擅长多密度簇与近簇局部异常</text>
+  <text x="604" y="554" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">  - iForest：近线性时间（子采样 ψ=256），高维下仍可能受无关特征稀释</text>
+  <text x="604" y="576" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">  - 注意：单棵树只是随机示例，不能证明点 8 每次都第 1 步被孤立！</text>
+</svg>

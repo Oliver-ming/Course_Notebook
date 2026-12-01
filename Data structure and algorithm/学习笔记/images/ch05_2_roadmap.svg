@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="1120" height="680" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560.0" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#0F172A">第 5.2 课：归并排序与分治策略（Merge Sort）知识图谱</text>
+  <text x="560.0" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#64748B">核心范式：Divide 极轻 O(1) → Conquer 递归求解 2T(n/2) → Combine 极重 Θ(n)，最坏时间稳居 Θ(n log n)</text>
+  <rect x="46" y="82" width="310" height="82" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="62" y="108" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">1. Divide（分解划界）</text>
+  <text x="62" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#334155">q = ⌊(p + r) / 2⌋，均匀切分两半</text>
+  <rect x="62" y="139" width="156" height="18" rx="9" fill="#1D4ED8"/>
+  <text x="140" y="152" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">O(1) 算术运算</text>
+  <rect x="405" y="82" width="310" height="82" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.8"/>
+  <text x="421" y="108" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#4C1D95">2. Conquer（递归求解）</text>
+  <text x="421" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#334155">递归排序 A[p..q] 与 A[q+1..r]</text>
+  <rect x="421" y="139" width="156" height="18" rx="9" fill="#6D28D9"/>
+  <text x="499" y="152" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">2T(n/2), 栈深 O(log n)</text>
+  <rect x="764" y="82" width="310" height="82" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="780" y="108" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#065F46">3. Combine（二路归并）</text>
+  <text x="780" y="130" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#334155">双指针线性合并两个已排序子序列</text>
+  <rect x="780" y="139" width="156" height="18" rx="9" fill="#047857"/>
+  <text x="858" y="152" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Θ(n) 时间, 稳定关键</text>
+  <line x1="358" y1="123" x2="401" y2="123" stroke="#64748B" stroke-width="2.2" marker-end="url(#arrow-slate)"/>
+  <line x1="717" y1="123" x2="760" y2="123" stroke="#64748B" stroke-width="2.2" marker-end="url(#arrow-slate)"/>
+  <g>
+    <rect x="28" y="198" width="520" height="214" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+    <rect x="28" y="198" width="520" height="34" rx="12" fill="#B45309"/>
+    <rect x="28" y="218" width="520" height="14" fill="#B45309"/>
+    <text x="42" y="220" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">二路归并机制与稳定性（The Merging Problem）</text>
+    <rect x="432.0" y="205" width="106.0" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.2"/>
+    <text x="485.0" y="219" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#FFFFFF">Slides 15-19</text>
+    <circle cx="44" cy="250" r="3.2" fill="#B45309"/>
+    <text x="54" y="254" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">双指针逻辑：<tspan font-weight="400" fill="#1E293B"> i, j 分别扫描有序数组 L, R，逐个取较小者写回 A</tspan></text>
+    <circle cx="44" cy="274" r="3.2" fill="#B45309"/>
+    <text x="54" y="278" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">尾部扫尾处理：<tspan font-weight="400" fill="#1E293B"> Boundary Check（安全通用）vs. Sentinel ∞（忌含 inf）</tspan></text>
+    <circle cx="44" cy="298" r="3.2" fill="#B45309"/>
+    <text x="54" y="302" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">比较次数界限：<tspan font-weight="400" fill="#1E293B"> 最少 min(n₁, n₂) 次；最多 n₁ + n₂ - 1 次</tspan></text>
+    <circle cx="44" cy="322" r="3.2" fill="#B45309"/>
+    <text x="54" y="326" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">稳定性核心：<tspan font-weight="400" fill="#1E293B"> 必须使用 L[i] &lt;= R[j] 优先取左半段元素！</tspan></text>
+    <circle cx="44" cy="346" r="3.2" fill="#DC2626"/>
+    <text x="54" y="350" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">严小于陷阱：<tspan font-weight="400" fill="#991B1B"> Slide 16 若用 &lt;，相等元素相对顺序将被颠倒</tspan></text>
+    <circle cx="44" cy="370" r="3.2" fill="#B45309"/>
+    <text x="54" y="374" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#78350F">执行顺序：<tspan font-weight="400" fill="#1E293B"> DFS 后序遍历（先左子树彻底归并，再递归右子树）</tspan></text>
+  </g>
+  <g>
+    <rect x="572" y="198" width="520" height="214" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+    <rect x="572" y="198" width="520" height="34" rx="12" fill="#1D4ED8"/>
+    <rect x="572" y="218" width="520" height="14" fill="#1D4ED8"/>
+    <text x="586" y="220" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">实现形态与存储架构对比（Space &amp; Architecture）</text>
+    <rect x="983.5" y="205" width="98.5" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.2"/>
+    <text x="1032.75" y="219" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#FFFFFF">Ex.3 &amp; Arch</text>
+    <circle cx="588" cy="250" r="3.2" fill="#1D4ED8"/>
+    <text x="598" y="254" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">Top-Down 递归：<tspan font-weight="400" fill="#1E293B"> MergeSort(A, p, r)，自然分治，栈空间 O(log n)</tspan></text>
+    <circle cx="588" cy="274" r="3.2" fill="#1D4ED8"/>
+    <text x="598" y="278" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">Bottom-Up 迭代：<tspan font-weight="400" fill="#1E293B"> width = 1, 2, 4, ... 倍增归并，无递归栈 O(1)</tspan></text>
+    <circle cx="588" cy="298" r="3.2" fill="#DC2626"/>
+    <text x="598" y="302" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">数组版归并：<tspan font-weight="400" fill="#991B1B"> 需 O(n) 辅助临时数组（非原地 In-Place）</tspan></text>
+    <circle cx="588" cy="322" r="3.2" fill="#1D4ED8"/>
+    <text x="598" y="326" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">链表版（递归）：<tspan font-weight="400" fill="#1E293B"> 快慢指针寻中点，堆空间 O(1)，栈空间 O(log n)</tspan></text>
+    <circle cx="588" cy="346" r="3.2" fill="#1D4ED8"/>
+    <text x="598" y="350" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">链表版（迭代）：<tspan font-weight="400" fill="#1E293B"> 步长倍增改指针，真正严格 O(1) 总辅助空间！</tspan></text>
+    <circle cx="588" cy="370" r="3.2" fill="#1D4ED8"/>
+    <text x="598" y="374" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">链表选型原因：<tspan font-weight="400" fill="#1E293B"> 不依赖随机下标，顺序指针操作与链表天作之合</tspan></text>
+  </g>
+  <g>
+    <rect x="28" y="434" width="520" height="218" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.8"/>
+    <rect x="28" y="434" width="520" height="34" rx="12" fill="#6D28D9"/>
+    <rect x="28" y="454" width="520" height="14" fill="#6D28D9"/>
+    <text x="42" y="456" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">数学推导与复杂度证明（Complexity Analysis）</text>
+    <rect x="432.0" y="441" width="106.0" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.2"/>
+    <text x="485.0" y="455" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#FFFFFF">Slides 23-30</text>
+    <circle cx="44" cy="486" r="3.2" fill="#6D28D9"/>
+    <text x="54" y="490" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">递推关系：<tspan font-weight="400" fill="#1E293B"> f(n) ≤ 2f(⌈n/2⌉) + O(n)，基例 f(1) = O(1)</tspan></text>
+    <circle cx="44" cy="510" r="3.2" fill="#6D28D9"/>
+    <text x="54" y="514" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">展开法 / 递归树：<tspan font-weight="400" fill="#1E293B"> 共 log₂n 层，每层合并代价均衡 c·n ⇒ Θ(n log n)</tspan></text>
+    <circle cx="44" cy="534" r="3.2" fill="#6D28D9"/>
+    <text x="54" y="538" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">去 2 的幂假设：<tspan font-weight="400" fill="#1E293B"> 取 m = 2^⌈log₂n⌉ 满足 n ≤ m &lt; 2n，由单调性证 O(n log n)</tspan></text>
+    <circle cx="44" cy="558" r="3.2" fill="#6D28D9"/>
+    <text x="54" y="562" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">数据分布不敏感：<tspan font-weight="400" fill="#1E293B"> 有序 / 逆序 / 随机 / 少唯一值均保持 Θ(n log n)</tspan></text>
+    <circle cx="44" cy="582" r="3.2" fill="#6D28D9"/>
+    <text x="54" y="586" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">已有序阵列：<tspan font-weight="400" fill="#1E293B"> 渐近阶不变（仍复制），仅比较次数减半为 ~0.5 n log₂n</tspan></text>
+    <circle cx="44" cy="606" r="3.2" fill="#6D28D9"/>
+    <text x="54" y="610" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">主定理视角：<tspan font-weight="400" fill="#1E293B"> α=2, β=2, γ=1 ⇒ log₂2 = γ（Case 2 均衡分布）</tspan></text>
+  </g>
+  <g>
+    <rect x="572" y="434" width="520" height="218" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+    <rect x="572" y="434" width="520" height="34" rx="12" fill="#047857"/>
+    <rect x="572" y="454" width="520" height="14" fill="#047857"/>
+    <text x="586" y="456" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">分治思维迁移与高频考场变式</text>
+    <rect x="961.0" y="441" width="121.0" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.2"/>
+    <text x="1021.5" y="455" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#FFFFFF">Slide 29 &amp; Var</text>
+    <circle cx="588" cy="486" r="3.2" fill="#047857"/>
+    <text x="598" y="490" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">统计逆序对：<tspan font-weight="400" fill="#1E293B"> 定义 i &lt; j 且 A[i] &gt; A[j]，暴力需 O(n²)</tspan></text>
+    <circle cx="588" cy="510" r="3.2" fill="#047857"/>
+    <text x="598" y="514" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">O(n log n) 计数：<tspan font-weight="400" fill="#1E293B"> 归并时若 L[i] &gt; R[j]，一次累加 n₁ - i 个跨界逆序对</tspan></text>
+    <circle cx="588" cy="534" r="3.2" fill="#047857"/>
+    <text x="598" y="538" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">集合交集判空：<tspan font-weight="400" fill="#1E293B"> S₁ ∩ S₂ = ∅：先各自归并排序 + 双指针扫描 O(n log n)</tspan></text>
+    <circle cx="588" cy="558" r="3.2" fill="#047857"/>
+    <text x="598" y="562" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">2-Sum 问题：<tspan font-weight="400" fill="#1E293B"> 排序后首尾双指针逼近目标值 Target，O(n log n)</tspan></text>
+    <circle cx="588" cy="582" r="3.2" fill="#047857"/>
+    <text x="598" y="586" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">归并 vs. 快排：<tspan font-weight="400" fill="#1E293B"> 归并稳居 O(n log n) 且稳定；快排原地缓存友好但最坏 O(n²)</tspan></text>
+    <circle cx="588" cy="606" r="3.2" fill="#047857"/>
+    <text x="598" y="610" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">工程调优：<tspan font-weight="400" fill="#1E293B"> 复用全局 aux[] 缓冲数组；小区间切换 Insertion Sort</tspan></text>
+  </g>
+</svg>

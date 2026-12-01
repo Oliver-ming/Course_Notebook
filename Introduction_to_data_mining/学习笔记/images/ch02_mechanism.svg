@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="520" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="480" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">L02 核心机制：数据矩阵双视角与无泄漏预处理闭环</text>
+  <text x="480" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">按列度量属性关联 vs 按行度量对象邻近；Train/Test 严格隔离防信息泄漏</text>
+
+  <!-- Left Panel: Two Directions of Data Matrix -->
+  <rect x="28" y="84" width="440" height="235" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="248" y="110" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">机制一：数据矩阵的双重读取方向</text>
+
+  <!-- Mini Matrix -->
+  <rect x="55" y="130" width="190" height="125" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="115" y="135" width="40" height="115" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <rect x="60" y="175" width="180" height="26" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="150" y="152" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">列(属性)</text>
+  <text x="85" y="192" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#B45309">行(对象)</text>
+  <text x="150" y="275" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#475569">n 个对象 × p 个属性</text>
+
+  <!-- Explanations -->
+  <rect x="260" y="130" width="190" height="58" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="272" y="150" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1D4ED8">按列对比 → 属性关系</text>
+  <text x="272" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">数值: Cov / Pearson r</text>
+  <text x="272" y="182" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">类别: 列联表 / 卡方 χ²</text>
+
+  <rect x="260" y="198" width="190" height="62" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="272" y="218" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#B45309">按行对比 → 对象邻近度</text>
+  <text x="272" y="236" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">L1/L2/L∞, Jaccard, Cosine</text>
+  <text x="272" y="251" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">KL散度, 混合类型加权距离</text>
+
+  <text x="248" y="302" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#0F172A">「最近邻」在指定表示与测度前没有意义</text>
+
+  <!-- Right Panel: Cosine vs Euclidean + KL -->
+  <rect x="492" y="84" width="440" height="235" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="712" y="110" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#6D28D9">机制二：尺度敏感性 vs 方向不变性</text>
+
+  <rect x="512" y="128" width="192" height="172" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="608" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#6D28D9">Euclidean vs Cosine</text>
+  <text x="524" y="174" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">若 B = 0.5 × A（同形状）:</text>
+  <text x="524" y="194" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#4C1D95">• cos(A, B) = 1.000</text>
+  <text x="524" y="212" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">  (仅关注方向/比例轮廓)</text>
+  <text x="524" y="234" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">• L2(A, B) &gt; 0 (可能很大)</text>
+  <text x="524" y="252" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">  (受绝对量级差主导)</text>
+  <text x="524" y="280" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#6D28D9">正数齐次缩放不变：仅 Cosine</text>
+
+  <rect x="720" y="128" width="192" height="172" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="816" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#B91C1C">KL 散度与零概率陷阱</text>
+  <text x="732" y="174" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">D_KL(P‖Q) = Σ P(x) ln(P/Q)</text>
+  <text x="732" y="196" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">• 非对称：KL(P‖Q) ≠ KL(Q‖P)</text>
+  <text x="732" y="216" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">• 不满足三角不等式</text>
+  <text x="732" y="238" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">• 若 P(x)&gt;0 且 Q(x)=0 → ∞</text>
+  <text x="732" y="258" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">  必须对未见事件做 ε 平滑</text>
+  <text x="732" y="280" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#B91C1C">  (如 ε=10⁻³ 分配给缺失项)</text>
+
+  <!-- Bottom Panel: Leakage-Free Preprocessing Pipeline -->
+  <rect x="28" y="340" width="904" height="156" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="480" y="366" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#047857">机制三：无数据泄漏（Zero-Leakage）预处理流水线</text>
+
+  <rect x="48" y="384" width="165" height="90" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.2"/>
+  <text x="130" y="408" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">1. 先切分 (Split First)</text>
+  <text x="130" y="430" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">严格隔离 Train / Val / Test</text>
+  <text x="130" y="450" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#B91C1C">严禁全表先算均值/最值</text>
+
+  <line x1="213" y1="429" x2="243" y2="429" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <rect x="247" y="384" width="215" height="90" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.2"/>
+  <text x="354" y="408" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">2. 仅在训练集拟合 (Fit on Train)</text>
+  <text x="354" y="428" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">计算：min/max、μ/σ、分箱边界、</text>
+  <text x="354" y="446" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">中位数插补值、PCA 主成分方向</text>
+  <text x="354" y="464" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#047857">例: Train [18, 26] → min=18, max=26</text>
+
+  <line x1="462" y1="429" x2="492" y2="429" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <rect x="496" y="384" width="225" height="90" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.2"/>
+  <text x="608" y="408" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">3. 原封不动变换测试集</text>
+  <text x="608" y="428" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">复用训练集参数 transform(Test)</text>
+  <text x="608" y="446" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#047857">Test=30 → (30-18)/(26-18) = 1.50</text>
+  <text x="608" y="464" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B45309">超出 [0,1] 允许存在，不自动截断！</text>
+
+  <line x1="721" y1="429" x2="751" y2="429" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <rect x="755" y="384" width="157" height="90" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.2"/>
+  <text x="833" y="408" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#047857">4. 记录与审计</text>
+  <text x="833" y="428" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• 检查信息泄漏</text>
+  <text x="833" y="446" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• 保留缺失指示符</text>
+  <text x="833" y="464" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• 版本化管线参数</text>
+</svg>

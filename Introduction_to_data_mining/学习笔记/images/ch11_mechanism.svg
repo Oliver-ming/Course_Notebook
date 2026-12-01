@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="640" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560" y="40" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#0F172A">核心机制图解：可信 RAG 四层校验流水线 &amp; 数据智能体 Observe–Plan–Act–Check</text>
+  <text x="560" y="64" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">上：RAG 索引、检索与四层输出校验（Slides 26, 35–47）  |  下：Agent 自主闭环与熔断机制（Slides 74–81）</text>
+
+  <!-- Top Section: RAG Pipeline -->
+  <rect x="36" y="84" width="1048" height="258" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="560" y="110" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#047857">A. 检索增强生成（RAG）与四层防幻觉校验</text>
+
+  <!-- Step 1: Indexing -->
+  <rect x="56" y="128" width="224" height="116" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.2"/>
+  <text x="168" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">1. 离线索引（Indexing）</text>
+  <text x="70" y="172" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• 多格式解析归一化（元素+元数据）</text>
+  <text x="70" y="192" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• 元素感知分块（保留页码/表头）</text>
+  <text x="70" y="212" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• 检索编码器映射向量入库</text>
+  <text x="70" y="232" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#1D4ED8">注：保留版本与访问权限标签</text>
+
+  <line x1="280" y1="186" x2="310" y2="186" stroke="#10B981" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Step 2: Retrieval -->
+  <rect x="314" y="128" width="224" height="116" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.2"/>
+  <text x="426" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">2. 查询检索（Retrieval）</text>
+  <text x="328" y="172" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• 同编码空间计算余弦相似度</text>
+  <text x="328" y="192" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• 权限过滤 + 召回 Top-K 片段</text>
+  <text x="328" y="212" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• 指标：Precision@K / Recall@K</text>
+  <text x="328" y="232" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#B45309">相似度高仅代表相关，不代表真值</text>
+
+  <line x1="538" y1="186" x2="568" y2="186" stroke="#10B981" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Step 3: Grounded Generation -->
+  <rect x="572" y="128" width="224" height="116" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.2"/>
+  <text x="684" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#047857">3. 依据生成（Generation）</text>
+  <text x="586" y="172" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• 分隔符隔离指令与检索片段 [P1][P2]</text>
+  <text x="586" y="192" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• 逐句绑定引用标识，禁止脑补规则</text>
+  <text x="586" y="212" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">• 缺失证据时输出 null / 显式拒答</text>
+  <text x="586" y="232" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#047857">如：10天退货超出7天标准窗，待查破损规则</text>
+
+  <line x1="796" y1="186" x2="826" y2="186" stroke="#10B981" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Step 4: 4-Layer Verification -->
+  <rect x="830" y="128" width="234" height="116" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="947" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#B91C1C">4. 四层输出校验（Verify）</text>
+  <text x="844" y="172" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">① 语法（Syntax）：JSON 可解析？</text>
+  <text x="844" y="192" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">② 模式（Schema）：字段/枚举合法？</text>
+  <text x="844" y="212" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">③ 证据（Evidence）：非空值有出处？</text>
+  <text x="844" y="232" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#7F1D1D">④ 正确性（Task）：满足真实业务语义？</text>
+
+  <!-- RAG Note -->
+  <rect x="56" y="258" width="1008" height="68" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="282" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">关键辨析：为什么需要四层独立校验？</text>
+  <text x="72" y="306" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#334155">合法的 JSON（通过①②）仍可包含编造日期（未通过③）；检索出高分片段（高 R@K）仍可能被模型曲解（未通过③④）。RAG 与生成评估必须解耦！</text>
+
+  <!-- Bottom Section: Data Agent Loop -->
+  <rect x="36" y="360" width="1048" height="248" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="560" y="386" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#B45309">B. 数据科学智能体（Data Agent）Observe–Plan–Act–Check 自主闭环</text>
+
+  <!-- Observe -->
+  <rect x="56" y="408" width="196" height="96" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="154" y="432" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">1. Observe（观察）</text>
+  <text x="70" y="456" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">读取表结构（Schema）、文件、</text>
+  <text x="70" y="474" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">样本数据与上一步报错/日志</text>
+  <text x="70" y="492" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#1D4ED8">（不把全表硬塞进 Prompt）</text>
+
+  <line x1="252" y1="456" x2="288" y2="456" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Plan -->
+  <rect x="292" y="408" width="196" height="96" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="390" y="432" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#6D28D9">2. Plan（规划）</text>
+  <text x="306" y="456" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">基于观察动态决定下一步</text>
+  <text x="306" y="474" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">操作：特征生成 / SQL / 建模</text>
+  <text x="306" y="492" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#6D28D9">（受限于工具权限边界）</text>
+
+  <line x1="488" y1="456" x2="524" y2="456" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Act -->
+  <rect x="528" y="408" width="196" height="96" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="626" y="432" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B45309">3. Act（执行）</text>
+  <text x="542" y="456" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">调用沙盒 Python / SQL 引擎</text>
+  <text x="542" y="474" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#78350F">执行确定性计算或验证集评估</text>
+  <text x="542" y="492" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#B45309">（敏感写操作需人工审批门）</text>
+
+  <line x1="724" y1="456" x2="760" y2="456" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Check -->
+  <rect x="764" y="408" width="196" height="96" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="862" y="432" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">4. Check（核验）</text>
+  <text x="778" y="456" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">检查行数、空值、除零与语义</text>
+  <text x="778" y="474" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">一致；严防开发集过拟合</text>
+  <text x="778" y="492" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#047857">（通过则交付，否则回环）</text>
+
+  <!-- Loop back arrow -->
+  <path d="M 862 504 L 862 528 L 154 528 L 154 508" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <text x="508" y="544" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">未通过检查且未达上限 → 携带新观察进入下一轮迭代</text>
+
+  <!-- Stop / Exit Box -->
+  <rect x="974" y="408" width="90" height="96" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="1019" y="436" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#B91C1C">停止规则</text>
+  <text x="1019" y="458" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#7F1D1D">① 检查全通过</text>
+  <text x="1019" y="476" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#7F1D1D">② 预算耗尽</text>
+  <text x="1019" y="494" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" fill="#7F1D1D">③ 报错未解</text>
+
+  <line x1="960" y1="456" x2="972" y2="456" stroke="#EF4444" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+  <!-- Bottom note -->
+  <rect x="56" y="558" width="1008" height="36" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="560" y="581" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#334155">固定工作流（Workflow）按预设顺序执行，适合常规任务；智能体（Agent）根据运行时观察动态决策，但必须配套权限隔离、可复现日志与四维评估。</text>
+</svg>

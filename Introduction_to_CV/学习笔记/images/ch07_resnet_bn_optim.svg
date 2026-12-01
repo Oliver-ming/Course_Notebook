@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="100%">
+  <title>第7课 核心机制图：ResNet 残差梯度 · BatchNorm · Adam 偏差修正</title>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="600" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#0F172A">核心机制：ResNet 梯度直通（左）· BatchNorm 模态切换（中）· Adam 修正（右）</text>
+  <rect x="26" y="58" width="342" height="516" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="197" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#047857">A. ResNet 残差块 H(x) = F(x) + x</text>
+  <rect x="145" y="104" width="104" height="32" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="197" y="125" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#065F46">ReLU(H(x))</text>
+  <circle cx="197" cy="176" r="18" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <text x="197" y="182" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="18" font-weight="800" fill="#B45309">+</text>
+  <rect x="85" y="218" width="110" height="34" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="140" y="239" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1E3A8A">3×3 Conv + BN</text>
+  <rect x="85" y="268" width="110" height="28" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="140" y="286" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#4C1D95">ReLU</text>
+  <rect x="85" y="312" width="110" height="34" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="140" y="333" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1E3A8A">3×3 Conv + BN</text>
+  <rect x="160" y="372" width="74" height="28" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="197" y="390" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#334155">输入 x</text>
+  <line x1="197" y1="372" x2="140" y2="349" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="140" y1="312" x2="140" y2="299" stroke="#3B82F6" stroke-width="1.8"/>
+  <line x1="140" y1="268" x2="140" y2="255" stroke="#3B82F6" stroke-width="1.8"/>
+  <line x1="140" y1="218" x2="180" y2="186" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M 234 386 L 285 386 L 285 176 L 219 176" fill="none" stroke="#10B981" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <text x="294" y="280" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#047857">恒等跳连</text>
+  <text x="294" y="298" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#065F46">+ x</text>
+  <line x1="197" y1="158" x2="197" y2="140" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="42" y="418" width="310" height="140" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="56" y="442" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#047857">反向梯度直通公式 (期末单选 #7)</text>
+  <text x="56" y="464" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• ∂L/∂x = (∂L/∂H) · (1 + ∂F/∂x)</text>
+  <text x="56" y="484" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 即使深层 ∂F/∂x 很小，常数项 1</text>
+  <text x="56" y="504" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">  仍把上游梯度无损回传到浅层</text>
+  <text x="56" y="524" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 若需恒等映射，令 F(x)→0 远比</text>
+  <text x="56" y="544" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">  堆叠非线性层直接拟合 x 容易得多</text>
+  <rect x="389" y="58" width="342" height="516" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="560" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#1D4ED8">B. Batch Normalization 模态对比</text>
+  <rect x="405" y="102" width="310" height="168" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="419" y="126" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">训练模式 (model.train())</text>
+  <text x="419" y="148" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">1. 批均值: μ_B = (1/N) Σ x_i  (沿 Batch 维)</text>
+  <text x="419" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">2. 批方差: σ_B^2 = (1/N) Σ (x_i - μ_B)^2</text>
+  <text x="419" y="188" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">3. 归一化: x_hat = (x - μ_B) / sqrt(σ_B^2 + ε)</text>
+  <text x="419" y="208" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">4. 仿射恢复: y = γ · x_hat + β  (可学参数)</text>
+  <text x="419" y="228" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">5. 更新全局统计: running ← α·running + (1-α)·B</text>
+  <text x="419" y="248" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">   (注: Lab 7 α=0.9; PyTorch 记作 1-0.1)</text>
+  <rect x="405" y="286" width="310" height="138" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="419" y="310" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#047857">测试模式 (model.eval())</text>
+  <text x="419" y="332" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 推理可能只有单张图像 (N=1)，不能算批方差！</text>
+  <text x="419" y="352" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 冻结使用 running_mean, running_var：</text>
+  <text x="419" y="372" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">  y = γ·(x - μ_run)/sqrt(σ_run^2 + ε) + β</text>
+  <text x="419" y="392" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 此时 BN 退化为纯线性算子，可与上一层</text>
+  <text x="419" y="412" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">  Conv/FC 权重融合以实现零额外推理开销</text>
+  <rect x="405" y="440" width="310" height="118" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="419" y="464" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B45309">常见误区辨析 (期末多选 #10)</text>
+  <text x="419" y="486" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 不会“消除初始化的必要性”，不良初始化仍坏</text>
+  <text x="419" y="506" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 若学得 γ = σ, β = μ，可精确恢复恒等映射</text>
+  <text x="419" y="526" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#78350F">• 平滑损失地形 (Santurkar 2018)，允许更大学习率</text>
+  <rect x="752" y="58" width="342" height="516" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="923" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#B45309">C. 优化器与 Adam 偏差修正</text>
+  <rect x="768" y="102" width="310" height="138" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="782" y="126" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B91C1C">病态条件数与 Adam(almost) 爆炸</text>
+  <text x="782" y="148" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 高条件数山谷：SGD 在陡峭方向震荡、平坦缓慢</text>
+  <text x="782" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 若不做偏差修正 (m0=0, v0=0, β2=0.999)：</text>
+  <text x="782" y="188" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">  t=1 时 v1 = 0.001·g^2 极小 → 步长 g/sqrt(v1)</text>
+  <text x="782" y="208" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">  ≈ 31.6 倍放大！第一步权重剧烈震荡发散</text>
+  <rect x="768" y="256" width="310" height="168" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="782" y="280" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#6D28D9">完整 Adam 五步公式 (Lab 7 Part 2)</text>
+  <text x="782" y="302" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">1. m_t = β1·m_{t-1} + (1 - β1)·g_t  (动量)</text>
+  <text x="782" y="322" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">2. v_t = β2·v_{t-1} + (1 - β2)·g_t^2 (自适应)</text>
+  <text x="782" y="342" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">3. m_hat = m_t / (1 - β1^t)  (一阶偏差修正)</text>
+  <text x="782" y="362" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">4. v_hat = v_t / (1 - β2^t)  (二阶偏差修正)</text>
+  <text x="782" y="382" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">5. w ← w - lr · m_hat / (sqrt(v_hat) + ε)</text>
+  <text x="782" y="402" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">   默认：β1=0.9, β2=0.999, ε=1e-7/1e-8</text>
+  <rect x="768" y="440" width="310" height="118" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="782" y="464" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#047857">Inverted Dropout 对比 (Lab 7 Part 3)</text>
+  <text x="782" y="486" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 课件 p76：测试时乘保留率 p（易与丢弃率混淆）</text>
+  <text x="782" y="506" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 现代/Lab 7 做法：训练乘 mask / p，测试恒等</text>
+  <text x="782" y="526" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#065F46">• 保证 E[out_train] = out_test，部署无需改图</text>
+</svg>

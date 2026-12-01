@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="480" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0F172A">L04 高级模式挖掘：广义关联、约束下推、序列与图模式</text>
+  <text x="480" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#475569">Part 1 拓展模式语义与约束剪枝 ｜ Part 2 攻克有序序列与复杂图同构</text>
+
+  <!-- Part 1 Left: Multi-level, Multi-dim, Rare & Negative -->
+  <rect x="28" y="84" width="440" height="205" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="248" y="110" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">1. 多层 / 多维 / 稀有与负相关模式</text>
+  <text x="46" y="136" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 多层关联：概念层次（milk → 2% milk），支持度逐层递减（Level-reduced）</text>
+  <text x="56" y="156" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">  祖先冗余剪枝：若后代规则支持度/置信度接近祖先预期，剪去后代规则</text>
+  <text x="46" y="180" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 多维关联：维间 (Inter-dim，无重复谓词) vs 混合维 (Hybrid，有重复谓词)</text>
+  <text x="46" y="204" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 稀有模式：按组自定义分组最小支持度（如奢侈品 0.05% vs 日用品 5%）</text>
+  <text x="46" y="228" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#1E3A8A">• 负相关模式：支持度乘积 s(A∪B) ≪ s(A)s(B) 受零事务 d 影响会反转！</text>
+  <text x="56" y="248" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#047857">  → 必须使用零不变测度：Kulc(A,B) = ½[P(B|A)+P(A|B)] &lt; ε</text>
+  <text x="56" y="268" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#1E3A8A">  （在 N=200 与 N=20,000 下保持严格不变）</text>
+
+  <!-- Part 1 Right: Constraint-based Mining -->
+  <rect x="492" y="84" width="440" height="205" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="712" y="110" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B45309">2. 基于约束的模式挖掘（五大约束性质）</text>
+  <text x="510" y="136" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 反单调 (Anti-monotone)：失败继承给超集 → 终止分支（sum(price)≤v）</text>
+  <text x="510" y="158" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 单调 (Monotone)：满足继承给超集 → 后续无需再检验（sum(price)≥v）</text>
+  <text x="510" y="180" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 简明 (Succinct)：直接操作数据即可精确强制（含项 i、min(price)≤v）</text>
+  <text x="510" y="202" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 可转换 (Convertible)：按特定项序增长变为(反)单调（avg(profit)&gt;20）</text>
+  <text x="510" y="224" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">  ⚠ 仅适用于前缀增长，不可直接用于 Apriori 全子集剪枝！</text>
+  <text x="510" y="248" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#78350F">• 数据反单调 (Data anti-monotone)：事务 t 无法支持任何满足扩展则剪去 t</text>
+  <text x="510" y="268" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B45309">  （支持度剪枝与约束剪枝在投影库中递归互相促进）</text>
+
+  <!-- Part 2 Left: Sequential Pattern Mining -->
+  <rect x="28" y="308" width="440" height="208" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="248" y="334" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#047857">3. 序列模式挖掘 (Sequential Patterns)</text>
+  <text x="46" y="360" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 序列表示：事件间有序 ⟨a (bc) d⟩，事件内无序；长度 = 总项数</text>
+  <text x="46" y="382" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#065F46">• 支持度计数：按 SID 计数（同一 SID 出现多次也仅计 1 次）</text>
+  <text x="46" y="406" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#047857">• GSP (水平 BFS)：m 个频繁项生成 m² + m(m−1)/2 个 2-序列候选</text>
+  <text x="56" y="426" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">缺陷：多次全库扫描 + 产生大量库中不存在的候选</text>
+  <text x="46" y="450" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#047857">• PrefixSpan (前缀投影 DFS)：</text>
+  <text x="56" y="470" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#065F46">仅投影前缀之后的后缀（Suffix），局部统计扩展项，免全局候选</text>
+  <text x="56" y="494" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#047857">核心区别：序列 ⟨A B⟩ ≠ ⟨B A⟩，而项集 {A,B} = {B,A}</text>
+
+  <!-- Part 2 Right: Subgraph Pattern Mining -->
+  <rect x="492" y="308" width="440" height="208" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="712" y="334" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#6D28D9">4. 频繁子图挖掘 (Subgraph Patterns)</text>
+  <text x="510" y="360" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 支持度：包含子图 g 的图数量 |Dg|/|D|（非单图内嵌入次数）</text>
+  <text x="510" y="382" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#4C1D95">• 两大核心难点：子图同构判定 (NP-complete) + 重复候选爆炸</text>
+  <text x="510" y="406" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#6D28D9">• Apriori 类：AGM (顶点增长) vs FSG (边增长，重复更少)</text>
+  <text x="510" y="430" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#6D28D9">• gSpan (深度优先模式增长)：</text>
+  <text x="520" y="450" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">1) 最小 DFS 编码 (Canonical DFS Code) 唯一标识同构类</text>
+  <text x="520" y="470" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" fill="#4C1D95">2) 右最路径扩展（前向加点 / 后向成环）保证完备且抑重</text>
+  <text x="510" y="494" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#6D28D9">• CloseGraph：发生级等价扩展实现早停，直接挖闭频繁子图</text>
+</svg>

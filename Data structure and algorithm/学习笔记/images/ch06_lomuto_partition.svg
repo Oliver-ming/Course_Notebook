@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="1120" height="650" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560.0" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="19" font-weight="800" fill="#0F172A">First-Element Lomuto 原地划分：循环不变式与双分支演进（Slide 34）</text>
+  <text x="560.0" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#64748B">Partition(A, p, q)：以首元素 A[p] = x 为枢轴，单向扫描 j = p+1 .. q，时间 O(n)，额外空间 O(1)</text>
+  <rect x="30" y="84" width="1060" height="196" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="52" y="112" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="800" fill="#0F172A">1. 循环不变式（Loop Invariant）：每次 for 迭代前 A[p..q] 严格划分为四大连续区域</text>
+  <rect x="65" y="150" width="95" height="54" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <text x="112.5" y="175" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="800" fill="#78350F">x = A[p]</text>
+  <text x="112.5" y="194" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#B45309">Pivot 枢轴</text>
+  <rect x="160" y="150" width="260" height="54" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="290.0" y="175" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="800" fill="#065F46">&lt; x</text>
+  <text x="290.0" y="194" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#047857">A[p+1 .. i] 严格小于区</text>
+  <rect x="420" y="150" width="295" height="54" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="567.5" y="175" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="800" fill="#1E3A8A">&gt;= x</text>
+  <text x="567.5" y="194" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#1D4ED8">A[i+1 .. j-1] 大于等于区</text>
+  <rect x="715" y="150" width="70" height="54" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="750.0" y="175" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="800" fill="#4C1D95">A[j]</text>
+  <text x="750.0" y="194" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#6D28D9">当前考察</text>
+  <rect x="785" y="150" width="270" height="54" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+  <text x="920.0" y="175" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="800" fill="#334155">? (未探索)</text>
+  <text x="920.0" y="194" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#64748B">A[j+1 .. q] 未知区</text>
+  <line x1="112" y1="132" x2="112" y2="148" stroke="#B45309" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <rect x="94" y="110" width="36" height="20" rx="6" fill="#B45309"/>
+  <text x="112" y="124" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">p</text>
+  <text x="182" y="222" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">p+1</text>
+  <line x1="398" y1="132" x2="398" y2="148" stroke="#047857" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <rect x="380" y="110" width="36" height="20" rx="6" fill="#047857"/>
+  <text x="398" y="124" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">i</text>
+  <text x="445" y="222" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">i+1</text>
+  <text x="692" y="222" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">j-1</text>
+  <line x1="750" y1="132" x2="750" y2="148" stroke="#6D28D9" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <rect x="732" y="110" width="36" height="20" rx="6" fill="#6D28D9"/>
+  <text x="750" y="124" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">j</text>
+  <line x1="1035" y1="132" x2="1035" y2="148" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <rect x="1017" y="110" width="36" height="20" rx="6" fill="#475569"/>
+  <text x="1035" y="124" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#FFFFFF">q</text>
+  <text x="52" y="266" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" fill="#475569">边界注记：初始 i = p（小于区为空），j 从 p+1 扫至 q；若全数组均 ≥ x，则 i 始终停在 p。</text>
+  <rect x="30" y="298" width="516" height="172" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="50" y="326" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="800" fill="#1E3A8A">2A. 分支一：若 A[j] &gt;= x（不满足 &lt; x）</text>
+  <text x="50" y="350" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E40AF">无需任何交换！直接右移 j 指针，A[j] 自然并入蓝色 &gt;= x 区域。</text>
+  <rect x="52" y="372" width="60" height="38" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="82" y="396" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#78350F">x</text>
+  <rect x="112" y="372" width="110" height="38" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="167" y="396" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#065F46">&lt; x</text>
+  <rect x="222" y="372" width="180" height="38" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="312" y="396" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1E3A8A">&gt;= x (扩张 +1)</text>
+  <rect x="402" y="372" width="120" height="38" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="462" y="396" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#475569">?</text>
+  <text x="212" y="434" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">i 不动</text>
+  <path d="M 384 422 L 444 422" fill="none" stroke="#6D28D9" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <text x="414" y="438" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6D28D9">j → j+1</text>
+  <rect x="574" y="298" width="516" height="172" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="594" y="326" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="800" fill="#065F46">2B. 分支二：若 A[j] &lt; x（核心交换动作）</text>
+  <text x="594" y="350" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#047857">先令 i += 1（指向 &gt;= x 区首元素），再 swap(A[i], A[j])！</text>
+  <rect x="596" y="372" width="55" height="38" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="623" y="396" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#78350F">x</text>
+  <rect x="651" y="372" width="95" height="38" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="698" y="396" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#065F46">&lt; x</text>
+  <rect x="746" y="372" width="52" height="38" fill="#FEE2E2" stroke="#EF4444" stroke-width="2"/>
+  <text x="772" y="396" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="800" fill="#991B1B">A[i]</text>
+  <rect x="798" y="372" width="92" height="38" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="844" y="396" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1E3A8A">&gt;= x</text>
+  <rect x="890" y="372" width="52" height="38" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="916" y="396" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="800" fill="#78350F">A[j]</text>
+  <rect x="942" y="372" width="124" height="38" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="1004" y="396" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#475569">?</text>
+  <path d="M 772 412 C 795 440, 893 440, 916 412" fill="none" stroke="#DC2626" stroke-width="2" marker-start="url(#arrow-red)" marker-end="url(#arrow-red)"/>
+  <text x="844" y="448" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#B91C1C">i += 1; swap(A[i], A[j])</text>
+  <rect x="30" y="488" width="1060" height="140" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="52" y="516" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14.5" font-weight="800" fill="#78350F">3. 循环结束（j = q + 1，未知区清空）与枢轴最终归位：exchange A[p] &lt;-&gt; A[i]; return i</text>
+  <rect x="52" y="538" width="64" height="44" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="84" y="565" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#78350F">x</text>
+  <rect x="116" y="538" width="144" height="44" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="188" y="565" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#065F46">&lt; x</text>
+  <rect x="260" y="538" width="64" height="44" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
+  <text x="292" y="565" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="800" fill="#065F46">A[i]</text>
+  <rect x="324" y="538" width="176" height="44" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="412" y="565" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1E3A8A">&gt;= x (至 q)</text>
+  <path d="M 84 584 C 115 616, 261 616, 292 584" fill="none" stroke="#B45309" stroke-width="2" marker-start="url(#arrow-amber)" marker-end="url(#arrow-amber)"/>
+  <text x="188" y="618" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#92400E">swap(A[p], A[i])</text>
+  <line x1="514" y1="560" x2="564" y2="560" stroke="#64748B" stroke-width="2.4" marker-end="url(#arrow-slate)"/>
+  <rect x="580" y="538" width="212" height="44" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="686" y="565" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#065F46">A[p .. i-1] 全 &lt; x</text>
+  <rect x="792" y="538" width="84" height="44" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+  <text x="834" y="565" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#FFFFFF">x @ i</text>
+  <rect x="876" y="538" width="192" height="44" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  <text x="972" y="565" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1E3A8A">A[i+1 .. q] 全 &gt;= x</text>
+  <text x="834" y="606" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#B45309">枢轴 x 永久落在最终排序下标 i（破坏稳定性提醒：跨距交换打乱相等元素顺序）</text>
+</svg>

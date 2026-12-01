@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1120" height="760" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="560.0" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#0F172A">第 1 课：课程导论、ADT 与数组知识脉络</text>
+  <text x="560.0" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#64748B">UFUG 2602 · 从计算问题到抽象数据类型（ADT）与底层数组内存模型</text>
+  <rect x="40" y="88" width="280" height="108" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 40 122 L 40 100 Q 40 88 52 88 L 308 88 Q 320 88 320 100 L 320 122 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="180.0" y="110.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">1. 计算问题 (Problem)</text>
+  <text x="180" y="146" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#1E3A8A">形式化定义输入规范与期望输出</text>
+  <text x="180" y="170" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">目标：寻找正确且高效的求解过程</text>
+  <line x1="320" y1="142" x2="372" y2="142" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <rect x="376" y="88" width="340" height="108" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 376 122 L 376 100 Q 376 88 388 88 L 704 88 Q 716 88 716 100 L 716 122 Z" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="546.0" y="110.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#6D28D9">2. 算法 (Algorithm: 5 大准则)</text>
+  <text x="546" y="146" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#4C1D95">输入(≥0) · 输出(≥1) · 确定性 · 有穷性 · 可行性</text>
+  <text x="546" y="170" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">独立于语言；程序 = 算法在某语言中的实现</text>
+  <line x1="716" y1="142" x2="768" y2="142" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+  <rect x="772" y="88" width="308" height="108" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 772 122 L 772 100 Q 772 88 784 88 L 1068 88 Q 1080 88 1080 100 L 1080 122 Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="926.0" y="110.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B45309">3. 计算模型 (RAM Model)</text>
+  <text x="926" y="146" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#78350F">Load / Compute / Store (每步耗时 1 单位)</text>
+  <text x="926" y="170" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#475569">时间 = 基本操作总数 · 空间 = 内存单元总数</text>
+  <line x1="546" y1="196" x2="546" y2="232" stroke="#64748B" stroke-width="2.2" marker-end="url(#arrow-slate)"/>
+  <rect x="40" y="236" width="1040" height="200" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="62" y="264" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F172A">数据抽象的逐层演进（Data Abstraction Pipeline）</text>
+  <rect x="855" y="246" width="205" height="24" rx="12.0" fill="#D1FAE5" stroke="#10B981" stroke-width="1"/>
+  <text x="957.5" y="262.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#047857">核心等式: DS + Ops = Data Type</text>
+  <rect x="62" y="286" width="205" height="128" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <path d="M 62 318 L 62 298 Q 62 286 74 286 L 255 286 Q 267 286 267 298 L 267 318 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="164.5" y="307.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">基本数据类型</text>
+  <text x="164.5" y="340" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#475569">Basic Data Type</text>
+  <text x="164.5" y="364" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#1E293B">int, float, char</text>
+  <text x="164.5" y="390" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">语言原生提供，隐藏底层电路</text>
+  <line x1="267" y1="350" x2="305" y2="350" stroke="#64748B" stroke-width="2.0" marker-end="url(#arrow-slate)"/>
+  <rect x="309" y="286" width="215" height="128" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <path d="M 309 318 L 309 298 Q 309 286 321 286 L 512 286 Q 524 286 524 298 L 524 318 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="416.5" y="307.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">数据结构 (DS)</text>
+  <text x="416.5" y="340" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#1E3A8A">逻辑组织数据字段</text>
+  <text x="416.5" y="364" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#1D4ED8">如 Student(name, id)</text>
+  <text x="416.5" y="390" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">注意：数据结构 ≠ 数据类型</text>
+  <line x1="524" y1="350" x2="562" y2="350" stroke="#2563EB" stroke-width="2.0" marker-end="url(#arrow-blue)"/>
+  <text x="543" y="336" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1D4ED8">+Ops</text>
+  <rect x="566" y="286" width="225" height="128" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <path d="M 566 318 L 566 298 Q 566 286 578 286 L 779 286 Q 791 286 791 298 L 791 318 Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="678.5" y="307.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B45309">用户自定义类型 (UDDT)</text>
+  <text x="678.5" y="340" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#78350F">class 封装属性与方法</text>
+  <text x="678.5" y="364" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#B45309">_attr / __attr 信息隐藏</text>
+  <text x="678.5" y="390" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#64748B">防止外部硬编码依赖内部表示</text>
+  <line x1="791" y1="350" x2="829" y2="350" stroke="#059669" stroke-width="2.0" marker-end="url(#arrow-emerald)"/>
+  <text x="810" y="336" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#047857">封装</text>
+  <rect x="833" y="286" width="225" height="128" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <path d="M 833 318 L 833 298 Q 833 286 845 286 L 1046 286 Q 1058 286 1058 298 L 1058 318 Z" fill="#D1FAE5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="945.5" y="307.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">抽象数据类型 (ADT)</text>
+  <text x="945.5" y="338" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#065F46">规定 What · 隐藏 How</text>
+  <text x="945.5" y="363" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#047857">两处分离 (Two Separations):</text>
+  <text x="945.5" y="384" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#065F46">① 值与表示分离 ② 操作与实现分离</text>
+  <text x="945.5" y="403" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#334155">效率 = 数据结构 + 算法实现</text>
+  <line x1="546" y1="436" x2="546" y2="448" stroke="#64748B" stroke-width="2.0"/>
+  <rect x="430" y="446" width="232" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="546.0" y="461.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#475569">基于数组的序列 (Array-Based)</text>
+  <line x1="546" y1="468" x2="546" y2="476" stroke="#64748B" stroke-width="2.0"/>
+  <line x1="200" y1="476" x2="906" y2="476" stroke="#64748B" stroke-width="2.0"/>
+  <line x1="200" y1="476" x2="200" y2="488" stroke="#2563EB" stroke-width="2.0" marker-end="url(#arrow-blue)"/>
+  <line x1="546" y1="476" x2="546" y2="488" stroke="#059669" stroke-width="2.0" marker-end="url(#arrow-emerald)"/>
+  <line x1="906" y1="476" x2="906" y2="488" stroke="#DC2626" stroke-width="2.0" marker-end="url(#arrow-rose)"/>
+  <rect x="40" y="488" width="326" height="240" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 40 526 L 40 500 Q 40 488 52 488 L 354 488 Q 366 488 366 500 L 366 526 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="203.0" y="512.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">底层数组 (Low-level Array)</text>
+  <text x="58" y="550" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#1E3A8A">• 物理特征：连续内存 + 等长单元 (cellsize)</text>
+  <text x="58" y="578" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#1E3A8A">• 随机访问地址公式（严格 O(1)）：</text>
+  <rect x="58" y="590" width="290" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="203" y="613" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">Address(k) = start + cellsize × k</text>
+  <text x="58" y="650" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">• Python list 存 8 字节对象引用指针，</text>
+  <text x="68" y="670" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">因此混装异构对象仍能 O(1) 索引</text>
+  <rect x="58" y="686" width="130" height="24" rx="12.0" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+  <text x="123.0" y="702.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1D4ED8">随机访问: O(1)</text>
+  <rect x="198" y="686" width="146" height="24" rx="12.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="271.0" y="702.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">tuple/str: 不可变</text>
+  <rect x="386" y="488" width="336" height="240" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 386 526 L 386 500 Q 386 488 398 488 L 710 488 Q 722 488 722 500 L 722 526 Z" fill="#D1FAE5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="554.0" y="512.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">动态数组 (Dynamic Array)</text>
+  <text x="404" y="550" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#065F46">• 空间换时间：预留 capacity &gt; 当前长度 n</text>
+  <text x="404" y="578" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#065F46">• 满载倍增扩容 (2 × capacity) 四步曲：</text>
+  <text x="414" y="602" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">① 申请新数组 B  ② 拷贝 A[0..n-1]→B</text>
+  <text x="414" y="624" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#334155">③ 切换引用 A=B  ④ 写入新元素 n+=1</text>
+  <text x="404" y="652" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#047857">• 缩容防抖：n ≤ cap//4 时减半为 cap//2</text>
+  <rect x="404" y="686" width="145" height="24" rx="12.0" fill="#D1FAE5" stroke="#10B981" stroke-width="1"/>
+  <text x="476.5" y="702.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#047857">append: 均摊 O(1)</text>
+  <rect x="558" y="686" width="146" height="24" rx="12.0" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="631.0" y="702.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B45309">插删头/中: Θ(n)</text>
+  <rect x="742" y="488" width="338" height="240" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 742 526 L 742 500 Q 742 488 754 488 L 1068 488 Q 1080 488 1080 500 L 1080 526 Z" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="911.0" y="512.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B91C1C">多维数组与常见陷阱 (2D Matrix)</text>
+  <text x="760" y="550" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#7F1D1D">• 连续内存映射：行主序 (i·C + j) / 列主序</text>
+  <text x="760" y="578" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#B91C1C">• 致命浅拷贝陷阱：</text>
+  <text x="770" y="602" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#991B1B">❌ [[0]*c]*r : r 个槽位共享同一行引用</text>
+  <text x="770" y="624" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#047857">✅ [[0]*c for _ in range(r)] : 独立行</text>
+  <text x="760" y="652" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#334155">• N×N 井字棋泛化判定：主 i=j / 副 i+j=N-1</text>
+  <rect x="760" y="686" width="150" height="24" rx="12.0" fill="#FEE2E2" stroke="#EF4444" stroke-width="1"/>
+  <text x="835.0" y="702.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">is_win: Θ(N²)</text>
+  <rect x="918" y="686" width="144" height="24" rx="12.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="990.0" y="702.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#475569">额外空间: O(1)</text>
+</svg>

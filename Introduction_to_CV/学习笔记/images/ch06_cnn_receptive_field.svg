@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="100%">
+  <title>第6课 核心机制图：CNN 参数计算与多层感受野扩展</title>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="600" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="560" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#0F172A">核心机制：3D 卷积体积与参数计算（左）· 堆叠感受野扩展（右）</text>
+  <rect x="28" y="58" width="522" height="516" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="289" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#1D4ED8">A. 卷积张量形状、空间公式与参数量（含偏置）</text>
+  <rect x="58" y="118" width="100" height="120" rx="4" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <polygon points="58,118 82,102 182,102 158,118" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.5"/>
+  <polygon points="158,118 182,102 182,222 158,238" fill="#BFDBFE" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="108" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1E3A8A">输入特征体</text>
+  <text x="108" y="196" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1D4ED8">32 × 32 × 3</text>
+  <rect x="225" y="145" width="46" height="46" rx="4" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <polygon points="225,145 243,133 289,133 271,145" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+  <polygon points="271,145 289,133 289,179 271,191" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="255" y="216" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#B45309">单个卷积核</text>
+  <text x="255" y="233" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#78350F">3×3×3 (+1b)</text>
+  <rect x="355" y="118" width="90" height="120" rx="4" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <polygon points="355,118 395,96 485,96 445,118" fill="#D1FAE5" stroke="#10B981" stroke-width="1.5"/>
+  <polygon points="445,118 485,96 485,216 445,238" fill="#A7F3D0" stroke="#10B981" stroke-width="1.5"/>
+  <text x="400" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#065F46">输出特征图</text>
+  <text x="400" y="196" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#047857">32 × 32 × 16</text>
+  <line x1="186" y1="168" x2="220" y2="168" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="295" y1="168" x2="350" y2="168" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="48" y="260" width="482" height="138" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="62" y="284" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">2025 期末计算第 2 题标准推导（32×32×3, 16个 3×3, S=1, P=1）</text>
+  <text x="62" y="306" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 空间输出尺寸：H_out = W_out = (32 + 2×1 - 3)/1 + 1 = 32</text>
+  <text x="62" y="326" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 输出张量维度：32 × 32 × 16 （Channels = 卷积核个数 C_out = 16）</text>
+  <text x="62" y="346" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 单核参数量：3 × 3 × 3 (权重) + 1 (偏置) = 28</text>
+  <text x="62" y="366" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#1E3A8A">• 本层总参数：16 × (3 × 3 × 3 + 1) = 16 × 28 = 448</text>
+  <rect x="48" y="416" width="482" height="138" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="62" y="440" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#B91C1C">原课件致命笔误勘误 + 常见考场丢分点</text>
+  <text x="62" y="462" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 课件 p84-85 勘误：5 × 5 × 3 错算成了 45！正确值应为 75（含偏置 76）</text>
+  <text x="62" y="482" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 漏加偏置：每个输出通道共享 1 个标量偏置 b，故总参数必加 C_out</text>
+  <text x="62" y="502" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• 错乘空间面积：参数量只与核尺寸 F、通道数 C_in/C_out 有关，与 H, W 无关</text>
+  <text x="62" y="522" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#7F1D1D">• PyTorch 验证：nn.Conv2d(3, 16, 3, 1, 1) 参数 numel() 之和 = 448</text>
+  <rect x="570" y="58" width="522" height="516" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="831" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#6D28D9">B. 感受野逐层扩展：三层 3×3 (S=1) = 7×7（期末单选 #8）</text>
+  <rect x="760" y="108" width="30" height="30" rx="4" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+  <text x="775" y="128" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#B91C1C">y</text>
+  <text x="810" y="128" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#B91C1C">Layer 3 输出 (1×1) · RF = 7×7</text>
+  <rect x="730" y="182" width="28" height="28" rx="3" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <rect x="760" y="182" width="28" height="28" rx="3" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <rect x="790" y="182" width="28" height="28" rx="3" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="835" y="200" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#B45309">Layer 2 (3×3) · 累计 RF = 3×3</text>
+  <rect x="700" y="256" width="28" height="28" rx="3" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <rect x="730" y="256" width="28" height="28" rx="3" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <rect x="760" y="256" width="28" height="28" rx="3" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <rect x="790" y="256" width="28" height="28" rx="3" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <rect x="820" y="256" width="28" height="28" rx="3" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="865" y="274" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#047857">Layer 1 (5×5) · 累计 RF = 5×5</text>
+  <rect x="670" y="330" width="28" height="28" rx="3" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <rect x="700" y="330" width="28" height="28" rx="3" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <rect x="730" y="330" width="28" height="28" rx="3" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <rect x="760" y="330" width="28" height="28" rx="3" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <rect x="790" y="330" width="28" height="28" rx="3" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <rect x="820" y="330" width="28" height="28" rx="3" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <rect x="850" y="330" width="28" height="28" rx="3" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="892" y="348" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1D4ED8">原始输入 (7×7 窗口)</text>
+  <line x1="760" y1="138" x2="730" y2="182" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="790" y1="138" x2="818" y2="182" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="730" y1="210" x2="700" y2="256" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="818" y1="210" x2="848" y2="256" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="700" y1="284" x2="670" y2="330" stroke="#10B981" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="848" y1="284" x2="878" y2="330" stroke="#10B981" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <rect x="590" y="384" width="482" height="170" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="604" y="408" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#6D28D9">VGG 核心洞察：为什么用 3 个 3×3 替代 1 个 7×7？(Week 7 p24)</text>
+  <text x="604" y="430" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 等效感受野一致：1 + 3×(3-1) = 7，两方案看到相同的 7×7 空间范围</text>
+  <text x="604" y="450" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 非线性表达更强：3 层结构穿插 3 次 ReLU，而单层 7×7 只有 1 次 ReLU</text>
+  <text x="604" y="470" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">• 参数量暴减（设输入输出均 C 通道）：</text>
+  <text x="604" y="490" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">   - 三层 3×3：3 × (3×3×C×C) = 27 C^2 参数（不含偏置）</text>
+  <text x="604" y="510" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" fill="#4C1D95">   - 单层 7×7：1 × (7×7×C×C) = 49 C^2 参数 → 节省 44.9% 参数与算力！</text>
+</svg>

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 730" width="100%">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1120" height="730" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="560.0" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#0F172A">第 2 课：渐近复杂度与搜索知识脉络</text>
+  <text x="560.0" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="13" fill="#64748B">UFUG 2602 · 从实际算法问题到理论分析框架、五大渐近记号与函数增长率层级</text>
+  <rect x="36" y="84" width="1048" height="186" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="58" y="112" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#0F172A">一、算法效率分析方法论（Algorithm Analysis Pipeline）</text>
+  <rect x="56" y="130" width="180" height="122" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <path d="M 56 160 L 56 142 Q 56 130 68 130 L 224 130 Q 236 130 236 142 L 236 160 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="146.0" y="150.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">1. 算法问题</text>
+  <text x="146.0" y="182" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#1E3A8A">查找 / 排序 / 前缀平均</text>
+  <text x="146.0" y="206" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#334155">效率表示为输入规模 n</text>
+  <text x="146.0" y="228" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">的函数（位数或元素数）</text>
+  <line x1="236" y1="191" x2="258" y2="191" stroke="#64748B" stroke-width="2.0" marker-end="url(#arrow-slate)"/>
+  <rect x="260" y="130" width="180" height="122" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <path d="M 260 160 L 260 142 Q 260 130 272 130 L 428 130 Q 440 130 440 142 L 440 160 Z" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="350.0" y="150.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#6D28D9">2. 实验 vs 理论</text>
+  <text x="350.0" y="182" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#4C1D95">实验：受限于样本与环境</text>
+  <text x="350.0" y="206" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#334155">理论：基于伪代码分析</text>
+  <text x="350.0" y="228" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">覆盖全输入且独立于硬件</text>
+  <line x1="440" y1="191" x2="462" y2="191" stroke="#64748B" stroke-width="2.0" marker-end="url(#arrow-slate)"/>
+  <rect x="464" y="130" width="180" height="122" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <path d="M 464 160 L 464 142 Q 464 130 476 130 L 632 130 Q 644 130 644 142 L 644 160 Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="554.0" y="150.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B45309">3. 基本操作计数</text>
+  <text x="554.0" y="182" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#78350F">赋值 · 比较 · 访存 · 算术</text>
+  <text x="554.0" y="206" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#334155">逐行统计操作上界 T(n)</text>
+  <text x="554.0" y="228" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">忽略具体硬件常数系数</text>
+  <line x1="644" y1="191" x2="666" y2="191" stroke="#64748B" stroke-width="2.0" marker-end="url(#arrow-slate)"/>
+  <rect x="668" y="130" width="180" height="122" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <path d="M 668 160 L 668 142 Q 668 130 680 130 L 836 130 Q 848 130 848 142 L 848 160 Z" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="758.0" y="150.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#B91C1C">4. 三态情况分析</text>
+  <text x="758.0" y="182" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#7F1D1D">Best / Worst / Average</text>
+  <text x="758.0" y="206" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#334155">优先使用 Worst-Case：</text>
+  <text x="758.0" y="228" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">提供安全关键绝对上界</text>
+  <line x1="848" y1="191" x2="870" y2="191" stroke="#64748B" stroke-width="2.0" marker-end="url(#arrow-slate)"/>
+  <rect x="872" y="130" width="180" height="122" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <path d="M 872 160 L 872 142 Q 872 130 884 130 L 1040 130 Q 1052 130 1052 142 L 1052 160 Z" fill="#D1FAE5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="962.0" y="150.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">5. 渐近抽象化简</text>
+  <text x="962.0" y="182" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#065F46">n → ∞ 抓主导增长项</text>
+  <text x="962.0" y="206" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#334155">丢弃低阶项与常数因子</text>
+  <text x="962.0" y="228" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">对数换底只差常数倍</text>
+  <rect x="36" y="294" width="580" height="404" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 36 332 L 36 306 Q 36 294 48 294 L 604 294 Q 616 294 616 306 L 616 332 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="326.0" y="318.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">二、五大渐近记号严格定义与实数类比（f(n) vs g(n)）</text>
+  <rect x="54" y="348" width="544" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="64" y="360" width="114" height="30" rx="15.0" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+  <text x="121.0" y="379.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#1D4ED8">O (Big-Oh)</text>
+  <rect x="186" y="360" width="58" height="30" rx="15.0" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+  <text x="215.0" y="379.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#1D4ED8">f ≤ g</text>
+  <text x="256" y="371" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0F172A">∃ c&gt;0, n₀&gt;0: f(n) ≤ c·g(n)</text>
+  <text x="256" y="391" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">渐近上界（最坏情况）</text>
+  <rect x="54" y="412" width="544" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="64" y="424" width="114" height="30" rx="15.0" fill="#D1FAE5" stroke="#10B981" stroke-width="1"/>
+  <text x="121.0" y="443.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#047857">Ω (Big-Omega)</text>
+  <rect x="186" y="424" width="58" height="30" rx="15.0" fill="#D1FAE5" stroke="#10B981" stroke-width="1"/>
+  <text x="215.0" y="443.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#047857">f ≥ g</text>
+  <text x="256" y="435" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0F172A">∃ c&gt;0, n₀&gt;0: f(n) ≥ c·g(n)</text>
+  <text x="256" y="455" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">渐近下界（问题理论下界）</text>
+  <rect x="54" y="476" width="544" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="64" y="488" width="114" height="30" rx="15.0" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1"/>
+  <text x="121.0" y="507.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#6D28D9">Θ (Big-Theta)</text>
+  <rect x="186" y="488" width="58" height="30" rx="15.0" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1"/>
+  <text x="215.0" y="507.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#6D28D9">f = g</text>
+  <text x="256" y="499" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0F172A">∃ c₁,c₂,n₀: c₁g(n) ≤ f(n) ≤ c₂g(n)</text>
+  <text x="256" y="519" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">渐近紧确界（O 与 Ω 同成立）</text>
+  <rect x="54" y="540" width="544" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="64" y="552" width="114" height="30" rx="15.0" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="121.0" y="571.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#B45309">o (Little-Oh)</text>
+  <rect x="186" y="552" width="58" height="30" rx="15.0" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="215.0" y="571.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#B45309">f &lt; g</text>
+  <text x="256" y="563" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0F172A">∀ c&gt;0, ∃ n₀: f(n) ≤ c·g(n)</text>
+  <text x="256" y="583" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">非紧确上界（lim f/g = 0）</text>
+  <rect x="54" y="604" width="544" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="64" y="616" width="114" height="30" rx="15.0" fill="#FEE2E2" stroke="#EF4444" stroke-width="1"/>
+  <text x="121.0" y="635.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#B91C1C">ω (Little-Ω)</text>
+  <rect x="186" y="616" width="58" height="30" rx="15.0" fill="#FEE2E2" stroke="#EF4444" stroke-width="1"/>
+  <text x="215.0" y="635.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#B91C1C">f &gt; g</text>
+  <text x="256" y="627" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0F172A">∀ c&gt;0, ∃ n₀: f(n) ≥ c·g(n)</text>
+  <text x="256" y="647" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="400" fill="#475569">非紧确下界（lim f/g = ∞）</text>
+  <text x="326" y="682" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">核心区别：Big-Oh 量词为 ∃c &gt; 0，而 Little-Oh 量词为 ∀c &gt; 0</text>
+  <rect x="636" y="294" width="448" height="404" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 636 332 L 636 306 Q 636 294 648 294 L 1072 294 Q 1084 294 1084 306 L 1084 332 Z" fill="#D1FAE5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="860.0" y="318.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#047857">三、函数增长率层级与可解规模边界</text>
+  <text x="656" y="356" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#065F46">常见增长率层级（由慢到快，越靠右随 n 爆炸越剧烈）：</text>
+  <rect x="656" y="372" width="198" height="36" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="668" y="395" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">1</text>
+  <text x="844" y="395" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#334155">O(1) 常数</text>
+  <rect x="864" y="372" width="198" height="36" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="876" y="395" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">log log n</text>
+  <text x="1052" y="395" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#334155">双对数</text>
+  <rect x="656" y="416" width="198" height="36" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="668" y="439" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">log n</text>
+  <text x="844" y="439" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#334155">O(log n) 二分</text>
+  <rect x="864" y="416" width="198" height="36" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="876" y="439" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">n^ε</text>
+  <text x="1052" y="439" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#334155">次线性 (0&lt;ε&lt;1)</text>
+  <rect x="656" y="460" width="198" height="36" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <text x="668" y="483" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">n</text>
+  <text x="844" y="483" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#334155">O(n) 线性查找</text>
+  <rect x="864" y="460" width="198" height="36" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <text x="876" y="483" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#6D28D9">n log n</text>
+  <text x="1052" y="483" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#334155">高效排序/分治</text>
+  <rect x="656" y="504" width="198" height="36" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="668" y="527" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">n² / n³</text>
+  <text x="844" y="527" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#334155">基本排序/嵌套循环</text>
+  <rect x="864" y="504" width="198" height="36" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="876" y="527" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#B91C1C">2^n / n!</text>
+  <text x="1052" y="527" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#334155">指数/阶乘级爆炸</text>
+  <rect x="656" y="550" width="408" height="134" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="860" y="572" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">最大可解规模 n (假设每秒 10⁶ 次操作)</text>
+  <line x1="670" y1="580" x2="1050" y2="580" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="674" y="597" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">复杂度</text>
+  <text x="800" y="597" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">1 秒</text>
+  <text x="906" y="597" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">1 分钟</text>
+  <text x="1012" y="597" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">1 小时</text>
+  <text x="674" y="617" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#047857">400n</text>
+  <text x="800" y="617" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#047857">2,500</text>
+  <text x="906" y="617" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#047857">150,000</text>
+  <text x="1012" y="617" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#047857">9,000,000</text>
+  <text x="674" y="636" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1D4ED8">20n log₂n</text>
+  <text x="800" y="636" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1D4ED8">4,096</text>
+  <text x="906" y="636" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1D4ED8">166,666</text>
+  <text x="1012" y="636" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1D4ED8">7,826,087</text>
+  <text x="674" y="655" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#B45309">2n²</text>
+  <text x="800" y="655" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#B45309">707</text>
+  <text x="906" y="655" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#B45309">5,477</text>
+  <text x="1012" y="655" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#B45309">42,426</text>
+  <text x="674" y="674" text-anchor="start" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#B91C1C">2ⁿ</text>
+  <text x="800" y="674" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#B91C1C">19</text>
+  <text x="906" y="674" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#B91C1C">25</text>
+  <text x="1012" y="674" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#B91C1C">31</text>
+</svg>
